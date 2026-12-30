@@ -11,7 +11,7 @@
 \theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
 \newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}\newcommand{\OO}{\mathcal O}
 \newcommand{\Jb}{\overline J}\newcommand{\Fl}{\mathrm{Fl}}\newcommand{\M}{\mathcal M}\newcommand{\Mfl}{\mathcal M^{fl}}
-\newcommand{\Ht}{\widetilde H}\newcommand{\mm}{\mathfrak m}\newcommand{\F}{\mathbb F}
+\newcommand{\Ht}{\widetilde H}\newcommand{\Mo}{\mathrm M}\newcommand{\mm}{\mathfrak m}\newcommand{\F}{\mathbb F}
 \newcommand{\qbin}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}}
 \newcommand{\status}[1]{\textcolor{blue}{\textsf{\small[#1]}}}
 \title{Cohomology ring of the compactified Jacobian\\ {\normalsize (draft of \today)}}
@@ -68,7 +68,10 @@ sequence, so the numerical hypothesis is an identity between two explicit functi
 the DAHA superpolynomial on nineteen links (Proposition~\ref{prop:A}). We prove (Lemma~\ref{lem:dict}) that the flags of modules counted in
 \cite{CP1,CP2} are the hook part of the count of all modules by the Jordan type of $y$ on $M/xM$; so the conjecture of \cite{CP1,CP2} is the hook
 part of Conjecture~\ref{conj:char}, which says that $F_R$ \emph{is} this count, in all components. The components outside the hooks are not seen
-by the superpolynomial; for them we give evidence in Section~\ref{sec:beyond}.
+by the superpolynomial; for them we give evidence in Section~\ref{sec:beyond}. Section~\ref{sec:jordan} describes the mechanism behind these counts: one
+blow-up step is a product of a base and of universal fibres, the Jordan models of a torus knot (Theorem~\ref{thm:step}); for the trefoil the
+models give the coloured superpolynomials as triangular sums; and the character can be read in three bases, the standard one, the Jordan
+model (Hall--Littlewood) basis and the Macdonald basis.
 
 \paragraph{Status of the statements.} This is a draft, and the proofs are at different stages. A statement followed by a proof is proved
 here. For Theorem~\ref{thm:L} and for some propositions of Section~\ref{sec:rings} only an outline is given: complete arguments exist in
@@ -497,6 +500,135 @@ $(4,2,2)$&dimensions of the components $s_4,s_{31},s_{22},s_{211},s_{1111}$: $23
 \caption{The character $F_R$ for small sequences. The coefficient of $s_n$ is the Hilbert series of $\M(R)$; the hooks give $P_R$.}\label{tab:F}
 \end{table}
 
+\section{Jordan models, one blow-up step, and three bases}\label{sec:jordan}
+% Record: generalised_miracle_rank_n.tex (Theorems A, B; Nov 9), notes/proofs/miracle_proof.tex (Nov 7), notes/proofs/flagged_degeneration.tex
+% (Theorem `flagged A and B', Corollaries `kappa', `tower'; Nov 24, refereed in full Dec 18); report Nov 7 (`DAHA colours are triangular sums
+% of Jordan-type spaces'), LII Add. 8-11 (three bases), LXIII; checks of Dec 30: gc/mfl19/paper_checks/{trefoil_colours.py,trefoil_rank3.py,bases.sage}.
+In plain words: a module over $R$ generates a module over the larger ring $A$ obtained by blowing up the first Newton pair of $R$. The
+modules of $R$ that generate a given module $N$ of $A$ depend on $N$ only through one partition, the Jordan type of an operator on a
+finite-dimensional space, and for each partition they are counted by a \emph{model} which is built from the torus knot of the first pair
+alone. So the count of Section~\ref{sec:super} is assembled from a base (modules of $A$, by Jordan type) and universal fibres (the models). We
+state this, give the models of the trefoil, show how the coloured superpolynomials of the trefoil appear as triangular combinations of its
+models, and then describe the three bases of symmetric functions in which the character $F_R$ can be read.
+
+\subsection{Jordan models}
+\begin{definition}\label{def:model}Let $p,q\ge1$ be coprime, $\nu$ a partition of $e$, and $J$ a nilpotent endomorphism of $E=k^e$ of Jordan type
+$\nu$. Put $V=E[[s]]$, $x=s^p$ and $y=s^q(1+J)$. The \emph{Jordan model} of type $\nu$ over $T(p,q)$ is the set $\mathrm{Mod}_\nu(p,q)$ of the
+$k[[x]]$-submodules $M\subset V$ of finite codimension with $yM\subset M$ which generate $V$ over $k[[s]][J]$. For such $M$, $\mu(M)=\dim M/(xM+yM)$
+and $\kappa(M)$ is the Jordan type of $y$ on $M/xM$, a partition of $pe$. Over a field with $q$ elements put
+\[\Mo_\nu(q,t,a)=\sum_{M\in\mathrm{Mod}_\nu(p,q)}t^{\dim V/M}\prod_{j=1}^{\mu(M)-1}(1+aq^j),\qquad
+C_\nu(z;q,t)=\sum_{M\in\mathrm{Mod}_\nu(p,q)}t^{\dim V/M}\ \Ht_{\kappa(M)}(z;q).\]\end{definition}
+By Lemma~\ref{lem:dict}(iii), $\Mo_\nu$ is the hook part of $C_\nu$. Two extreme cases. For $\nu=(1^e)$, $J=0$ and the model is the space of
+submodules of rank $e$ over the ring $k[[s^p,s^q]]$ of the torus knot that generate $k[[s]]^e$: the standard modules of rank $e$ of \cite{CP2}.
+For $\nu=(e)$, $k[[s]][J]=k[[s]][\tau]/(\tau^e)$ and the model consists of modules over the ring $k[[s^p,s^q(1+\tau)]]$ of an $e$-fold thickening of
+the torus knot. For $e=1$ the model is the union of the level sets $X_l$ of the torus knot itself, and $\Mo_{(1)}=G_{T(p,q)}$.
+
+\subsection{One step}
+Let $R=k[[x,y]]\subset A=k[[s,w]]\subset\OO$ with
+\[x=s^p,\qquad y=s^q(1+w),\qquad s\in\OO\ \text{of order }e,\qquad w\in t\OO .\]
+For a plane branch with first Newton pair $(p,q)$ and multiplicity $pe$ such coordinates exist when the characteristic does not divide $pe$,
+and $A$ is the ring obtained from $R$ by the blow-ups of the first Newton pair; when $p$ is invertible it is the block transform of
+\cite[(2.3)]{Ob}. For a standard
+$A$-module $N$, $w$ acts nilpotently on the $e$-dimensional space $N/sN$; let $\nu(N)$ be its Jordan type and put, over a field with $q$ elements,
+$S_\nu(A)(q,t)=\sum_Nt^{\dim\OO/N}$, the sum over the standard $A$-modules $N$ with $\nu(N)=\nu$.
+
+\begin{theorem}[one step]\label{thm:step}Assume that $p$ is invertible in $k$. The map $M\mapsto AM$ sends the standard $R$-modules onto the standard
+$A$-modules. The $R$-modules $M$ with $AM=N$, counted by $\dim N/M$, by $\mu(M)$ and by the Jordan type of $y$ on $M/xM$, and also the partial flags
+of every type above them, have the same numbers as in the Jordan model of type $\nu(N)$ over $T(p,q)$. Consequently
+\[G_R(q,t,a)=\sum_{\nu\vdash e}S_\nu(A)(q,t)\ \Mo_\nu(q,t,a),\qquad C_R(z;q,t)=\sum_{\nu\vdash e}S_\nu(A)(q,t)\ C_\nu(z;q,t).\]
+Iterating along the tower of blow-ups $R\subset R^{(1)}\subset\dots\subset R^{(g)}=\OO$, with pairs $(p_i,q_i)$, $i=0,\dots,g-1$ (the Newton pairs of
+$R$ in suitable coordinates; all $p_i$ invertible in $k$): let $\mathbb M^{(i)}$ be the matrix with entries
+$\mathbb M^{(i)}_{\nu\kappa}=\sum t^{\dim V/M}$, the sum over the $M\in\mathrm{Mod}_\nu(p_i,q_i)$ with $\kappa(M)=\kappa$. Then
+\[C_R(z;q,t)=\sum_\kappa\bigl(\mathbb M^{(g-1)}\cdots\mathbb M^{(1)}\mathbb M^{(0)}\bigr)_{(1),\kappa}\ \Ht_\kappa(z;q).\]\end{theorem}
+\status{In our notes this is proved for classes in the Grothendieck ring of varieties: first for two strands, then in every rank, then with
+flags and with the Jordan type of $y$. The proof shows that an obstruction space vanishes (when $p$ is invertible it is dual to a space of
+endomorphisms commuting with $x$, $y$ and $J$ which the generating condition forces to be zero), so that the modules with a twist $w$ degenerate
+to those with the constant twist $J$ without changing their classes. Each note was checked by automated referees, the central lemma twice;
+no second mathematician has read them. For $p=0$ in $k$ the statement fails, for instance for $(p,q)=(2,3)$ over $\F_2$. In our record this
+theorem is called the miracle: for a cable which is not a torus knot the fibres are those of the torus knot.}
+
+\begin{remark}[Oblomkov's transfer]Oblomkov's chain transfer \cite[Theorem 7.2]{Ob} is a theorem of the same kind, proved independently and for
+every type of chain: it expresses the classes of the chains of $R$ through those of the same ring $A$ with universal coefficients in
+$\Z[Q,T]$, and \cite[(1.5)]{Ob} identifies the resulting operator on symmetric functions with an operator of the elliptic Hall algebra. His
+coefficients may be negative. Theorem~\ref{thm:step} keeps the fibre as a space, so that no signs appear: the count is (base) $\times$ (model).
+The signs are then in the base, whose strata by Jordan type are not pure in general (Section~\ref{sec:open}). We have not compared the two
+proofs.\end{remark}
+
+\subsection{The trefoil, two strands}\label{sec:trefoil}
+Let $R_k=k[[t^4,\,t^6+t^{7+2k}]]$, $k\ge0$, with semigroup $\langle4,6,13+2k\rangle$ and link $\mathrm{Cab}(13+2k,2)T(3,2)$. Here $(p,q)=(2,3)$,
+$e=2$, $s=t^2$, $w=t^{2k+1}$, and $A=k[[t^2,t^{2k+1}]]$ is the ring of $T(2,2k+1)$. Its standard modules of codimension $c<k$ are not
+invertible, have type $(1,1)$ and form an affine space of dimension $c$; those of codimension $k$ are the invertible ones, of type $(2)$, and
+form an affine space of dimension $k$. So $S_{(1,1)}=1+qt+\dots+(qt)^{k-1}$, $S_{(2)}=(qt)^k$, and Theorem~\ref{thm:step} gives
+\begin{equation}\label{eq:twist}G_{R_k}=\bigl(1+qt+\dots+(qt)^{k-1}\bigr)\,\Mo_{(1,1)}+(qt)^k\,\Mo_{(2)},\end{equation}
+with the two Jordan models of rank two of the trefoil: $\Mo_{(1,1)}$ counts the standard modules of rank two over the cusp, and
+$\Mo_{(2)}=G_{R_0}$. Every cable of this family is made of the same two pieces.
+\status{On the side of the rings of Section~\ref{sec:rings}: the polynomials $P_R$ of the sequences $(4,2^{k+2})$, $k=0,1,2,3$, satisfy
+\eqref{eq:twist} with
+\[\Mo_{(2)}=P_{(4,2,2)},\qquad\Mo_{(1,1)}=(1+qa)\bigl(1+q^2t+q^3t+q^4t^2+a(q^2+q^3+q^4t+q^5t)+a^2q^5\bigr),\]
+exactly and in every power of $a$ (verified). In our earlier computations the counts of the two models were compared with these polynomials
+directly, the model of type $(1,1)$ up to a bounded codimension.}
+
+\subsection{Coloured superpolynomials as triangular sums}
+Let $H_\lambda(q,t,a)$ be the DAHA superpolynomial of the trefoil for the Young diagram $\lambda$, in the letters of this paper and with
+constant term $1$. So $H_{(2)}=1+q^2t+q^3t+q^4t^2+a(q^2+q^3+q^4t+q^5t)+a^2q^5$, and super-duality gives the other colour of size two,
+$H_{(1,1)}(q,t,a)=q^2t^4H_{(2)}(t^{-1},q^{-1},a)$. Then
+\begin{align*}(1+qa)\,H_{(2)}&=\Mo_{(1,1)},\\ (t+a)\,q^7t^4\,H_{(1,1)}&=\Mo_{(1,1)}-(1-qt)\,\Mo_{(2)} .\end{align*}
+At $a=0$ the first line is the form taken in our letters by the conjecture of \cite{CP2} in rank two for the trefoil (their column of height
+two becomes the row $(2)$). The second says that the other colour is a
+combination of the two models which is triangular for the order of Jordan types. The reason is in \eqref{eq:twist}: one more twist,
+$k\mapsto k+1$, acts on the pair $(S_{(1,1)},S_{(2)})$ by the triangular matrix $\left(\begin{smallmatrix}1&0\\1&qt\end{smallmatrix}\right)$, whose
+eigenvalues $1$ and $qt$ are those of the twist on the two colours, and the combinations above are its eigenvectors. With three strands
+the same holds for the three colours of size $3$. Put $\Mo_{(3)}=H_{\langle6,9,19\rangle}$, $\Mo_{(2,1)}=H_{\langle6,9,20\rangle}-qt\,H_{\langle6,9,19\rangle}$
+(uncoloured superpolynomials of two cables with three strands) and $\Mo_{(1,1,1)}=(1+qa)(1+q^2a)H_{(3)}$. Then
+\begin{align*}(t+a)(1+qa)\,q^{14}t^4\,H_{(2,1)}&=\Mo_{(1,1,1)}-(1-q^2t)\,\Mo_{(2,1)},\\
+(t+a)(t^2+a)\,q^{21}t^{12}\,H_{(1,1,1)}&=\Mo_{(1,1,1)}-(1-qt)(1+q+qt)\,\Mo_{(2,1)}+q(1-qt)(1-qt^2)\,\Mo_{(3)} .\end{align*}
+\status{All four identities are exact identities between stored DAHA superpolynomials, in every power of $a$: the coloured ones of the
+trefoil and the uncoloured ones of its cables; here $H_{(1,1,1)}=q^3t^9H_{(3)}(t^{-1},q^{-1},a)$. That $\Mo_{(3)}$ and $\Mo_{(2,1)}$, defined here by
+superpolynomials, are the counts of the Jordan models of rank three was checked directly only in low codimension over $\F_5$. In rank two
+the same two identities hold for $T(2,5)$ and $T(2,7)$, with $\Mo_{(2)}$, $\Mo_{(1,1)}$ taken from the polynomials $P_R$ of the sequences
+$(4,4,2^k)$ and $(4,4,4,2^k)$, $k=2,3$, and with the monomial $q^{2b+1}t^{b+1}$ in the place of $q^7t^4$ for $T(2,b)$.}
+
+\subsection{Three bases}
+The character $F_R$, the count $C_R$ and the model characters $C_\nu$ are symmetric functions of degree $n$ with coefficients in $\Z[q,t]$. Three
+bases of this space have a meaning here. Table~\ref{tab:J} gives examples.
+
+\emph{The standard basis.} $\Mfl(R)=B/I^{fl}(R)$ is spanned by the monomials in the generators $p_k$, $\xi_a$, and each monomial has a bidegree.
+Choosing a basis among them and decomposing by the action of $S_n$ gives $F_R=\sum_\lambda f_\lambda(q,t)\,s_\lambda$ with
+$f_\lambda\in\mathbb N[q,t]$ (Table~\ref{tab:F}); for $\M(R)$ it is the basis of monomials in the power sums, and $f_{(n)}$ is its Hilbert series.
+This is the basis in which $F_R$ is defined and in which it is positive; under Conjecture~\ref{conj:M} its coefficients are Betti numbers.
+We do not know an explicit set of basis monomials in general. What is known about $\Mfl(R)$ as a space: its invariants are $\M(R)$, its
+sign part is $\M(R')$ (Proposition~\ref{prop:blowup}), and its ideal is the intersection of the lattice translates of the ideal $I_0$ of
+Proposition~\ref{prop:transl}.
+
+\emph{The Jordan model basis.} The functions $\Ht_\kappa(z;q)$, $\kappa\vdash n$, are the characters of the Springer fibres, the models of a
+single nilpotent operator. Write $F_R=\sum_\kappa c_\kappa(R;q,t)\,\Ht_\kappa(z;q)$. Conjecture~\ref{conj:char} says that $c_\kappa$ is the number of
+modules $M$ with $y$ of Jordan type $\kappa$ on $M/xM$, counted by level; the strata supply the coefficients, the models are the basis. The
+passage to the standard basis is triangular for the dominance order, with coefficients in $\mathbb N[q]$. This is the basis in which one blow-up step is a product
+of matrices (Theorem~\ref{thm:step}). The coefficients $c_\kappa$ are polynomials with integer coefficients, not always positive: for
+$(4,2,2)$ the term $-q^4t^3$ in $c_{(2,2)}$ is the stratum of Section~\ref{sec:open}.
+
+\emph{The Macdonald basis.} The functions $\omega\Ht_\mu(z;t,q^{-1})$ diagonalise the operation which puts one more $n$-fold point at the
+beginning of the sequence: by Proposition~\ref{prop:tower} the coefficient of $\mu$ is multiplied by $q^{\binom n2}t^{n(\mu')}q^{-n(\mu)}$. The
+coefficients are rational functions, with denominators $1-q^it^j$. In this basis a tower is a sum of geometric progressions, one for each
+partition of $n$; the colours of the previous subsection are the corresponding eigenvectors for the twist of a cable.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{ll}\toprule
+sequence&$F_R$ in the Jordan model basis $\Ht_\kappa=\Ht_\kappa(z;q)$\\\midrule
+$(2)$&$\Ht_{11}+qt\,\Ht_2$\\
+$(2,2)$&$(1+qt)\,\Ht_{11}+q^2t^2\,\Ht_2$\\
+$(3)$&$\Ht_{111}+qt(1+q+qt)\,\Ht_{21}+q^3t^3\,\Ht_3$\\
+$(3,2)$&$(1+qt)\,\Ht_{111}+q^2t(1+t)(1+qt)\,\Ht_{21}+q^4t^4\,\Ht_3$\\
+$(4,2,2)$&$(1+qt+q^2t^2)\,\Ht_{1111}+q^2t\,(1+q+qt+qt^2+q^2t+2q^2t^2+q^2t^3+q^3t^2+q^3t^3+q^3t^4)\,\Ht_{211}$\\
+&${}+q^4t^2(1-t+qt+q^2t^2+q^2t^4)\,\Ht_{22}+q^6t^4(1+t+qt+qt^2+qt^3)\,\Ht_{31}+q^8t^8\,\Ht_4$\\\midrule
+&$F_R$ in the Macdonald basis $\omega\Ht_\mu=\omega\Ht_\mu(z;t,q^{-1})$\\\midrule
+$(2^j)$, $j\le3$&$\dfrac{q\,(qt)^j}{qt-1}\,\omega\Ht_2-\dfrac{q}{qt-1}\,\omega\Ht_{11}$\\[8pt]
+$(3)$&$\dfrac{q^5t^3}{(qt-1)(qt^2-1)}\,\omega\Ht_3-\dfrac{q^4t(1+q+qt)}{(qt^2-1)(q^2t-1)}\,\omega\Ht_{21}+\dfrac{q^3}{(qt-1)(q^2t-1)}\,\omega\Ht_{111}$\\\bottomrule
+\end{tabular}
+\caption{The character in the Jordan model basis and in the Macdonald basis. At $q=t=1$ the Jordan coefficients for $(4,2,2)$ are
+$3,11,3,5,1$: the numbers of pieces of $\Jb(\C[[t^4,t^6+t^7]])$ of each Jordan type.}\label{tab:J}
+\end{table}
+
 \section{What is open}\label{sec:open}
 \paragraph{Purity.} The first hypothesis of Theorem~\ref{thm:cond} is the conjecture that $\Jb(R)$ and $\Fl(R)$ have no odd cohomology. Outside the
 equivalued case \cite{GKM} we know of no argument that does not construct a paving for the particular curve. Three remarks on where the
@@ -525,11 +657,16 @@ $P_{\mu,1}(Q,T,0)=\sum\dim\M(R)_{d,l}\,Q^dT^l$.
 \paragraph{The structure of the rings.} Propositions~\ref{prop:transl} and~\ref{prop:level} need a referee; the three statements of
 Remark~\ref{rem:obs} need proofs. Statement (c) there would reduce the flagged ring to $\M(R)$ and the affine Weyl group.
 
+\paragraph{One step.} Theorem~\ref{thm:step} needs a reader. It reduces Conjecture~\ref{conj:char} to the Jordan models and to the count of the
+modules of the blown-up ring by Jordan type; what it does not give is purity, because the strata of the base are not pure. A description of
+the model characters $C_\nu$ in terms of symmetric functions, for all $\nu$, is not known to us; for hooks and the trefoil it is the triangular
+relation with coloured superpolynomials of Section~\ref{sec:jordan}.
+
 \paragraph{Beyond hooks.} We have no proof of Proposition~\ref{prop:tower} for any tower with a non-empty tail, no description of the seeds
 $G_{\mathrm{tail}}$ in general, and no computation of $F_R$ for multiplicity $6$, where the cables of $T(3,2)$ with three strands first appear.
 
 \section*{Acknowledgements}
-The author thanks Ivan Cherednik for many conversations.
+The author thanks Ivan Cherednik for conversations.
 
 \section*{Disclosure on the use of AI}
 This work was carried out with extensive use of an AI system (Claude, Anthropic): the programs, the computer experiments, a large part
