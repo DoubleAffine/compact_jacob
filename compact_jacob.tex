@@ -32,6 +32,11 @@ DAHA superpolynomial, in every power of the third variable. We show that the fla
 modules by Jordan type, so that the conjecture of \cite{CP1,CP2} becomes the hook part of one identity between $F_R$ and that count; we verify
 this identity in all its components on seven curves, and we prove it, and with it the conjecture of \cite{CP1,CP2} for $R$, assuming purity
 by level, a compatibility of the Springer action with tautological classes, and two explicit identities between polynomials.
+For seventeen torus knots, where purity is known, we find that the cohomology rings are $\M(R)$ and $\Mfl(R)$ and that their second grading
+is the grading by level; this suggests that our rings are models for the rational $q,t$-Catalan numbers and for rational parking
+functions. Finally we describe a symplectic form on the relative compactified Jacobian over a canonical slice and the Milnor
+algebra $Q_0$ of a Hamiltonian on it, and compare $Q_0$ with $\M(R)$: the two agree after passing to graded rings for torus knots, and not
+for cables.
 \end{abstract}
 
 {\small\setcounter{tocdepth}{2}\tableofcontents}
@@ -77,7 +82,11 @@ polynomial and the DAHA superpolynomial; (N) and (D) are identities between expl
 by the superpolynomial; for them we give evidence in Section~\ref{sec:beyond}. Section~\ref{sec:jordan} describes the mechanism behind these counts: one
 blow-up step is a product of a base and of universal fibres, the Jordan models of a torus knot (Theorem~\ref{thm:step}); for the trefoil the
 models give the coloured superpolynomials as triangular sums; and the character can be read in three bases, the standard one, the Jordan
-model (Hall--Littlewood) basis and the Macdonald basis.
+model (Hall--Littlewood) basis and the Macdonald basis. Section~\ref{sec:torus} treats the singularities $x^m=y^n$, where the purity hypothesis is
+known: for seventeen pairs $(n,m)$ the cohomology rings of $\Jb(R)$ and $\Fl(R)$ are $\M(R)$ and $\Mfl(R)$, with the grading by level
+(Theorem~\ref{thm:torus}), and we conjecture this for all coprime pairs as a statement about spaces of polynomials
+(Conjecture~\ref{conj:rational}). Section~\ref{sec:Q0} describes a second ring, the Milnor algebra $Q_0$ of a Hamiltonian on the relative
+compactified Jacobian over a canonical slice, which is symplectic (Theorems~\ref{thm:S}, \ref{thm:Q0}), and compares it with $\M(R)$.
 
 \paragraph{Status of the statements.} This is a draft, and the proofs are at different stages. A statement followed by a proof is proved
 here, but not every proof has been read by someone else: the proof of Theorem~\ref{thm:L} is transcribed from notes which have been
@@ -791,6 +800,249 @@ $(3)$&$\dfrac{q^5t^3}{(qt-1)(qt^2-1)}\,\omega\Ht_3-\dfrac{q^4t(1+q+qt)}{(qt^2-1)
 $3,11,3,5,1$: the numbers of pieces of $\Jb(\C[[t^4,t^6+t^7]])$ of each Jordan type.}\label{tab:J}
 \end{table}
 
+\section{Torus knots}\label{sec:torus}
+% Record: notes/proofs/flagged_L.tex (Corollary `torus', ten knots), report LIV (rational q,t-Catalan, eleven knots), 48.211 Add. 3 (the
+% table for E_6), 48.212 (S5). Check of Dec 30: gc/mfl19/paper_checks/torus.py, output torus_out.txt (17 knots).
+In plain words: for the singularities $x^m=y^n$ everything in this paper that depends on purity is known, because $\Jb(R)$ and $\Fl(R)$ are
+cut into affine spaces by the orders of the elements of the modules. So for a given pair $(n,m)$ the comparison of the cohomology with
+our rings is a finite computation. We carry it out for seventeen pairs, and state what it suggests for all of them: the rings
+$\M(R)$ and $\Mfl(R)$, which are built from Vandermonde determinants, should be models for the rational $q,t$-Catalan numbers and for
+the rational parking functions.
+
+Let $n<m$ be coprime, $R=\C[[t^n,t^m]]$, $x=t^n$, $\delta=(n-1)(m-1)/2$. The multiplicity sequence of $R$ comes from the Euclidean algorithm: if
+$m=kn+r$ with $0<r<n$, it is $n$ repeated $k$ times, followed by the sequence of the pair $(r,n)$. So $T(3,4)$, $T(3,5)$, $T(4,7)$, $T(5,8)$
+have the sequences $(3)$, $(3,2)$, $(4,3)$, $(5,3,2)$.
+
+\subsection{Cells and levels}
+For a $\C[[x]]$-lattice $L\subset\C((t))$ let $\Delta(L)\subset\Z$ be the set of the orders of its non-zero elements. The \emph{strata} of
+$\Jb(R)$ are the sets of modules $M$ with a given $\Delta(M)$; the strata of $\Fl(R)$ are the sets of flags with given
+$\Delta(F_0)\supset\Delta(F_1)\supset\dots\supset\Delta(F_n)$.
+\begin{lemma}[cells and levels]\label{lem:cells}Let $R=\C[[t^n,t^m]]$.
+\begin{itemize}
+\item[(i)] Every stratum of $\Jb(R)$ and of $\Fl(R)$ is isomorphic to an affine space. $\Jb(R)$ has $\frac1{n+m}\binom{n+m}n$ strata and $\Fl(R)$
+has $m^{n-1}$.
+\item[(ii)] The level is constant on each stratum: it is $\delta-\min\Delta(M)$, respectively $\delta-\min\Delta(F_0)$.
+\item[(iii)] If $U$ is a locally closed subset of $\Jb(R)$ or of $\Fl(R)$ which is a union of strata, then $H_c^{\rm odd}(U)=0$ and $\chi(U)$ is
+the number of strata in $U$. This applies to $X_l(R)$, $Z_l(R)$, $\Fl_l(R)$ and $\Fl_{\le l}(R)$ for every $l$.
+\end{itemize}\end{lemma}
+\begin{proof}(i) For $\Jb(R)$ this is the theorem of Piontkowski recalled in \cite{GM}: the strata are indexed by the subsets $\Delta$ of
+$\Z$ stable under adding $n$ and $m$ (suitably normalised), and the stratum of $\Delta$ is an affine space of dimension
+$\sum_j\#\bigl([a_j,a_j+m)\setminus\Delta\bigr)$, where $a_0,\dots,a_{n-1}$ are the smallest elements of $\Delta$ in the classes modulo $n$. For
+$\Fl(R)$ it is the theorem of Lusztig and Smelt as stated and reproved in \cite[Section 8]{GMV}: the stratum of a flag is given by the map
+$w\colon\Z\to\Z$ with $\Delta(F_i)\setminus\Delta(F_{i+1})=\{w(i)\}$ (indices continued by $F_{i+n}=xF_i$), and it is an affine space whose dimension
+is the number of pairs $\alpha<\beta<\alpha+m$ such that $\beta$ leaves the flag before $\alpha$, with $\alpha$ taken among $w(0),\dots,w(n-1)$.
+(ii) is the definition of the level.
+(iii) Let $I$ be the group of the $\C[[x]]$-linear automorphisms of $\C((t))$ which preserve $t^i\C[[t]]$ for every $i$. The orbit under $I$ of a
+chain of lattices $F_0\supset\dots\supset F_n=xF_0$ with one-dimensional steps is determined by its position relative to the chain $(t^i\C[[t]])_i$,
+that is by the sets $\Delta(F_j)$; so the strata of $\Fl(R)$ are its intersections with the orbits of $I$. Finitely many orbits meet $\Fl(R)$,
+and the closure of an orbit is a union of orbits of smaller dimension. Hence the union $Y_k$ of the strata lying in orbits of dimension at
+most $k$ is closed, and $Y_k\setminus Y_{k-1}$ is a disjoint union of strata, each of them open in it. For $U$ as in the statement,
+$U\cap Y_k$ is an increasing sequence of closed subsets of $U$ whose successive differences are disjoint unions of affine spaces; the exact
+sequences of cohomology with compact supports give the claim by induction on $k$. For $\Jb(R)$ the argument is the same, with the orbits of
+$I$ on lattices. Finally $Z_l(R)=\{M\subset t^{\delta-l}\C[[t]]\}$ is closed, and by (ii) it is a union of strata.\end{proof}
+\status{(iii) was written for this draft and has not been refereed. For (i) we read the statements in the arXiv versions of \cite{GM} and
+\cite{GMV}; the original papers of Piontkowski and of Lusztig and Smelt were not opened.}
+
+\subsection{The comparison}
+Let $\mathcal D_{n,m}$ be the set of the Young diagrams which fit under the diagonal of the $n\times m$ rectangle:
+$D=\{(u,v)\in\Z^2:\ 0\le v<n,\ 0\le u<a_v\}$ with $0=a_0\le a_1\le\dots\le a_{n-1}$ and $a_v\le mv/n$. For a box $c\in D$ let $a(c)$ be the
+number of boxes of $D$ to its right in its row and $l(c)$ the number of boxes of $D$ below it in its column, and put
+\[h^+(D)=\#\Bigl\{c\in D:\ \frac{a(c)}{l(c)+1}<\frac mn<\frac{a(c)+1}{l(c)}\Bigr\}\]
+(the second inequality is empty for $l(c)=0$). This is the statistic of \cite{GM}; $\mathcal D_{n,m}$ has $\frac1{n+m}\binom{n+m}n$ elements.
+
+\begin{proposition}[verified by computer]\label{prop:torusnum}Let $(n,m)$ be one of the seventeen pairs
+\begin{gather*}(2,3),\ (2,5),\ (2,7),\quad(3,4),\ (3,5),\ (3,7),\ (3,8),\ (3,10),\ (3,13),\\
+(4,5),\ (4,7),\ (4,9),\ (4,11),\quad(5,6),\ (5,7),\ (5,8),\ (5,9).\end{gather*}
+\begin{itemize}
+\item[(a)] $\dim\M(R)=\frac1{n+m}\binom{n+m}n$ and $\dim\Mfl(R)=m^{n-1}$.
+\item[(b)] For all $d,s$: $\dim\M(R)_{d,s}$ is the number of strata of $\Jb(R)$ of dimension $d$ and level $s$, and $\dim\Mfl(R)_{d,s}$ is the
+number of strata of $\Fl(R)$ of dimension $d$ and level $s$.
+\item[(c)] $\displaystyle\sum_{d,s}\dim\M(R)_{d,s}\,q^dt^s=\sum_{D\in\mathcal D_{n,m}}q^{\delta-h^+(D)}\,t^{\delta-|D|}=\sum_{D\in\mathcal D_{n,m}}q^{|D|}\,t^{h^+(D)}$:
+the Hilbert series of $\M(R)$ is the rational $q,t$-Catalan number of $(n,m)$, in both of its forms.
+\end{itemize}\end{proposition}
+\status{$\M(R)$ and $\Mfl(R)$: the dimensions of the reductions of Definition~\ref{def:rings} modulo the prime $2^{31}-1$, which are lower
+bounds for the dimensions over $\Q$; by the proof of Theorem~\ref{thm:torus} they are the dimensions over $\Q$. The strata were enumerated
+from their combinatorial description, with the two dimension formulas quoted in the proof of Lemma~\ref{lem:cells}.}
+
+\begin{theorem}[torus knots]\label{thm:torus}Let $R=\C[[t^n,t^m]]$ with $(n,m)$ one of the seventeen pairs of Proposition~\ref{prop:torusnum}.
+\begin{itemize}
+\item[(1)] $H^*(\Jb(R))=T(R)\cong\M(R)$ and $H^*(\Fl(R))=T^{fl}(R)\cong\Mfl(R)$ as graded rings.
+\item[(2)] The hypotheses of Theorem~\ref{thm:cond}(c) hold for $\Jb(R)$ and for $\Fl(R)$. So the kernel of the restriction to the modules of
+level at most $l$ is the ideal generated by the Chern classes $c_j$, $j>l$, of the tautological bundle, and
+$\dim H_c^{2d}(X_l(R))=\dim\M(R)_{d,l}$, $\dim H_c^{2d}(\Fl_l(R))=\dim\Mfl(R)_{d,l}$: the second grading of our rings is the grading by level.
+\item[(3)] If statement (S) of Remark~\ref{rem:springer} holds for $R$, then the conclusions (1) and (2) of Theorem~\ref{thm:CP} hold: for
+every plane branch $A$ over a finite field with the multiplicity sequence of $R$, the count $C_A$ of the modules by Jordan type is the
+character $F_R$, and the count of the flagged modules of \cite{CP1,CP2} is the hook polynomial $P_R$. For the eight torus knots of
+Table~\ref{tab:A} conclusion (3) of Theorem~\ref{thm:CP} holds as well.
+\end{itemize}\end{theorem}
+\begin{proof}(1) By Lemma~\ref{lem:cells}, $H^{\rm odd}(\Fl(R))=0$ and $\dim H^*(\Fl(R))=m^{n-1}$; by Theorem~\ref{thm:L},
+\[\dim_\Q\Mfl(R)\ \le\ \dim T^{fl}(R)\ \le\ \dim H^*(\Fl(R))=m^{n-1}.\]
+The space $\Mfl(R)$ is spanned by polynomials with integer coefficients, so its dimension is at least the dimension of its reduction
+modulo a prime, which is $m^{n-1}$ by Proposition~\ref{prop:torusnum}(a). Hence all these numbers are equal, $T^{fl}(R)=H^*(\Fl(R))$, and the surjection of Theorem~\ref{thm:L} is an isomorphism. The same argument applies in each bidegree, and
+to $\Jb(R)$. (2) $H_c^{\rm odd}$ of the level sets vanishes and their Euler characteristics are the numbers of strata
+(Lemma~\ref{lem:cells}(iii)), which are the dimensions required by Proposition~\ref{prop:torusnum}(b). (3) Hypothesis (P) of
+Theorem~\ref{thm:CP} is Lemma~\ref{lem:cells}(iii), hypothesis (N) is Proposition~\ref{prop:torusnum}(b) summed over $d$, and (D) is
+Proposition~\ref{prop:A}.\end{proof}
+\status{Computer-assisted (Proposition~\ref{prop:torusnum}); written for this draft, not refereed. In our notes (1) for $\Fl(R)$ was
+stated for ten of these knots. For $\Jb(R)$, (1) follows also from \cite[Theorem 1.1.2]{OY}, as said in the Introduction. For the grading
+by level compare \cite{Ki}. We have not checked how much of the conclusions in (3) about the superpolynomial is already contained in the
+literature on torus knots; the count by Jordan type concerns all components of $F_R$, not only the hooks.}
+
+\begin{conjecture}[rational slope]\label{conj:rational}Statements (a), (b), (c) of Proposition~\ref{prop:torusnum} hold for all coprime
+$n<m$.\end{conjecture}
+By the proof of Theorem~\ref{thm:torus}, (a) for the pair $(n,m)$ is equivalent to $H^*(\Jb(R))\cong\M(R)$ and $H^*(\Fl(R))\cong\Mfl(R)$, and (b)
+adds the levels. But the conjecture is a statement of algebra and combinatorics. It asks for the dimension of the space spanned by the
+polynomials $g(E,\partial)\Delta$, where $\Delta$ is the product of the Vandermonde determinants of the blocks given by the Euclidean algorithm.
+For $m=n+1$ there is one block, $\Mfl(n)$ is the space of diagonal harmonics, and (a) is Haiman's theorem (Example~\ref{ex:block}); for this
+case Carlsson and Oblomkov \cite{CO} relate the Borel--Moore homology of the same affine Springer fibre to the ring of double coinvariants,
+which is isomorphic to the diagonal harmonics as a bigraded representation, and we have not compared their description with ours. For
+$m=kn+1$ the sequence is $(n^k)$, and for the members listed there the character is given by the tower rule of
+Proposition~\ref{prop:tower}. For general $(n,m)$ the strata of $\Fl(R)$ are indexed by the $m/n$-parking
+functions \cite{GMV}; so (b) says that $\Mfl(R)$ has a basis indexed by rational parking functions, graded by two of their statistics, and
+Conjecture~\ref{conj:char} adds the action of $S_n$ (see also \cite{Hi}). We do not know another description of these spaces by explicit
+polynomials when the Euclidean algorithm has more than one step.
+
+\begin{example}[$T(3,4)$]$\delta=3$, the sequence is $(3)$, and $\M=\Q[p_1,p_2]/(p_1p_2,\,p_2^2,\,p_1^4)$ has the basis $1,p_1,p_2,p_1^2,p_1^3$
+of bidegrees $(0,0)$, $(1,1)$, $(2,1)$, $(2,2)$, $(3,3)$. The semigroup $\langle3,4\rangle$ has the gaps $1,2,5$, and $\Jb(R)$ has five strata: the
+modules whose set of orders is, after a shift, the semigroup together with the gaps $\{1,2,5\}$ (the point $M=t^3\C[[t]]$), $\{2,5\}$,
+$\{1,5\}$, $\{5\}$, $\emptyset$ (the modules isomorphic to $R$). Their (dimension, level) are $(0,0)$, $(1,1)$, $(2,1)$, $(2,2)$, $(3,3)$. So in
+degree $2$ there is one class of level $1$ and one of level $2$; by Theorem~\ref{thm:cond}(c) the class which restricts to zero on the
+modules of level at most $1$ is $c_2=\frac12(p_1^2-p_2)$, while $p_2$ spans the classes of level $1$ (compare
+Proposition~\ref{prop:level}). $\Fl(R)$ has $16=4^2$ strata, and
+\[\sum_{d,s}\dim\Mfl_{d,s}\,q^dt^s=1+q(2+t)+q^2(2+3t+t^2)+q^3(1+2t+2t^2+t^3).\]
+The superpolynomial is $P_R=1+qt+q^2t+q^2t^2+q^3t^3+a(q+q^2+q^2t+q^3t+q^3t^2)+a^2q^3$ (Table~\ref{tab:F}).\end{example}
+
+\section{A symplectic form and the ring $Q_0$}\label{sec:Q0}
+% Record: singularities/zero_scheme_maps.tex (Theorems Z, C, Q, Proposition P; Nov 11), singularities/symplectic/symplectic_jbar.tex
+% (Theorem S, Corollaries 1-3; Nov 12), report V, VI, XXVI (referees), XXXIII-XXXV (torus knots, <4,6,2N+1>), XLI (M(R) against gr gr Q_0).
+% Check of Dec 30: gc/mfl19/paper_checks/q0check.py, output q0check_out.txt.
+In plain words: the rings $\M(R)$ were found by algebra. There is a second finite-dimensional ring attached to $R$, which comes from the
+geometry of a family. The compactified Jacobian $\Jb(R)$ is the central fibre of the relative compactified Jacobian over a slice of
+the space of deformations of $R$; the total space is smooth of dimension $2\delta$ and, for one particular slice, carries a symplectic
+form for which the Jacobians act by Hamiltonian flows. One such flow has a single zero on $\Jb(R)$, and the ring of functions $Q_0$ of its
+zero scheme is the Milnor algebra of an explicit polynomial in $n-1$ variables. Its dimension is the Euler number of $\Jb(R)$ (this
+rests on a recent preprint; in examples it is a computation), which is conjecturally the dimension of $\M(R)$. For torus knots $\M(R)$ is the graded ring of $Q_0$; for cables it is not. We record the
+statements, because this is the place where the geometry of the family enters, and because the comparison shows that $\M(R)$ is not
+obtained from $Q_0$ in the obvious way. The proofs are in our notes and are not reproduced here.
+
+\subsection{The canonical slice and the form}
+Let $x=t^n$ and $y_0\in t^{n+1}\C[[t]]$ with $R=\C[[x,y_0]]$; write $\xi$ for $t$ when it is used as the $n$-th root of $x$, so that $y_0=y_0(\xi)$
+is the Puiseux root of $R$. Let $C$ be the rational projective curve with the one singular point $R$ which is glued from $R$ and the affine line
+with coordinate $\xi^{-1}$; then $H^1(C,\OO_C)=\OO/R$. The \emph{canonical slice} $T_0$ is the formal family of the plane branches with Puiseux root
+\[y_\nu=y_0(\xi)+\nu,\qquad\nu=\sum_{j\ge1}\nu_j\,\xi^{-n-j}\quad(\text{a polynomial in }\xi^{-1}\text{ with nilpotent coefficients}),\]
+subject to the condition that the characteristic polynomial of $y_\nu$ over the Laurent series in $x$ has coefficients without poles. It is
+smooth of dimension $\delta$, and the coefficients $\nu_g$, $g$ a gap of the semigroup of $R$, are coordinates on it. Each $y_\nu$ defines a
+curve $C_\nu$ in the same way. Let $\pi\colon X\to T_0$ be the relative compactified Jacobian of this family and $x_0\in X$ the point of the central
+fibre $\Jb(R)$ given by the module $\OO$. Near $x_0$ a point of $X$ with values in an Artinian ring $\Lambda$ is a pair $(\nu,M)$, where
+$M\subset\Lambda((\xi))$ is a lattice stable under $x$ and $y_\nu$, taken up to the units of $\Lambda[\xi^{-1}]$. A tangent vector is a pair
+$(\iota,\theta)$: $\iota$ a tangent vector of $T_0$ and $\theta$ a $\Lambda((x))$-linear endomorphism of $\Lambda((\xi))$ with
+$\iota+[y_\nu,\theta]\in\operatorname{End}_{\Lambda[[x]]}(M)$, taken modulo $\operatorname{End}_{\Lambda[[x]]}(M)+\Lambda[\xi^{-1}]$. Put
+\[\omega\bigl((\iota,\theta),(\iota',\theta')\bigr)=\operatorname{Res}_x\operatorname{Tr}\bigl(\iota\,\theta'-\iota'\,\theta+y_\nu[\theta,\theta']\bigr)\,dx,\qquad
+H_h(\nu)=\operatorname{Res}_\xi\bigl(h\,y_\nu\,dx\bigr)\quad(h\in\C((\xi))).\]
+For $h\in\C((\xi))$ let $\xi_h$ be the vector field $M\mapsto(1+\varepsilon h)M$ on $X$; it depends only on the class of $h$ in
+$H^1(C_\nu,\OO)$, and these are the vector fields of the action of the Jacobians of the curves $C_\nu$.
+
+\begin{theorem}[the symplectic form]\label{thm:S}
+\begin{itemize}
+\item[(a)] The germ of $X$ at $x_0$ is smooth of dimension $2\delta$, and $\omega$ is a well defined closed $2$-form on it which is
+non-degenerate: a symplectic form.
+\item[(b)] For every $h$: $i(\xi_h)\,\omega=-d(H_h\circ\pi)$. So the Jacobian acts by Hamiltonian flows, with Hamiltonians pulled back from the
+base; $H_{\xi^j}=n\,\nu_j$, so that the gap coefficients $n\nu_g$ of the Puiseux root are coordinates of the base whose flows are the
+one-parameter groups of the Jacobian.
+\item[(c)] The functions pulled back from $T_0$ Poisson-commute, and $\dim T_0=\frac12\dim X$: the map $\pi$ is a Lagrangian fibration.
+\end{itemize}\end{theorem}
+\status{Proved in our notes. One automated referee read the proof and found no error in (a)--(c), and three gaps (the smoothness of $X$
+for the formal family, the stabiliser of a lattice in the units of $\Lambda[\xi^{-1}]$, the use of a result on finite-type bases over a
+formal base); the repairs were written afterwards and have not been re-read. Checked by exact computation: at $x_0$, in the chart of the
+Hilbert scheme of $\delta$ points of the plane at the conductor ideal, $\omega$ is equal to the standard form of the Hilbert scheme, for $12$
+curves with $\delta\le8$; whether the two forms agree away from $x_0$ is not known to us. The statements are for the germ at $x_0$; for the
+other points of the central fibre we have only a sketch.}
+
+\begin{remark}[related results]For homogeneous elements, which include the singularities $x^m=y^n$, a symplectic space with a Lagrangian
+central fibre homeomorphic to the affine Springer fibre is constructed in \cite{BBMY}; Oblomkov and Yun \cite[Section 3.4]{OY} prove that
+the relative compactified Jacobian over the space of curves of the same degree in a weighted projective plane is smooth and conjecture
+a Poisson structure on it. We have not compared either with the form above. We found no statement of this kind for branches which
+are not quasi-homogeneous.\end{remark}
+\status{\cite{BBMY}: the abstract was read by us, the theorem in question by an automated assistant only. A negative search of the
+literature is not a proof of novelty.}
+
+\subsection{The zero scheme and $Q_0$}
+Let $v$ be the class of $t$ in $\OO/R=H^1(C,\OO_C)$, $\xi_v$ its vector field on $X$, and $Z_R\subset X$ the zero scheme of $\xi_v$. Put
+\begin{gather*}G_0(a_2,\dots,a_n)=-\operatorname{Res}_\varphi\bigl(\varphi\ y_0(\xi)\,dx\bigr),\\
+x=\varphi^n+a_2\varphi^{n-2}+\dots+a_n,\qquad\xi=x^{1/n}=\varphi\,\bigl(1+a_2\varphi^{-2}+\dots+a_n\varphi^{-n}\bigr)^{1/n},\end{gather*}
+where everything is expanded in descending powers of $\varphi$ and $\operatorname{Res}_\varphi$ is the coefficient of $\varphi^{-1}d\varphi$. It is a
+power series in $a_2,\dots,a_n$ (a polynomial for $y_0=t^m$), and
+\[Q_0:=\C[[a_2,\dots,a_n]]\Big/\Bigl(\frac{\partial G_0}{\partial a_2},\dots,\frac{\partial G_0}{\partial a_n}\Bigr).\]
+\begin{theorem}[the zero scheme]\label{thm:Q0}
+\begin{itemize}
+\item[(a)] $x_0$ is the only zero of $\xi_v$ on the central fibre, and $Z_R$ is the scheme of maps: its points over $\Lambda$ are the
+deformations of the normalisation $\mathbb P^1\to C$ to maps into the curves of the family. The same holds for every class $v$ outside the
+hyperplane $(R+t^2\OO)/R$.
+\item[(b)] $Z_R$ is the critical scheme of the function $H=H_\xi\circ\pi=n\,\nu_1\circ\pi$ on $X$, and it is the locus where the differential of $\pi$
+vanishes.
+\item[(c)] The ring of functions of $Z_R$ is $Q_0$; the variables $a_j$ are the coefficients of $x=\varphi^n+a_2\varphi^{n-2}+\dots+a_n$ in a
+normalised parameter $\varphi$ of the deformed map.
+So $Q_0$ is finite-dimensional, a complete intersection, and it is the Milnor algebra of the function $H$ on the smooth germ $(X,x_0)$ as
+well as of the polynomial $G_0$; the class of $H$ in it is the class of $G_0$.
+\item[(d)] $\dim Q_0=\chi(\Jb(R))$.
+\end{itemize}\end{theorem}
+\status{(a)--(c): proved in our notes, each note read by one automated referee (no false statement found; the repairs of the gaps were
+not re-read). (d) is deduced there from \cite[Theorem 3.6]{Zh} and \cite[Theorem 1]{FGvS}; the preprint \cite{Zh} was not checked by us, so
+(d) is conditional on it. On the nine curves of Proposition~\ref{prop:Q0} below, $\dim Q_0=\dim\M(R)$ by direct computation.}
+
+\begin{example}For the cusp $(t^2,t^3)$: $G_0=\frac18a_2^3$ and $Q_0=\C[a_2]/(a_2^2)$, of dimension $2$. For $(t^3,t^4)$:
+\[G_0=-\tfrac1{81}a_2^4+\tfrac29a_2a_3^2,\qquad Q_0=\C[a_2,a_3]\big/\bigl(a_2a_3,\ a_3^2-\tfrac29a_2^3\bigr),\]
+of dimension $5$, with basis $1,a_2,a_3,a_2^2,a_2^3$. This ring is Gorenstein, with socle spanned by $a_2^3$. Its graded ring for the powers of
+the maximal ideal is $\C[b_1,b_2]/(b_1b_2,\,b_2^2,\,b_1^4)$, $b_i$ the class of $a_{i+1}$: the relation $b_1^4$ comes from
+$a_2(a_3^2-\frac29a_2^3)-a_3(a_2a_3)$. This is the ring $\M(3)$ of the example at the end of Section~\ref{sec:torus}, with $p_i=b_i$; it is not
+Gorenstein.\end{example}
+
+\subsection{$Q_0$ and $\M(R)$}
+Give $a_i$ the weight $i$; this defines a filtration $F$ of $Q_0$ (a grading if $y_0=t^m$). Take the graded ring for $F$ and then the graded
+ring for the powers of the maximal ideal. The result $\operatorname{gr}_{\mathfrak m}\operatorname{gr}_FQ_0$ is a bigraded ring, in which the
+class $b_i$ of $a_{i+1}$ has bidegree (weight $-$ order, order) $=(i,1)$, the bidegree of $p_i$ in $\M(R)$.
+
+\begin{proposition}[verified by computer]\label{prop:Q0}
+\begin{itemize}
+\item[(i)] The bigraded Hilbert functions of $\operatorname{gr}_{\mathfrak m}\operatorname{gr}_FQ_0$ and of $\M(R)$ are equal for the nine
+branches $(t^3,t^4)$, $(t^3,t^7)$, $(t^3,t^7+t^8)$, $(t^4,t^5)$, $(t^4,t^5+t^7)$ and $\langle4,6,13\rangle$, $\langle4,6,15\rangle$, $\langle4,6,17\rangle$,
+$\langle4,6,19\rangle$.
+\item[(ii)] For thirteen torus knots, $T(2,3)$, $T(2,5)$, $T(2,9)$, $T(3,4)$, $T(3,5)$, $T(3,7)$, $T(3,8)$, $T(3,10)$, $T(4,5)$, $T(4,7)$, $T(4,9)$,
+$T(5,6)$, $T(5,7)$, the map $p_i\mapsto\frac{(-1)^i}n\,b_i$ is an isomorphism of bigraded rings from $H^*(\Jb(R))$, presented by the power sums
+$p_i$, onto $\operatorname{gr}_{\mathfrak m}Q_0$.
+\item[(iii)] For $\langle4,6,2N+1\rangle$, $N=6,7,8,9$, the two bigraded rings are isomorphic, but not by the map of (ii): one must send
+$p_1,p_2,p_3$ to $b_1$, $b_2$, $c_Nb_3$ with $c_N=\frac{25}{28},\frac{31}{50},\frac{37}{78},\frac{43}{112}$.
+\item[(iv)] For $\langle4,10,21\rangle$ and $\langle4,10,23\rangle$ the bigraded Hilbert functions agree, and the two rings are not isomorphic. For
+$\langle6,8,25\rangle$, $\langle6,8,27\rangle$, $\langle6,9,19\rangle$ and $\langle6,10,31\rangle$ there is no isomorphism of bigraded rings, and for the first two
+the bigraded Hilbert functions differ, in exactly two bidegrees.
+\item[(v)] In all the cases of (iii) and (iv) the two ideals of relations coincide, with $p_i=b_i$, in all weights below the first one in
+which they differ.
+\end{itemize}\end{proposition}
+\status{(i): checked again for this draft from stored outputs (exact over $\Q$ for $Q_0$, modulo a prime for $\M$). (ii)--(v): from our
+record, exact over $\Q$ except for $\langle6,8,27\rangle$, $\langle6,9,19\rangle$, $\langle6,10,31\rangle$ (modulo one prime); not recomputed for this draft. In
+(ii) the ring $H^*(\Jb(R))$ was computed from the fixed points of the torus, using \cite[Theorem 1.1.2]{OY}; for the twelve of these knots
+which are among the pairs of Proposition~\ref{prop:torusnum} it is $\M(R)$ by Theorem~\ref{thm:torus}. In (iii)--(v) the ring compared with
+$Q_0$ is $\M(R)$.}
+
+\begin{remark}[what the comparison says]\label{rem:Q0}(1) For torus knots, statement (ii) contains, for these thirteen knots, a conjecture
+of Oblomkov and Yun \cite[Conjecture 1.1.7]{OY}, which relates the perverse filtration of $H^*(\Jb(R))$ to the powers of the maximal ideal of
+a graded ring that is our $Q_0$; we verified it through their numerical criterion \cite[Corollary 1.1.9]{OY}.
+For these knots $Q_0$ is also the spherical part of the finite-dimensional representation of the rational Cherednik algebra of slope
+$m/n$ \cite[Theorem 4.3]{Go}. With (ii), the level of $\M(R)$, which is the number of factors $p_k$, is the order for the powers of the maximal
+ideal of $Q_0$.
+
+(2) For cables the zero scheme still has the right length, and its relations agree with those of $\M(R)$ up to a certain weight, but
+its graded ring is a different ring: already for $\C[[t^4,t^{10}+t^{11}]]$ no rescaling of the generators carries one ideal to the other. So
+$\M(R)$ is not the graded ring of $Q_0$ for these filtrations, and the lower bound of Theorem~\ref{thm:L} is a statement about $\M(R)$, not
+about $Q_0$.
+
+(3) $Q_0$ is Gorenstein, being a complete intersection, and so is $\operatorname{gr}_FQ_0$ in the cases computed ($T(4,5)$, $\langle4,6,13\rangle$,
+$\langle4,10,21\rangle$, $\langle4,10,23\rangle$, $\langle6,8,25\rangle$: a one-dimensional socle in weight $2\delta$). $\M(R)$ is not Gorenstein for
+$n\ge3$ (Section~\ref{sec:rings}). The duality is lost in the passage to the graded ring for the powers of the maximal ideal; $\M(R)$ has
+instead the symmetry of Remark~\ref{rem:obs}(a).\end{remark}
+\status{The identification with the representation of the Cherednik algebra is quoted: the theorem of \cite{Go} was read by an automated
+assistant in a rendering of the arXiv version, and its abstract by us. The statements of \cite{OY} were read in the source.}
+
 \section{What is open}\label{sec:open}
 \paragraph{Purity.} The first hypothesis of Theorem~\ref{thm:cond} is the conjecture that $\Jb(R)$ and $\Fl(R)$ have no odd cohomology. Outside the
 equivalued case \cite{GKM} we know of no argument that does not construct a paving for the particular curve. Three remarks on where the
@@ -829,6 +1081,12 @@ relation with coloured superpolynomials of Section~\ref{sec:jordan}.
 \paragraph{Beyond hooks.} We have no proof of Proposition~\ref{prop:tower} for any tower with a non-empty tail, no description of the seeds
 $G_{\mathrm{tail}}$ in general, and no computation of $F_R$ for multiplicity $6$, where the cables of $T(3,2)$ with three strands first appear.
 
+\paragraph{Torus knots and $Q_0$.} Conjecture~\ref{conj:rational} is open for every pair $(n,m)$ outside the seventeen of
+Proposition~\ref{prop:torusnum}; for each pair it is a finite computation, and in general it is a problem about spaces of polynomials. We do
+not know a construction of $\M(R)$ from the symplectic family of Section~\ref{sec:Q0}: the ring $Q_0$ has the right length, and its graded
+ring is $\M(R)$ for torus knots, but for cables the two rings differ (Proposition~\ref{prop:Q0}). The notes behind
+Theorems~\ref{thm:S} and~\ref{thm:Q0} need a reader.
+
 \section*{Acknowledgements}
 The author thanks Ivan Cherednik for conversations.
 
@@ -840,17 +1098,24 @@ proofs have not been checked by a mathematician are marked as such.
 
 \begin{thebibliography}{99}
 \bibitem{AK} A. B. Altman, S. L. Kleiman, \emph{Compactifying the Picard scheme}, Adv. Math. 35 (1980), no. 1, 50--112.
+\bibitem{BBMY} R. Bezrukavnikov, P. Boixeda Alvarez, M. McBreen, Z. Yun, \emph{Non-abelian Hodge moduli spaces and homogeneous affine Springer fibers}, Pure Appl. Math. Q. 21 (2025), no. 1, 61--130; arXiv:2209.14695.
 \bibitem{BM} W. Borho, R. MacPherson, \emph{Partial resolutions of nilpotent varieties}, Ast\'erisque 101--102 (1983), 23--74.
+\bibitem{CO} E. Carlsson, A. Oblomkov, \emph{Affine Schubert calculus and double coinvariants}, arXiv:1801.09033.
 \bibitem{CP1} I. Cherednik, I. Philipp, \emph{DAHA and plane curve singularities}, Algebr. Geom. Topol. 18 (2018), no. 1, 333--385; arXiv:1605.00978.
 \bibitem{CP2} I. Cherednik, I. Philipp, \emph{Modules over plane curve singularities in any ranks and DAHA}, J. Algebra 520 (2019), 186--236; arXiv:1711.07605.
 \bibitem{Ch} I. Cherednik, \emph{Superpolynomials of algebraic links}, Q. J. Math. 76 (2025), no. 3, 883--944; arXiv:2410.14703.
 \bibitem{FGvS} B. Fantechi, L. G\"ottsche, D. van Straten, \emph{Euler number of the compactified Jacobian and multiplicity of rational curves}, J. Algebraic Geom. 8 (1999), no. 1, 115--133; arXiv:alg-geom/9708012.
 \bibitem{GKM} M. Goresky, R. Kottwitz, R. MacPherson, \emph{Purity of equivalued affine Springer fibers}, Represent. Theory 10 (2006), 130--146; arXiv:math/0305141.
+\bibitem{Go} E. Gorsky, \emph{Arc spaces and DAHA representations}, Selecta Math. (N.S.) 19 (2013), no. 1, 125--140; arXiv:1110.1674.
+\bibitem{GM} E. Gorsky, M. Mazin, \emph{Compactified Jacobians and $q,t$-Catalan numbers, I}, J. Combin. Theory Ser. A 120 (2013), 49--63; arXiv:1105.1151.
+\bibitem{GMV} E. Gorsky, M. Mazin, M. Vazirani, \emph{Affine permutations and rational slope parking functions}, Trans. Amer. Math. Soc. 368 (2016), 8403--8445; arXiv:1403.0303.
 \bibitem{Ha} M. Haiman, \emph{Vanishing theorems and character formulas for the Hilbert scheme of points in the plane}, Invent. Math. 149 (2002), no. 2, 371--407; arXiv:math/0201148.
+\bibitem{Hi} T. Hikita, \emph{Affine Springer fibers of type $A$ and combinatorics of diagonal coinvariants}, Adv. Math. 263 (2014), 88--122; arXiv:1203.5878.
 \bibitem{Ki} O. Kivinen, \emph{Opposite filtrations on the parabolic compactified Jacobian}, arXiv:2611.26789.
 \bibitem{Mac} I. G. Macdonald, \emph{Symmetric functions and Hall polynomials}, 2nd ed., Clarendon Press, Oxford University Press, 1995.
 \bibitem{Ob} A. Oblomkov, \emph{Motivic polynomiality and elliptic Hall operators for plane branches}, arXiv:2612.10126.
 \bibitem{OY} A. Oblomkov, Z. Yun, \emph{The cohomology ring of certain compactified Jacobians}, arXiv:1710.05391.
 \bibitem{Yun} Z. Yun, \emph{Perverse filtration on the cohomology of affine Springer fibers}, arXiv:2606.01507.
+\bibitem{Zh} Y. Zhao, \emph{Stable maps, multiplicities, and compactified Jacobians}, arXiv:2604.05659.
 \end{thebibliography}
 \end{document}
