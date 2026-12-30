@@ -1098,6 +1098,33 @@ instead the symmetry of Remark~\ref{rem:obs}(a).\end{remark}
 \status{The identification with the representation of the Cherednik algebra is quoted: the theorem of \cite{Go} was read by an automated
 assistant in a rendering of the arXiv version, and its abstract by us. The statements of \cite{OY} were read in the source.}
 
+\begin{remark}[the relation for cables, in more detail]\label{rem:strings}Let $R$ have the Puiseux root $t^{m_1}+t^{m_2}$ with
+$e=\gcd(n,m_1)>1$. Three statements describe how the two rings are related when they are not isomorphic.
+
+(1) \emph{The leading term gives the same ring.} Let $A^S$ be the quotient of $\Q[a_2,\dots,a_n]$ by the gradient of the potential of the
+leading term $t^{m_1}$ alone; it is a ring of dimension one. Its graded ring for the powers of the maximal ideal is the limit, for
+$h\to\infty$, of the rings $\M(s,e^h)$, where $s$ is the sequence given by the Euclidean algorithm for $(n,m_1)$ and $e^h$ stands for $h$ further
+points of multiplicity $e$; the identification is $a_j=p_{j-1}$, with no constants.
+
+(2) \emph{The second term cuts the same strings, with different constants.} For $e=2$ this common ring is free over $\Q[p_1]$ with a basis
+of monomials $\tau$ in $p_2,\dots,p_{n-1}$, and both $\M(R)$ and $\operatorname{gr}_FQ_0$ are obtained from it by cutting the string
+$\tau,p_1\tau,p_1^2\tau,\dots$ of every $\tau$ at the same length $\delta+1-w(\tau)$, $w$ the weight: the relation is
+$p_1^{\delta+1-w(\tau)}(\tau+\text{corrections})$. The corrections differ. In $\M(R)$ they follow from the rule
+\[I(n_1,\dots,n_r,2^h)=\Bigl\{f:\ \frac{\partial^jf}{\partial p_1^j}\in I(n_1,\dots,n_r)\ \text{for }0\le j\le h\Bigr\},\]
+which holds for every sequence, by the tensor form (Proposition~\ref{prop:tensor}): a double point contributes $\Q[\varepsilon]/(\varepsilon^2)$,
+with $p_1\mapsto p_1+\varepsilon$ and $p_k\mapsto p_k$ for $k\ge2$. In $\operatorname{gr}_FQ_0$ the cut makes the ring Gorenstein, and its constants obey no such rule.
+The ratios of corresponding constants lie between $0.67$ and $1.08$ in the cases computed.
+
+(3) \emph{The common part.} Consequently the graded ring of $\M(R)$ for the powers of $p_1$, and the ring obtained from
+$\operatorname{gr}_FQ_0$ by passing to the graded ring for the powers of $a_2$ and then for the powers of the maximal ideal, are the same
+ring, with the relations $p_1^{\delta+1-w(\tau)}\tau$; its Hilbert series is that of $\M(R)$.\end{remark}
+\status{From our record, exact over $\Q$, not recomputed for this draft. (1): in all weights up to a bound between $30$ and $40$, for the six
+leading terms $(n;m_1)=(4;6)$, $(4;10)$, $(4;14)$, $(6;8)$, $(6;10)$, $(6;9)$; a conjecture in general. For coprime $(n,m_1)$ the same
+statement is Proposition~\ref{prop:Q0}(ii). (2), (3): for $\langle4,6,13\rangle,\dots,\langle4,6,19\rangle$, $\langle4,10,21\rangle$, $\langle4,10,23\rangle$,
+$\langle4,14,29\rangle$, $\langle4,14,31\rangle$ and $\langle6,8,25\rangle$; for the last curve one correction of $\operatorname{gr}_FQ_0$ lowers the order, which
+is why its Hilbert function differs from that of $\M(R)$ in two bidegrees. The displayed rule is proved by the argument indicated.}
+
+
 \section{Knots which are not links of singularities, and genus two}\label{sec:genus2}
 % Record: report 48.245 (virtual classes are knots; the curve; the gap flag; genus two at a = -t^2), 48.246 (order ideals; flags; Coxeter
 % knots of 2407.18123), 48.248 (deformation of <4,6,13>; the three-term identity; Add. 6, 7, 13, 15: genus-two words and twists).
