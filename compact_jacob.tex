@@ -80,7 +80,9 @@ the DAHA superpolynomial on nineteen links (Proposition~\ref{prop:A}). We prove 
 part of Conjecture~\ref{conj:char}, which says that $F_R$ \emph{is} this count, in all components. Theorem~\ref{thm:CP} proves
 Conjecture~\ref{conj:char}, and the conjecture of \cite{CP1,CP2} for all branches with the multiplicity sequence of $R$, from four statements:
 purity by level (P), the count by level (N), the compatibility (S) of the Springer action, and the identity (D) between the hook
-polynomial and the DAHA superpolynomial; (N) and (D) are identities between explicit polynomials. The components outside the hooks are not seen
+polynomial and the DAHA superpolynomial; (N) and (D) are identities between explicit polynomials. In the constructions through double
+affine Hecke algebras the superpolynomial is the value of an evaluation; the complete character $F_R$ is what stands before the evaluation
+(Remark~\ref{rem:before}). The components outside the hooks are not seen
 by the superpolynomial; for them we give evidence in Section~\ref{sec:beyond}. Section~\ref{sec:jordan} describes the mechanism behind these counts: one
 blow-up step is a product of a base and of universal fibres, the Jordan models of a torus knot (Theorem~\ref{thm:step}); for the trefoil the
 models give the coloured superpolynomials as triangular sums; and the character can be read in three bases, the standard one, the Jordan
@@ -675,6 +677,23 @@ $(4,2,2)$&dimensions of the components $s_4,s_{31},s_{22},s_{211},s_{1111}$: $23
 \end{tabular}
 \caption{The character $F_R$ for small sequences. The coefficient of $s_n$ is the Hilbert series of $\M(R)$; the hooks give $P_R$.}\label{tab:F}
 \end{table}
+
+\begin{remark}[before the evaluation]\label{rem:before}In the constructions of superpolynomials through double affine Hecke algebras
+\cite{CP1} and through the elliptic Hall algebra \cite{Ob}, the polynomial in $q,t,a$ is the last step: it is the value of an evaluation
+functional on a symmetric function, or on an element of the polynomial representation, which is built from the Puiseux pairs. The
+statements of this section say what that object is before it is evaluated: it is the character $F_R$ of $\Mfl(R)$. The superpolynomial is its evaluation on
+hooks ($P_R$, Proposition~\ref{prop:A}); for the sequences $(n^j)$ the character is $q^{j\binom n2}\omega\nabla^je_n$
+(Proposition~\ref{prop:tower}), where conjugation by $\nabla$ is the action of one generator of the modular group on the operators; and by
+Conjecture~\ref{conj:char} its coefficients in the basis of the functions $\Ht_\kappa$ are the numbers of modules of each Jordan type. So the
+superpolynomial forgets every component of $F_R$ outside the hooks, and the complete character is the invariant which the rings of this
+paper compute.
+\status{Tested in our record on the side of the operators as well: for eight torus knots with at most five strands, and for four cables
+of the trefoil with two and three strands, the symmetric function obtained by applying the word of the knot to $1$ (the word is formed from
+the multiplication by $e_1$ and an operator diagonal in the Macdonald basis, by the substitutions which represent the two generators of the
+modular group) has, in the basis $\Ht_\kappa$, the counts of modules by Jordan type as coefficients. That computation used other
+normalisations (all modules, not only those containing a unit) and was not repeated for this draft. We have not compared $F_R$ with the
+symmetric function to which the evaluation is applied in \cite[Theorem 1.3]{Ob}, nor with the elements of the polynomial representation in
+\cite{CP1}, beyond the equality of the evaluated polynomials.}\end{remark}
 
 \section{Jordan models, one blow-up step, and three bases}\label{sec:jordan}
 % Record: generalised_miracle_rank_n.tex (Theorems A, B; Nov 9), notes/proofs/miracle_proof.tex (Nov 7), notes/proofs/flagged_degeneration.tex
