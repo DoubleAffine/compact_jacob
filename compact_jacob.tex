@@ -30,7 +30,8 @@ variables, which we compare with the superpolynomials of Cherednik and the autho
 through counts of flagged modules. For nineteen links (eight torus knots and eleven cables of torus knots) we verify by computer that it is the
 DAHA superpolynomial, in every power of the third variable. We show that the flags counted in \cite{CP1,CP2} are the hook part of the count of
 modules by Jordan type, so that the conjecture of \cite{CP1,CP2} becomes the hook part of one identity between $F_R$ and that count; we verify
-this identity in all its components on seven curves.
+this identity in all its components on seven curves, and we prove it, and with it the conjecture of \cite{CP1,CP2} for $R$, assuming purity
+by level, a compatibility of the Springer action with tautological classes, and two explicit identities between polynomials.
 \end{abstract}
 
 {\small\setcounter{tocdepth}{2}\tableofcontents}
@@ -69,15 +70,20 @@ the isomorphism respects the symmetric group. By a theorem of Oblomkov \cite{Ob}
 sequence, so the numerical hypothesis is an identity between two explicit functions of that sequence; it has been proved for multiplicity at most $4$, in notes that are not yet refereed. Section~\ref{sec:super} is about the character $F_R$ of $\Mfl(R)$. Its hook components form a polynomial $P_R(q,t,a)$, which we find equal to
 the DAHA superpolynomial on nineteen links (Proposition~\ref{prop:A}). We prove (Lemma~\ref{lem:dict}) that the flags of modules counted in
 \cite{CP1,CP2} are the hook part of the count of all modules by the Jordan type of $y$ on $M/xM$; so the conjecture of \cite{CP1,CP2} is the hook
-part of Conjecture~\ref{conj:char}, which says that $F_R$ \emph{is} this count, in all components. The components outside the hooks are not seen
+part of Conjecture~\ref{conj:char}, which says that $F_R$ \emph{is} this count, in all components. Theorem~\ref{thm:CP} proves
+Conjecture~\ref{conj:char}, and the conjecture of \cite{CP1,CP2} for all branches with the multiplicity sequence of $R$, from four statements:
+purity by level (P), the count by level (N), the compatibility (S) of the Springer action, and the identity (D) between the hook
+polynomial and the DAHA superpolynomial; (N) and (D) are identities between explicit polynomials. The components outside the hooks are not seen
 by the superpolynomial; for them we give evidence in Section~\ref{sec:beyond}. Section~\ref{sec:jordan} describes the mechanism behind these counts: one
 blow-up step is a product of a base and of universal fibres, the Jordan models of a torus knot (Theorem~\ref{thm:step}); for the trefoil the
 models give the coloured superpolynomials as triangular sums; and the character can be read in three bases, the standard one, the Jordan
 model (Hall--Littlewood) basis and the Macdonald basis.
 
 \paragraph{Status of the statements.} This is a draft, and the proofs are at different stages. A statement followed by a proof is proved
-here. For Theorem~\ref{thm:L} and for some propositions of Section~\ref{sec:rings} only an outline is given: complete arguments exist in
-notes which have been checked by automated referees (see the disclosure at the end) but not yet by a second mathematician. Statements found
+here, but not every proof has been read by someone else: the proof of Theorem~\ref{thm:L} is transcribed from notes which have been
+checked by automated referees (see the disclosure at the end) and not yet by a second mathematician, and it quotes three results from the
+literature; some proofs were written for this draft and are not refereed at all. For some propositions of Section~\ref{sec:rings} no proof is
+given yet. Statements found
 by computer are called verified, with the list of cases. A blue note after each statement says which of these applies.
 
 \paragraph{Relation to other work.} For $R=\C[[t^p,t^q]]$ the variety $\Jb(R)$ is paved by affine spaces, and Oblomkov and Yun proved that its
@@ -214,24 +220,124 @@ those between the $p_k$, $\xi_a$ in $H^*(\Fl(R))$ lie in $I^{fl}(R)$ (here the i
 zero on $\Delta$). So there are surjections of graded rings
 \[T(R)\twoheadrightarrow\M(R),\qquad T^{fl}(R)\twoheadrightarrow\Mfl(R),\]
 and $\dim H^{2d}(\Jb(R))\ge\dim\M(R)_d$, $\dim H^{2d}(\Fl(R))\ge\dim\Mfl(R)_d$.\end{theorem}
-\status{The complete proof is not in this draft. It is written in notes; the part for $\Jb$ has been checked by automated referees (the key
-Lemma twice), the part for $\Fl$ once and narrowly. No person other than the author has read either.}
+\status{The proof below is transcribed from our notes. The part for $\Jb$ has been checked by automated referees (Lemma~\ref{lem:D} twice, in
+full); the part for $\Fl$ once and narrowly, and the repairs made after that report were not re-read. No second mathematician has read it.
+Quoted inputs: the relative compactified Jacobian with its universal sheaf \cite{AK} (only the bibliographic data of this source were
+checked, the text was not opened), the family of projective curves \cite{FGvS}, and the paving of \cite{GKM} (Theorems 0.1, 0.2 there; statements
+read).}
 
-\paragraph{Outline of the proof.} Induction on the length of the multiplicity sequence; let $R'$ be the blow-up of $R$.
-(1) \emph{Deformation.} Translating the strict transform off the exceptional curve gives a $\delta$-constant family whose general member has two
-singular points: one isomorphic to $R'$ and an ordinary $n$-fold point $D$ ($n$ smooth branches with distinct tangents).
-(2) \emph{Specialisation.} Put the family on projective curves and form the relative compactified Jacobian with its universal sheaf
-(\cite{AK}, quoted; and \cite{FGvS} for the existence of the family of projective curves). The total space retracts to the central fibre, so
-restriction to a general fibre is a ring homomorphism from the cohomology of the central fibre; it sends $p_k$ to
-$p_k\otimes1+1\otimes p_k$ in the cohomology of the product of the local factors at $R'$ and at $D$. So a relation between the $p_k$ on $\Jb(R)$
-is a relation in $T(R')\otimes T(D)$.
-(3) \emph{The ordinary $n$-fold point.} Its local factor is an affine Springer fibre of an equivalued element of a split torus; by \cite{GKM} it is
-paved by affine spaces, so its closed finite unions of pieces are equivariantly formal for the torus $(\C^*)^n$. The fixed points are indexed by
-$\Z^n$, and localisation along the one-dimensional orbits shows that a relation $g$ between the $p_k$ satisfies
-$g\bigl(\sum_ma_my_m^k\bigr)\in(e_1(y),\dots,e_n(y))$ for every $a\in\Z^n$. The quotient of $\Q[p]$ by the ideal of all such $g$ is
-$\Q[E]\cdot\prod_{a<b}(x_a-x_b)$, by the classical description of the annihilator of the Vandermonde determinant.
-(4) By induction $T(R')$ maps onto $\M(R')$, and the image of $\Q[p]$ in $\M(R')\otimes\M(n)$ under $p_k\mapsto p_k\otimes1+1\otimes p_k$ is $\M(R)$.
-With flags the same steps are carried out in the affine flag variety, where the fixed points are indexed by $\Z^n\times S_n$.
+\paragraph{Notation.} $\Q[p]=\Q[p_1,p_2,\dots]$. $J(R)\subset\Q[p]$ is the kernel of $\Q[p]\to H^*(\Jb(R))$, and from now on $I(R)\subset\Q[p]$ denotes the kernel of
+$f\mapsto f(E)\Delta$; so Theorem~\ref{thm:L} says $J(R)\subset I(R)$. Similarly $J^{fl}(R),I^{fl}(R)\subset\Q[p,\xi]$. The proof is by induction on the
+length $r$ of the multiplicity sequence; for a smooth branch $\Jb$ is a point. Let $R'$ be the blow-up of $R$, with sequence $(n_2,\dots,n_r)$.
+
+\subsection{The deformation}
+Choose coordinates with $R=\C[[x,y]]/(f)$, $f=y^n+c_1(x)y^{n-1}+\dots+c_n(x)$, $\operatorname{ord}c_j>j$. Then $f(x,xu)=x^nG(x,u)$ with $G\in\C[[x]][u]$ monic
+of degree $n$, $G(0,u)=u^n$, and $R'=\C[[x]][u]/(G)$; $\delta(R)=\delta(R')+\binom n2$. Put
+\[f_\sigma(x,y)=(x-\sigma)^n\,G\Bigl(x,\frac y{x-\sigma}\Bigr),\qquad f_0=f .\]
+\begin{lemma}\label{lem:def}For $0<|\sigma|\ll1$ the curve $f_\sigma=0$ has, in a small ball, exactly two singular points: $(0,0)$, analytically
+isomorphic to $R'$, and $D=(\sigma,0)$, an ordinary $n$-fold point ($n$ smooth branches with distinct tangents). The family is
+$\delta$-constant.\end{lemma}
+\begin{proof}Away from $x=\sigma$ the map $(x,u)\mapsto(x,u(x-\sigma))$ is a local isomorphism carrying $\{G=0\}$ to $\{f_\sigma=0\}$, and $\{G=0\}$ is
+singular at most at the origin. Near $x=\sigma\ne0$ the discriminant of $G$ in $u$ does not vanish, so $G=\prod_j(u-u_j(x))$ with $u_j$ analytic and
+pairwise distinct, and $f_\sigma=\prod_j\bigl(y-u_j(x)(x-\sigma)\bigr)$. Finally $\delta(R')+\binom n2=\delta(R)$.\end{proof}
+With $x'=x-\sigma$, the branches at $D$ are $y=x'u_j$. Let $K_D=\C((x'))^n$, $\OO_D=\C[[x']]^n$, $\tilde u=\operatorname{diag}(u_j)$, $R_D=\C[[x']][x'\tilde u]\subset\OO_D$ the
+local ring at $D$, and $\mathrm{Sp}_D$ the space of $\C[[x']]$-lattices $M\subset K_D$ with $R_DM\subset M$: the affine Springer fibre of $\gamma=x'\tilde u$, an
+element of the diagonal torus all of whose root valuations are $1$.
+
+\subsection{Specialisation of the tautological classes}
+Let $C$ be an integral projective rational curve whose only singular point is $R$, and $\mathcal C\to\mathbb D$ a deformation over a disc which induces
+the family of Lemma~\ref{lem:def} at the singular point; it exists because the deformations of a projective curve map smoothly onto the
+deformations of its singular points \cite{FGvS}. The fibre $\mathcal C_\sigma$ is rational with the two singular points $R'$ and $D$. Let
+$\mathcal J\to\mathbb D$ be the relative compactified Jacobian and $\mathcal F$ its universal sheaf, rigidified along a section through smooth points
+\cite{AK}. Put $P_i=-i!\,\mathrm{ch}_i(R\pi_*\mathcal F)\in H^{2i}(\mathcal J)$. On $\mathcal J_0\cong\Jb(R)$ one has $P_i=p_i$: a sheaf with stalk $M\subset\OO$ at
+the singular point is a subsheaf of the direct image of the structure sheaf of the normalisation, with quotient $\OO/M$. Since $\mathcal J$ is proper
+over the disc, $H^*(\mathcal J)\cong H^*(\mathcal J_0)$, hence
+\begin{equation}\label{eq:sp}f\in J(R)\ \Longrightarrow\ f(P)|_{\mathcal J_\sigma}=0 .\end{equation}
+For a projective subvariety $Y\subset\mathrm{Sp}_D$ (inside one connected component), gluing local modules gives a morphism
+\[g_Y:\ \Jb(R')\times Y\longrightarrow\mathcal J_\sigma,\]
+which sends $(M',M_D)$ to the sheaf with stalk $M'$ at the point $R'$, stalk $M_D$ at $D$, and trivial elsewhere
+(it lands in the compactified Jacobian of some degree; twisting by a multiple of the rigidifying section changes $R\pi_*\mathcal F$ by a class with
+trivial Chern character, so the degree does not matter). The pull-back of $\mathcal F$ is a family of subsheaves of a fixed sheaf with quotient
+$\OO/M'\oplus x'^{-m}\OO_D/M_D$, $m\gg0$, so
+\begin{equation}\label{eq:add}g_Y^*P_i=p_i\otimes1+1\otimes P_i^D,\qquad P_i^D=\text{the power sums of the virtual bundle }\OO_D/M_D\text{ on }Y .\end{equation}
+\begin{lemma}\label{lem:spec}Let $J_D\subset\Q[p]$ be the ideal of the $f$ with $f(P^D)=0$ in $H^*(Y)$ for every $Y$. Then $J(R)$ lies in the kernel of
+$\Q[p]\to T(R')\otimes\Q[p]/J_D$, $p_k\mapsto p_k\otimes1+1\otimes p_k$.\end{lemma}
+\begin{proof}By \eqref{eq:sp}, \eqref{eq:add} and the K\"unneth formula, $f(p\otimes1+1\otimes P^D)=0$ in $H^*(\Jb(R'))\otimes H^*(Y)$ for every $Y$. In
+each degree the kernel of $\Q[p]\to H^*(Y)$ decreases with $Y$ and equals $J_D$ for $Y$ large, and $T(R')\otimes\Q[p]/J_D$ then injects into
+$H^*(\Jb(R'))\otimes H^*(Y)$ in the degrees of $f$.\end{proof}
+
+\subsection{The ordinary $n$-fold point}
+Let $T=(\C^*)^n$ be the diagonal torus acting on $K_D$ and $S=H_T^*(pt)=\Q[y_1,\dots,y_n]$. By \cite{GKM}, $\mathrm{Sp}_D$ is paved by affine spaces, its
+intersections with the orbits of an Iwahori subgroup containing $T(\C[[x']])$. We use the following consequence: every finite set of pieces lies in
+a closed union $Y$ of finitely many pieces, which is projective, $T$-stable and has $H^{\rm odd}(Y)=0$, hence is equivariantly formal. The fixed
+points of $T$ in $\mathrm{Sp}_D$ are the lattices $x'^a\OO_D$, $a\in\Z^n$, and the equivariant class $P_i^{D,T}$ restricts at the fixed point $a$ to
+$\sum_ma_my_m^i$ (the weight $y_m$ occurs $a_m$ times in $\OO_D/x'^a\OO_D$). Put $N=\binom n2$ and $\Delta(y)=\prod_{i<j}(y_i-y_j)$.
+\begin{lemma}\label{lem:D}If $f\in J_D$, then $f\bigl(\sum_ma_my_m^i\bigr)\in(e_1(y),\dots,e_n(y))\,\Q[y]$ for every $a\in\Z^n$.\end{lemma}
+\begin{proof}Let $f$ be homogeneous of degree $k$; fix $a$ and $b\in\mathbb N^n$ with $|b|=N-k$. Let $Y$ be as above, containing the points $wa$,
+$w\in S_n$, and, for every root $\alpha=y_i-y_j$ and every $w$, a chain of $T$-stable projective lines joining $wa$ to $s_\alpha wa$: in the two
+coordinates $i,j$ the lattices between $(c,d)$ and $(c+1,d-1)$ form a line which lies in $\mathrm{Sp}_D$ because the root valuation is $1$, and $T$ acts
+on it through $\pm\alpha$. For $h\in H_T^*(Y)$ the restrictions to fixed points therefore satisfy $h(\lambda)\equiv h(s_\alpha\lambda)$ modulo $\alpha$. Also
+$y^{wb}\equiv y^{s_\alpha wb}$ modulo $\alpha$. So $\sum_w\operatorname{sgn}(w)\,y^{wb}\,h(wa)$ is divisible by every root, hence by $\Delta(y)$, and
+\[\langle h,z\rangle:=\frac1{\Delta(y)}\sum_w\operatorname{sgn}(w)\,y^{wb}\,h(wa)\]
+defines an $S$-linear map $H_T^*(Y)\to S$ which lowers the degree by $k$. If $f(P^D)=0$ in $H^{2k}(Y)=H_T^{2k}(Y)/(y)H_T^{2k-2}(Y)$ (formality), then
+$f(P^{D,T})=\sum_jy_jg_j$ and $\langle f(P^{D,T}),z\rangle=\sum_jy_j\langle g_j,z\rangle=0$, because $\langle g_j,z\rangle$ has degree $-1$. On the other hand,
+with $(wa)_{w(m)}=a_m$,
+\[\langle f(P^{D,T}),z\rangle=\frac1{\Delta(y)}\sum_w\operatorname{sgn}(w)\ w\cdot\Bigl[f\Bigl(\sum_ma_my_m^i\Bigr)y^b\Bigr]=\pm\int_{Fl_n}f\Bigl(\sum_ma_my_m^i\Bigr)\,y^b,\]
+the integral over the flag variety of the class of this polynomial in $H^*(Fl_n)=\Q[y]/(e_1,\dots,e_n)$. It vanishes for all $b$, so the class is
+zero by Poincar\'e duality.\end{proof}
+
+\begin{lemma}\label{lem:Phi}If $g\in\Q[a_1,\dots,a_n,y_1,\dots,y_n]$ lies in the ideal generated by $e_1(y),\dots,e_n(y)$, then
+$g(y',\partial_x)\prod_{i<j}(x_i-x_j)=0$, where $a_m$ acts as multiplication by a new variable $y'_m$ and $y_m$ as $\partial/\partial x_m$. Consequently
+$f\in J_D$ implies $f(E)\prod_{i<j}(x_i-x_j)=0$, with $E_k=\sum_my'_m\partial_{x_m}^k$.\end{lemma}
+\begin{proof}$e_j(\partial_x)$ applied to the Vandermonde determinant is an alternating polynomial of smaller degree, hence zero. For the
+consequence: by Lemma~\ref{lem:D} the polynomial $f(\sum_ma_my_m^i)\in\Q[a]\otimes\Q[y]/(e)$ vanishes at all integer points $a$, hence is zero; and
+$a_my_m^k$ acts as $y'_m\partial_{x_m}^k$.\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:L} for $\Jb(R)$}
+Let $f\in J(R)$. By Lemma~\ref{lem:spec}, $f(p\otimes1+1\otimes p)=0$ in $T(R')\otimes\Q[p]/J_D$. By induction $u\mapsto u(E')\Delta'$ is a well defined map
+$T(R')\to\M(R')$, where $E'_k$ and $\Delta'$ are the operators and the product of Vandermonde determinants of the blocks $2,\dots,r$; by
+Lemma~\ref{lem:Phi}, $v\mapsto v(E'')\Delta''$ is well defined on $\Q[p]/J_D$, with $E''_k$ and $\Delta''$ those of the first block. The tensor product of the
+two maps is a homomorphism of modules over $\Q[p]\otimes\Q[p]$ into the polynomial ring in all the variables. Applying it,
+\[0=f(E'\otimes1+1\otimes E'')\,(\Delta'\otimes\Delta'')=f(E)\,\Delta,\]
+since $E_k=E'_k+E''_k$ and $\Delta=\Delta'\Delta''$. So $f\in I(R)$.\qed
+
+\subsection{Flags}
+Keep the family of Lemma~\ref{lem:def}. The function $x'=x-\sigma$ is defined on the part $U$ of the total space $\mathcal C$ inside the ball; it
+restricts to $x$ on $\mathcal C_0$ and, for $\sigma\ne0$, vanishes in $U\cap\mathcal C_\sigma$ only at $D$, to order one on each branch. The stalk of a torsion-free
+sheaf of rank one at such a point is free of rank $n$ over $\C\{x'\}$, and $\mathcal F$ is flat over $\mathcal J$; so $\mathcal E=\mathcal F|_U/x'\mathcal F|_U$ is
+a vector bundle of rank $n$ on $\mathcal J$ (local criterion of flatness), on which $y$ acts nilpotently on every fibre. At $\sigma=0$ it is the bundle
+$M/xM$. Let $\mathcal{F}l\to\mathbb D$ be the variety of complete flags of $\mathcal E$ stable under $y$; it is closed in the flag bundle of $\mathcal E$, hence
+proper over the disc, with $\mathcal{F}l_0=\Fl(R)$, and for $\sigma\ne0$ the flags live at the point $D$. The classes $P_k$ and
+$\Xi_i=c_1$ of the $i$-th step of the tautological flag restrict to $p_k,\xi_i$ on $\mathcal{F}l_0$, and as before
+$g\in J^{fl}(R)$ implies $g(P,\Xi)|_{\mathcal{F}l_\sigma}=0$. Let $\Fl_D$ be the variety of pairs ($M\in\mathrm{Sp}_D$, complete flag in $M/x'M$ stable under
+$\gamma$): the affine Springer fibre of $\gamma$ in the affine flag variety, again paved by affine spaces \cite{GKM}. Gluing gives
+$\Jb(R')\times Y'\to\mathcal{F}l_\sigma$ for projective $Y'\subset\Fl_D$, with $P_k\mapsto p_k\otimes1+1\otimes P_k^D$ and $\Xi_i\mapsto1\otimes\xi_i^D$. So, with
+$J^{fl}_D$ the ideal of relations between the $P^D_k,\xi^D_i$ on all $Y'$,
+\begin{equation}\label{eq:specfl}J^{fl}(R)\subset\ker\bigl(\Q[p,\xi]\to T(R')\otimes\Q[p,\xi]/J^{fl}_D\bigr),\qquad p_k\mapsto p_k\otimes1+1\otimes p_k,\quad\xi_i\mapsto1\otimes\xi_i .\end{equation}
+The fixed points of $T$ in $\Fl_D$ are the pairs $(a,w)$, $a\in\Z^n$, $w\in S_n$: the lattice $x'^a\OO_D$ with the coordinate flag whose $i$-th step is
+spanned by the class of $x'^{a_{w(i)}}e_{w(i)}$ (on $x'^a\OO_D/x'^{a+1}\OO_D$ the operator $\gamma$ is zero, so the fibre of $\Fl_D\to\mathrm{Sp}_D$ over a fixed
+point is the whole flag variety). The equivariant classes restrict to $P_k^{D,T}(a,w)=\sum_ma_my_m^k$ and $\xi_i^{D,T}(a,w)=y_{w(i)}$.
+
+\begin{lemma}\label{lem:Dfl}If $g\in J^{fl}_D$, then $g\bigl(\sum_ma_my_m^k;\ y_1,\dots,y_n\bigr)\in(e_1(y),\dots,e_n(y))\,\Q[y]$ for every $a\in\Z^n$.\end{lemma}
+\begin{proof}Let $w$ act on $\Q[y]$ by $(w\varphi)(y)=\varphi(y_{w(1)},\dots,y_{w(n)})$ and on $\Z^n$ by $(wa)_{w(j)}=a_j$. At the fixed point $(wa,w)$ the
+class $g(P^{D,T},\xi^{D,T})$ restricts to $w\cdot[g(\sum_ja_jy_j^k;\,y)]$. Fix $a$ and $b$ with $|b|=N-\deg g$ and put
+$\langle h,z\rangle=\Delta(y)^{-1}\sum_w\operatorname{sgn}(w)\,y^{wb}\,h(wa,w)$. As in Lemma~\ref{lem:D} it suffices to prove, for every root
+$\alpha=y_i-y_j$, $s=s_\alpha$, every $w$ and every $h\in H_T^*(Y')$ with $Y'$ large:
+\[h(wa,w)\equiv h(swa,sw)\pmod\alpha .\]
+(i) Inside the fibre over a fixed lattice $\lambda$, which is $Fl_n$, the points $(\lambda,v)$ and $(\lambda,sv)$ are joined by a $T$-stable line on
+which $T$ acts through $\pm\alpha$; so $h(\lambda,v)\equiv h(\lambda,sv)$.
+(ii) In $\mathrm{Sp}_D$ the points $\lambda_0=wa$ and $\lambda_r=swa$ are joined by the chain of lines of Lemma~\ref{lem:D}; the kernel $T'$ of $\alpha$ fixes each
+line pointwise. Let $M$ be a point of the line from $\lambda_k$ to $\lambda_{k+1}$ other than its ends. On $M/x'M$ the torus $T'$ acts with the weights
+$y_m$, $m\ne i,j$, on lines, and with one weight on a plane $B$; $\gamma$ vanishes on the lines and preserves $B$, where it is nilpotent of rank
+one because $M$ is not a fixed point. A complete flag fixed by $T'$ is given by an order of the weights, that of $B$ occurring twice, and a line
+$\ell\subset B$; it is stable under $\gamma$ exactly for $\ell=\ker\gamma|_B$. So for every order there is one $T'$-fixed point of $\Fl_D$ over $M$. The closure
+of its $T$-orbit is a $T$-stable curve on which $T$ acts through a multiple of $\alpha$, with end points $(\lambda_k,v)$ and $(\lambda_{k+1},v')$, where
+$\{v,v'\}=\{u,su\}$ are the two permutations compatible with the order (in the two limits $\ell$ becomes the two coordinate lines of $B$). Choosing
+the order with $\{u,su\}=\{w,sw\}$ gives $h(\lambda_k,v)\equiv h(\lambda_{k+1},v')$ with $v,v'\in\{w,sw\}$.
+Combining (ii) for $k=0,\dots,r-1$ with (i) at each $\lambda_k$ gives the congruence. Finitely many curves are used.\end{proof}
+By Lemma~\ref{lem:Dfl} and the first statement of Lemma~\ref{lem:Phi}, $v\mapsto v(E'',\partial)\Delta''$ is well defined on $\Q[p,\xi]/J^{fl}_D$, with values
+in $\Mfl(n)$. With \eqref{eq:specfl} and the surjection $T(R')\to\M(R')$ the argument of the previous subsection gives $g(E,\partial)\Delta=0$ for
+$g\in J^{fl}(R)$. This proves Theorem~\ref{thm:L}.\qed
 
 \begin{remark}[the Springer action]\label{rem:springer}The map $\Fl(R)\to\Jb(R)$ is the pull-back of the Springer resolution of the nilpotent cone
 along $M\mapsto(M/xM,\,y)$. So $S_n$ acts on the direct image of the constant sheaf, hence on $H^*(\Fl(R))$ and on $H^*_c(\Fl_l(R))$, compatibly
@@ -239,7 +345,7 @@ with the restriction maps and linearly over $H^*(\Jb(R))$; we normalise the acti
 a single Springer fibre it is classical that this action is compatible with the permutation of the Chern roots on the flag variety. We do not
 prove the corresponding statement here:
 \begin{quote}(S)\quad the map $B\to H^*(\Fl(R))$, $g\mapsto g(p,\xi)$, is $S_n$-equivariant.\end{quote}
-It is a hypothesis in Theorem~\ref{thm:cond}(d).\end{remark}
+It is a hypothesis in Theorems~\ref{thm:cond}(d) and~\ref{thm:CP}.\end{remark}
 \status{An argument for (S) through the Grothendieck--Springer sheaf is sketched in our notes; no source has been checked and it has not
 been refereed.}
 
@@ -438,14 +544,9 @@ $M$; in particular $\langle C_R,h_1^n\rangle=\sum_lt^l\,|\Fl_l(R)(\F)|$ and $\la
 finitely many characteristics, $F_R(z;q,t)=C_R(z;q,t)$ at $q=|\F|$.\end{conjecture}
 \status{Verified in every Schur component and at every level on seven curves: $T(3,4)$, $T(3,5)$ at $q=3,5$; $T(4,5)$, $T(4,7)$,
 $\langle4,6,13\rangle$, $\langle4,6,15\rangle$ at $q=3,5,7$; $T(4,9)$ at $q=3$; in all $659$ entries (level, Schur function, field), no mismatch. The
-count side is a direct enumeration of the modules of each level and Jordan type. This is a comparison of point counts; it is implied by
-Theorem~\ref{thm:cond}(d) wherever its hypotheses are known.}
+count side is a direct enumeration of the modules of each level and Jordan type. This is a comparison of point counts. By Theorem~\ref{thm:CP} the conjecture follows from the statements (P), (N), (S) for a complex branch
+with the same multiplicity sequence.}
 % record: genus2_dec26/iw28/wave7/HOOKTG section 5 (pred.py); earlier LXIII (five curves, classes of pieces).
-
-\begin{remark}Conjecture~\ref{conj:char} is what Conjecture~\ref{conj:M} gives on points: under the hypotheses of Theorem~\ref{thm:cond}(d),
-$H_c^*(\Fl_l(R))$ is a quotient of the cohomology of the ambient flag bundle, so Frobenius acts on $H^{2d}_c$ by $q^d$, and the trace formula
-for the Springer sheaf on $X_l(R)$ turns $\sum_dq^d\,\mathrm{Frob}\,H_c^{2d}(\Fl_l(R))$ into $\sum_{M\in X_l(R)(\F)}\Ht_{\lambda(M)}(z;q)$. We have not
-written this deduction with the comparison between $\C$ and $\F$; it is not used.\end{remark}
 
 \begin{corollary}\label{cor:CP}If $F_R=C_R$ at $q=|\F|$ (Conjecture~\ref{conj:char} for $R$ and $\F$), then
 \[P_R(q,t,a)=G_R(q,t,a)=(qt)^\delta H^{mot}_R(t^{-1},q^{-1},a).\]
@@ -455,6 +556,65 @@ So, given Conjecture~\ref{conj:char} for $R$, the equality $P_R=H_R$ of Proposit
 \begin{proof}By Lemma~\ref{lem:dict}(iii) the hook part of $C_R$ is $\sum_lt^l\sum_{M\in X_l(R)(\F)}\prod_{j=1}^{\mu(M)-1}(1+aq^j)$; a module of level
 $l$ is, after multiplication by a power of $t$, a standard module with $\dim\OO/M=l$; and by Lemma~\ref{lem:dict}(ii) this sum is the right
 side of \eqref{eq:G}. The last formula is Theorem~\ref{thm:cond}(d).\end{proof}
+
+\subsection{The conjecture of Cherednik and the author, conditionally}\label{sec:CPcond}
+We now state exactly what is needed for the conjecture of \cite{CP1,CP2}, and prove it from that. For a composition $\alpha$ of $n$ let
+$\Fl^\alpha(R)$ be the variety of partial flags $M=F_0\supset F_1\supset\dots\supset F_r=xM$ of $R$-modules with $\dim F_{i-1}/F_i=\alpha_i$, $M\in\Jb(R)$; let
+$\Fl^\alpha_l(R)$ be its part over $X_l(R)$ and $p_\alpha\colon\Fl_l(R)\to\Fl^\alpha_l(R)$ the map which forgets the other members of a complete flag. One
+classical fact about the Springer action of Remark~\ref{rem:springer} is used:
+\begin{quote}(Sp)\quad for every composition $\alpha$, the pull-back $p_\alpha^*\colon H_c^*(\Fl^\alpha_l(R))\to H_c^*(\Fl_l(R))$ is injective, and its image is the
+space of invariants of the Young subgroup $S_\alpha$.\end{quote}
+For the Springer resolution this is the theorem of Borho and MacPherson \cite{BM}: the direct image of the constant sheaf from the variety of
+pairs (nilpotent matrix, partial flag of type $\alpha$ stable under it) is the sheaf of $S_\alpha$-invariants of the Springer sheaf, in the
+normalisation where the invariants of $S_n$ are the constant sheaf. Statement (Sp) follows by base change along $M\mapsto(M/xM,y)$.
+\status{(Sp) is quoted; we checked the bibliographic data of \cite{BM} but did not re-read the source for this draft.}
+
+\begin{theorem}\label{thm:CP}Let $R$ be a plane branch over $\C$ with multiplicity sequence $\mu$. Assume
+\begin{itemize}
+\item[(P)] $H_c^{\rm odd}(\Fl_l(R))=0$ for every level $l$;
+\item[(N)] $\chi(\Fl_l(R))=\sum_d\dim\Mfl(R)_{d,l}$ for every level $l$;
+\item[(S)] the statement of Remark~\ref{rem:springer}.
+\end{itemize}
+Then for every finite field $\F$ and every plane branch $A=\F[[u,w]]\subset\F[[t]]$ with multiplicity sequence $\mu$, with $q=|\F|$:
+\begin{itemize}
+\item[(1)] $C_A(z;q,t)=F_R(z;q,t)$: Conjecture~\ref{conj:char} holds;
+\item[(2)] $G_A(q,t,a)=P_R(q,t,a)$: the count of the flagged modules of \cite{CP1,CP2} is the hook polynomial of $\Mfl(R)$;
+\item[(3)] if moreover
+\begin{itemize}\item[(D)] $P_R(q,t,a)=H_R(q,t,a)$, the DAHA superpolynomial,\end{itemize}
+then $H^{mot}_A(q,t,a)=H_R(q,t,a)$ for $t^{-1}=|\F|$: the conjecture of \cite[Conjecture 2.5(iii)]{CP1} and of \cite[Conjecture 2.12(ii)]{CP2} in rank
+one holds.
+\end{itemize}\end{theorem}
+\begin{proof}\emph{Step 1.} By Theorem~\ref{thm:cond}(c), (d), applied to $\Fl(R)$: $H^*(\Fl(R))=T^{fl}(R)$, $H_c^{\rm odd}(\Fl_l(R))=0$ and
+$H_c^{2d}(\Fl_l(R))\cong\Mfl(R)_{d,l}$ as $S_n$-modules. $H^{2d}(\Fl(R))$ is spanned by polynomials in Chern classes of algebraic vector bundles on a
+projective variety, so its mixed Hodge structure is a sum of copies of the Tate structure $\Q(-d)$. $H_c^{2d}(\Fl_l(R))$ is a subquotient of it
+through restriction maps, which are morphisms of mixed Hodge structures; so it is also a sum of copies of $\Q(-d)$.
+
+\emph{Step 2.} The map $p_\alpha$ is proper, so $p_\alpha^*$ is a morphism of mixed Hodge structures. By (Sp), $H_c^{\rm odd}(\Fl^\alpha_l(R))=0$ and
+$H_c^{2d}(\Fl^\alpha_l(R))$ is a sum of copies of $\Q(-d)$, of dimension $\dim(\Mfl(R)_{d,l})^{S_\alpha}=\langle\mathrm{Frob}\,\Mfl(R)_{d,l},h_\alpha\rangle$. Hence the
+$E$-polynomial of $\Fl^\alpha_l(R)$ is $\sum_d\langle\mathrm{Frob}\,\Mfl(R)_{d,l},h_\alpha\rangle\,(uv)^d$.
+
+\emph{Step 3.} $\Fl^\alpha_l(R)$ is the chain scheme of \cite[Section 2.6]{Ob} for the rank one, the frame $(x,y)$ and the composition $\alpha$. By
+\cite[Theorem 7.4]{Ob} there is a polynomial $\rho\in\Z[Q]$, depending only on $\mu$, $\alpha$ and $l$, such that the class of $\Fl^\alpha_l(R)$ in the
+Grothendieck ring of complex varieties is $\rho(\mathbb L)$, and such that $\Fl^\alpha_l(A)$ has $\rho(q)$ points over $\F$. The $E$-polynomial of
+$\rho(\mathbb L)$ is $\rho(uv)$; comparing with Step 2, $\rho(Q)=\sum_d\langle\mathrm{Frob}\,\Mfl(R)_{d,l},h_\alpha\rangle Q^d$. By the definition of $C_A$,
+$\langle C_A,h_\alpha\rangle=\sum_lt^l\,|\Fl^\alpha_l(A)(\F)|$, which is therefore $\langle F_R,h_\alpha\rangle$ at $q=|\F|$. The $h_\alpha$ span the symmetric
+functions of degree $n$; this proves (1).
+
+\emph{Step 4.} (2) is Corollary~\ref{cor:CP}. For (3): by (2), (D) and \eqref{eq:G}, $H^{mot}_A(q,t,a)=(qt)^\delta H_R(t^{-1},q^{-1},a)$, and this is
+$H_R(q,t,a)$ by the super-duality \cite[Theorem 1.2(iv)]{CP1}. The monomial factor there is $(qt)^\delta$: by (D) the terms $q^dt^s$ of
+$H_R(q,t,0)$ are those of the Hilbert series of $\M(R)$, which has $0\le s\le d\le\delta$ and contains $1$ and $(qt)^\delta$, and a substitution
+$q^dt^s\mapsto q^{A-s}t^{B-d}$ can preserve such a set of monomials only for $A=B=\delta$.\end{proof}
+
+\begin{remark}[what is assumed]\label{rem:assumed}(P) is the purity conjecture, by level and with flags; it is the geometric hypothesis.
+(S) is expected to be a theorem. (N) and (D) are identities between explicit polynomials and involve no geometry: by \cite[Theorem 7.4]{Ob},
+(N) says that the value at $Q=1$ of the polynomial $\rho$ for $\alpha=(1^n)$ is $\sum_d\dim\Mfl(R)_{d,l}$, and (D) compares the character of
+$\Mfl(R)$ with a DAHA superpolynomial. Besides these the proof uses Theorem~\ref{thm:L}, the classical statement (Sp), and the theorems of
+\cite{Ob}. The conclusion holds for all branches with the multiplicity sequence of $R$ over all finite fields, because the polynomials of
+\cite{Ob} depend only on that sequence. The homological form of the conjecture \cite[Conjecture 2.5(i)]{CP1}, on the homology of the flagged
+Jacobian factors themselves, is not addressed here.
+\status{(D) is verified on the nineteen links of Table~\ref{tab:A} (Proposition~\ref{prop:A}). (N) holds on nine curves, $T(3,4)$, $T(3,5)$, $T(3,7)$,
+$T(4,5)$, $T(4,7)$, $T(4,9)$, $\langle4,6,13\rangle$, $\langle4,6,15\rangle$, $\langle4,10,21\rangle$, by comparison with exact counts of the flag level sets.
+Theorem~\ref{thm:CP} was written for this draft and has not been refereed.}\end{remark}
 
 \subsection{Beyond hooks}\label{sec:beyond}
 The components of $F_R$ on Schur functions that are not hooks do not enter $P_R$; the first one is $s_{(2,2)}$ for $n=4$. In the count $C_R$ they
@@ -654,7 +814,9 @@ We know it as a class only for multiplicity at most $4$ (Remark~\ref{rem:hyp}), 
 By \cite{Ob} the other side is explicit, so this is a problem of algebra and combinatorics; equivalently, by Section~\ref{sec:CP}, one asks for
 $P_{\mu,1}(Q,T,0)=\sum\dim\M(R)_{d,l}\,Q^dT^l$.
 
-\paragraph{The Springer action.} Statement (S) of Remark~\ref{rem:springer} should be a theorem.
+\paragraph{The Springer action.} Statement (S) of Remark~\ref{rem:springer} should be a theorem. With it, Theorem~\ref{thm:CP} leaves purity as
+the only geometric hypothesis for the conjecture of \cite{CP1,CP2}; the other two, (N) and (D), are identities between polynomials. The
+homological form of that conjecture is not treated.
 
 \paragraph{The structure of the rings.} Propositions~\ref{prop:transl} and~\ref{prop:level} need a referee; the three statements of
 Remark~\ref{rem:obs} need proofs. Statement (c) there would reduce the flagged ring to $\M(R)$ and the affine Weyl group.
@@ -678,6 +840,7 @@ proofs have not been checked by a mathematician are marked as such.
 
 \begin{thebibliography}{99}
 \bibitem{AK} A. B. Altman, S. L. Kleiman, \emph{Compactifying the Picard scheme}, Adv. Math. 35 (1980), no. 1, 50--112.
+\bibitem{BM} W. Borho, R. MacPherson, \emph{Partial resolutions of nilpotent varieties}, Ast\'erisque 101--102 (1983), 23--74.
 \bibitem{CP1} I. Cherednik, I. Philipp, \emph{DAHA and plane curve singularities}, Algebr. Geom. Topol. 18 (2018), no. 1, 333--385; arXiv:1605.00978.
 \bibitem{CP2} I. Cherednik, I. Philipp, \emph{Modules over plane curve singularities in any ranks and DAHA}, J. Algebra 520 (2019), 186--236; arXiv:1711.07605.
 \bibitem{Ch} I. Cherednik, \emph{Superpolynomials of algebraic links}, Q. J. Math. 76 (2025), no. 3, 883--944; arXiv:2410.14703.
