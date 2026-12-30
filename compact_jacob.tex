@@ -36,7 +36,9 @@ For seventeen torus knots, where purity is known, we find that the cohomology ri
 is the grading by level; this suggests that our rings are models for the rational $q,t$-Catalan numbers and for rational parking
 functions. Finally we describe a symplectic form on the relative compactified Jacobian over a canonical slice and the Milnor
 algebra $Q_0$ of a Hamiltonian on it, and compare $Q_0$ with $\M(R)$: the two agree after passing to graded rings for torus knots, and not
-for cables.
+for cables. A last section collects observations on knots which are not links of singularities: for sequences that are not multiplicity
+sequences of branches the same rings give the superpolynomials of two hyperbolic pretzel knots, which bound a curve with two singular
+points, and the towers of the two Puiseux pairs of a cable appear as two commuting Dehn twists on a surface of genus two.
 \end{abstract}
 
 {\small\setcounter{tocdepth}{2}\tableofcontents}
@@ -87,6 +89,9 @@ known: for seventeen pairs $(n,m)$ the cohomology rings of $\Jb(R)$ and $\Fl(R)$
 (Theorem~\ref{thm:torus}), and we conjecture this for all coprime pairs as a statement about spaces of polynomials
 (Conjecture~\ref{conj:rational}). Section~\ref{sec:Q0} describes a second ring, the Milnor algebra $Q_0$ of a Hamiltonian on the relative
 compactified Jacobian over a canonical slice, which is symplectic (Theorems~\ref{thm:S}, \ref{thm:Q0}), and compares it with $\M(R)$.
+Section~\ref{sec:genus2} is of a different kind: it collects observations, found by computer, on knots obtained from a deformed branch by
+enclosing only some of its singular points in a sphere, on the rings of sequences which are not multiplicity sequences of branches, and
+on the genus-two algebra of Arthamonov and Shakirov \cite{AS1,AS2}, and it ends with a question: is the number of Puiseux pairs a genus?
 
 \paragraph{Status of the statements.} This is a draft, and the proofs are at different stages. A statement followed by a proof is proved
 here, but not every proof has been read by someone else: the proof of Theorem~\ref{thm:L} is transcribed from notes which have been
@@ -1043,6 +1048,171 @@ instead the symmetry of Remark~\ref{rem:obs}(a).\end{remark}
 \status{The identification with the representation of the Cherednik algebra is quoted: the theorem of \cite{Go} was read by an automated
 assistant in a rendering of the arXiv version, and its abstract by us. The statements of \cite{OY} were read in the source.}
 
+\section{Knots which are not links of singularities, and genus two}\label{sec:genus2}
+% Record: report 48.245 (virtual classes are knots; the curve; the gap flag; genus two at a = -t^2), 48.246 (order ideals; flags; Coxeter
+% knots of 2407.18123), 48.248 (deformation of <4,6,13>; the three-term identity; Add. 6, 7, 13, 15: genus-two words and twists).
+% Checks of Dec 30: gc/mfl19/paper_checks/genus2.py (output genus2_out.txt); genus2_dec26/iw28/companion/comp.sage and
+% iw28/three/verify3.sage re-run. Only public sources of Cherednik are used (arXiv:2607.25666v4).
+In plain words: the rings of Definition~\ref{def:rings} are defined for every non-increasing sequence, not only for the multiplicity
+sequences of plane branches, and the sequences which are not of this kind also have knots. Pull the infinitely near points of a branch
+apart, so that the curve has several singular points in a ball, and intersect the curve with a sphere which encloses only some of them:
+the result is a knot which is in general not the link of a singularity, and need not be an iterated torus knot. In examples its
+superpolynomial is the hook polynomial of the ring of the sequence of the enclosed points, and inside the compactified Jacobian of
+the branch it is the count of an explicit subset of modules. The second half of the section is about another way to obtain the same
+polynomials, from a surface of genus two, and about the idea it suggests: one handle for each Puiseux pair. This section consists of
+observations: equalities of polynomials found by computer, and one lemma of topology. Nothing in it is about cohomology.
+
+\subsection{Uncolliding, a subset of the singular points, and a sphere}
+\begin{example}[a curve for the pretzel knot $P(-2,3,7)$]\label{ex:pretzel}The curve $x=s^3$, $y=2s^4+3s^5+s^7$ has the equation
+\[y^3-18x^3y-9x^4y-8x^4-39x^5-6x^6-x^7=0,\qquad\text{with discriminant in $y$}\quad-27\,x^8(x-1)^4(x+8)^2 .\]
+It has three singular points: a point of type $E_6$ over $x=0$, the singularity of $T(3,4)$, with sequence $(3)$; a tacnode over $x=1$, two
+smooth branches with a common tangent, with sequence $(2,2)$; and a node over $x=-8$, with sequence $(2)$. The part of the curve over a disc
+$|x|<\rho$ is bounded by a closed braid with three strands. Over a disc containing only $x=0$ it is $T(3,4)$; over a disc containing $0$ and
+$1$ it is the closure of $(\sigma_1\sigma_2)^4\sigma_1^4$, the pretzel knot $P(-2,3,7)$, K12n242 in the tables, a hyperbolic knot; over a region containing $0$
+and $-8$ it is the closure of $\sigma_1^4\sigma_2\sigma_1^3\sigma_2^2$, the knot $10_{139}$; over a disc containing all three it is $T(3,7)$. So $P(-2,3,7)$
+is $T(3,7)$ with one node left outside.\end{example}
+\status{The equation and the discriminant are exact. The braids were obtained by following the three sheets numerically along the
+boundary and then testing conjugacy in the braid group exactly (the first with the braid given for K12n242 in \cite{ChI}); from our record,
+not recomputed for this draft.}
+
+\begin{proposition}[verified by computer]\label{prop:pretzel}The sequences $(3,2,2)$ and $(3,2,2,2)$ are not multiplicity sequences of plane
+branches. For them the hook polynomial $P_s(q,t,a)=\sum_ka^k\langle F_s,s_{(n-k,1^k)}\rangle$ of $\Mfl(s)$ is, in every power of $a$, the
+superpolynomial of the hyperbolic knots $P(-2,3,7)$ and $P(-2,3,9)$ (K12n242 and K14n6022) given by Cherednik \cite{ChI} for his diagrams
+$(3,2)$ and $(5,1)$:
+\begin{align*}P_{(3,2,2)}={}&1+qt+q^2t+q^2t^2+q^3t^2+q^3t^3+q^4t^3+q^4t^4+q^5t^5\\
+&{}+a\,(q+q^2+q^2t+2q^3t+q^3t^2+2q^4t^2+q^4t^3+q^5t^3+q^5t^4)+a^2\,(q^3+q^4t+q^5t^2),\end{align*}
+and $P_{(3,2,2,2)}$ has $11$, $14$, $4$ terms in the powers $a^0,a^1,a^2$. In particular the Hilbert series of $\M(3,2,2)$ is the first line.\end{proposition}
+\status{$\Mfl(s)$ as in Proposition~\ref{prop:A}. The polynomials of \cite{ChI} were typed from the arXiv source: the formula for
+$\mathcal H^{inst}[(3,2)]$ in the subsection on K12n242, rewritten in our letters by $q\mapsto t^{-1}$, $t\mapsto qt$, and $h^{inst}_{(5,1)}$, which is
+printed there in these letters. There they are defined through counts of ideals and through double affine Hecke algebras; that these are the
+polynomials of the two knots is his statement.}
+
+The sequence $(3,2,2)$ is the list of the singular points enclosed in Example~\ref{ex:pretzel}: the point $E_6$ and the tacnode. Together with the
+sequences $(4,2)$ and $(4,4,2)$ of Proposition~\ref{prop:A}, which give cables that are not algebraic, these are four knots which are not links
+of plane curve singularities and whose superpolynomials come from the rings of this paper.
+
+\begin{remark}[the sequence alone does not give the knot]\label{rem:position}In Example~\ref{ex:pretzel} the point $E_6$ and the node, with the sequence
+$(3,2)$, bound the knot $10_{139}$; in the curve $x=s^3$, $y=s^4+cs^5$ the same two kinds of points bound $T(3,5)$, the branch with the sequence
+$(3,2)$. The
+ring $\M(3,2)$ belongs to $T(3,5)$, and the superpolynomial of $10_{139}$ in \cite{ChI} has negative coefficients. Similarly a five-fold point
+with two double points gives $T(5,7)$, with $66$ terms at $a=0$, in one position and a knot with $70$ terms in another. So a sequence gives a knot
+only together with the position of its points, and the rings $\M$, $\Mfl$ belong to one particular position. We have no rule for the position
+when the sequence is not that of a branch.\end{remark}
+\status{From our record: braids as in Example~\ref{ex:pretzel}; the numbers $66$ and $70$ are the lowest parts of HOMFLY-PT polynomials.}
+
+\paragraph{Subsets of the compactified Jacobian.} Let $g_1<g_2<\dots<g_\delta$ be the gaps of the semigroup of $R$, and for $M\in\Jb(R)$ let
+$\Delta_0(M)$ be the set of the orders of the elements of $M$, shifted so that its smallest element is $0$. Put
+\[X_k(R)=\{M\in\Jb(R):\ g_1,\dots,g_k\notin\Delta_0(M)\},\qquad\Jb(R)=X_0(R)\supset X_1(R)\supset\dots\supset X_\delta(R),\]
+where $X_\delta(R)$ is the set of the modules isomorphic to $R$. These sets are not closed in $\Jb(R)$, only inside each level set.
+\begin{proposition}[verified by computer]\label{prop:gapflag}For the eleven torus knots $T(3,m)$, $m=4,5,7,8,10$, $T(4,m)$, $m=5,7,9,11$, $T(5,8)$,
+$T(5,9)$ and for the cables $\langle4,6,13\rangle$, $\langle4,10,21\rangle$, at every step $0\le k\le\delta$, the number of points of $X_k(R)$ over a finite field,
+counted by level, is
+\[\sum_{M\in X_k(R)(\F)}t^{\,\mathrm{level}(M)}=(qt)^k\sum_{d,s}\dim\M(s_k)_{d,s}\,q^dt^s\]
+for a non-increasing sequence $s_k$ with $\sum_i\binom{n_i}2=\delta-k$. For $\langle4,6,13\rangle$ the sequences are
+\[(4,2,2),\ (4,2),\ (3,2,2,2),\ (3,2,2),\ (3,2),\ (3),\ (2,2),\ (2),\ \emptyset,\]
+so that $\mathrm{Cab}(11,2)T(3,2)$, $P(-2,3,9)$, $P(-2,3,7)$, $T(3,5)$, $T(3,4)$, $T(2,5)$ and the trefoil appear, in this order, as subsets of the compactified Jacobian of
+$\C[[t^4,t^6+t^7]]$: each step removes one double point. For $T(4,7)$ they are $(4,3)$, $(4,2,2)$, $(4,2)$, $(3,3)$, $(3,2,2)$, $(3,2)$, $(3)$, $(2,2)$,
+$(2)$, $\emptyset$. The statement fails at one step for each of $T(5,6)$, $T(5,7)$ and $\langle6,9,19\rangle$, where the count is not that of any sequence.\end{proposition}
+\status{Counts of cells, from our record (the cells of the cables from stored data). Checked again for this draft on $43$ steps of eight
+torus knots, those for which the ring of the sequence was available. In our record the flags of \cite{CP1,CP2} inside $X_k$ were also
+counted, for $145$ members on $13$ curves, and the count is the superpolynomial with $a$ wherever one was available for comparison; this
+was not rechecked. These are counts: nothing is known about the cohomology of the sets $X_k$.}
+
+For torus knots the knot side of Proposition~\ref{prop:gapflag} is known: the sets of cells of $X_k$ are the sets of invariant subsets which
+Caprau, Gonz\'alez, Hogancamp and Mazin attach to a family of Coxeter knots, and they prove that the corresponding generating function
+is the Poincar\'e series of the Khovanov--Rozansky homology of the knot \cite{CGHM}; in our record the count with flags agrees with their
+series on $70$ members of eight torus knots. What is added here is the ring of a sequence, and the cables.
+
+\paragraph{A knot which is a signed combination.} Not every knot obtained by leaving out singular points is a member of this flag. The family
+$u=s^2+r$, $x=u^2$, $y=u^3+c\,s\,(u-g_1)(u-g_2)(u-g_3)$ consists of curves with nine nodes: five near the origin, three `outer' ones
+over $x=g_i^2$, and one far away; for $c\to0$, after rescaling $s$, it tends to the branch $x=s^4$, $y=s^6+s^7$. The discs containing the five
+inner nodes and $0,1,2,3$ of the outer ones are bounded by $\mathrm{Cab}(7,2)$, $\mathrm{Cab}(9,2)$, $\mathrm{Cab}(11,2)$, $\mathrm{Cab}(13,2)$ of the trefoil, the last
+being the link of the branch, and the disc containing all nine by $T(4,7)$. For the second of these knots we found no sequence and no
+member of the flag, but
+\begin{equation}\label{eq:threeterm}H_{\mathrm{Cab}(9,2)T(3,2)}=P_{(4)}+P_{(3,3)}-P_{(3,2,2,2)},\qquad\text{that is}\qquad
+H_{\mathrm{Cab}(9,2)T(3,2)}=H_{T(4,5)}+H_{T(3,7)}-H_{P(-2,3,9)},\end{equation}
+in every power of $a$, where $H$ on the left is the DAHA superpolynomial. On modules, at $a=0$: the modules of $\C[[t^4,t^6+t^7]]$ whose set of
+orders avoids $1$ and $3$ lie over a line of rings $B_\alpha=\C+\C\,(t^2+\alpha t^3)+t^4\C[[t]]$; the modules inside $B_\alpha$ are counted by $T(4,5)$ for
+$\alpha=1$ (the blow-up ring), by $T(3,7)$ for $\alpha=-1$, and by $P(-2,3,9)$ for every other $\alpha$; and the cable is the integral over the line with
+respect to the Euler characteristic, the two special members minus one generic member.
+
+\status{\eqref{eq:threeterm}: verified for this draft, from the characters of $\Mfl$ and the DAHA superpolynomial of the cable computed as in
+Proposition~\ref{prop:A}. The braids: numerical, with exact conjugacy tests, for two sets of parameters (from our record). The reading on
+modules: counts over the fields with $3$ and $5$ elements, at $a=0$ (from our record); the same holds at $a=0$ on three other cables with
+two strands, and it fails in this form for $\mathrm{Cab}(7,2)T(3,2)$. It is a signed combination, not a set of modules.}
+
+\subsection{Genus two}
+Arthamonov and Shakirov \cite{AS1,AS2} construct an algebra attached to a closed surface of genus two, which generalises the spherical double
+affine Hecke algebra of type $A_1$ (the case of the torus): six operators, one for each of six curves on the surface, acting on a space
+with a basis indexed by triples $(j_1,j_2,j_3)$, and an action of the mapping class group in which the Dehn twist along the $k$-th of
+three disjoint curves multiplies a basis vector by $q^{j_k^2/4}t^{j_k/2}$. A knot drawn on the surface, the surface being a Heegaard surface of
+the sphere, gets a Laurent polynomial in $q,t$. The algebra has rank one; accordingly the polynomials below are compared with
+superpolynomials at $a=-t^2$.
+\begin{proposition}[verified by computer]\label{prop:g2}Up to a monomial, and where indicated up to $q,t\mapsto q^{-1},t^{-1}$:
+\begin{itemize}
+\item[(i)] the closed formula of \cite{AS1} for pretzel knots, at $(3,-2,7)$ and $(3,-2,9)$, is $P_{(3,2,2)}$ and $P_{(3,2,2,2)}$ at $a=-t^2$, that is
+(Proposition~\ref{prop:pretzel}) Cherednik's superpolynomials of $P(-2,3,7)$ and $P(-2,3,9)$;
+\item[(ii)] for a word whose knot has the Jones polynomial of $10_{139}$, the polynomial is the DAHA superpolynomial $\mathfrak H^{daha}_{(2,2)}$ of
+\cite{ChI} at $a=-t^2$, with its negative terms, and it is not the instanton polynomial of the same diagram;
+\item[(iii)] one word, $O=b_{12}\,a_1^{-1}\,b_{13}^{-1}\,a_3$ applied to the operator $B_{13}$ (in the notation of \cite{AS2}), followed by $m_1$ twists in the
+first handle and $s$ twists in the second, gives the DAHA superpolynomial at $a=-t^2$ of
+\[\mathrm{Cab}(4p+1+2s,\,2)\,T(p,2),\qquad p=2m_1-1,\]
+for all $17$ cables of this form for which we have the DAHA superpolynomial: $p=3$, $-6\le s\le3$ (the cables $\mathrm{Cab}(1,2),\dots,\mathrm{Cab}(19,2)$ of the
+trefoil, of which those below $\mathrm{Cab}(13,2)$ are not algebraic); $p=5$, $-2\le s\le1$; $p=7$, $s=0,1$; $p=9$, $s=0$;
+\item[(iv)] the same word with $a_3^2$ in the place of $a_3$ gives the cables with three strands $\mathrm{Cab}(m,3)T(3,2)$ for
+$m=16,17,19,20,22,23,25,26$, in two orbits of the twist of the second handle;
+\item[(v)] the same word with $a_1^{-2}$ in the place of $a_1^{-1}$ gives $\mathrm{Cab}(21,2),\dots,\mathrm{Cab}(27,2)$ of $T(4,3)$ and
+$\langle6,10,31\rangle=\mathrm{Cab}(31,2)T(5,3)$.
+\end{itemize}\end{proposition}
+\status{Exact equalities of Laurent polynomials in $q$, $t$. (iii) and (iv) were run again for this draft; (i), (ii), (v) are from our record.
+Our implementation follows \cite{AS2}; the rule that the polynomial of a knot is its operator applied to the vacuum and evaluated at a
+point is our reading of \cite{AS1}, fixed by four coefficients printed there, and in \cite{AS2} one formula had to be corrected for a
+relation of that paper to hold. In (ii)--(v) the knot of a word was recognised by its polynomial only (in (ii) also by the Jones
+polynomial for the second colour); the curve of the word on the surface was not identified. The companions are $T(p,2)$ with $p\le9$,
+$T(4,3)$ and $T(5,3)$ only.}
+
+\begin{remark}[genus two, DAHA, and counts]\label{rem:g2}(1) Where the comparison can distinguish them, the genus-two polynomial follows the
+double affine Hecke algebra and not the counts: in (ii) it has negative coefficients. For $P(-2,3,7)$ and $P(-2,3,9)$ the superpolynomial of
+\cite{ChI}, the hook polynomial of our ring and the genus-two polynomial agree; for $10_{139}$ no ring of a sequence is known to us, and the
+count of ideals of \cite{ChI} differs from the other two.
+
+(2) In (iii) the labels of the second handle which occur are $j\in\{0,2\}$, so the twist of that handle has the two eigenvalues $1$ and $qt$.
+These are the eigenvalues of the matrix $\left(\begin{smallmatrix}1&0\\1&qt\end{smallmatrix}\right)$ of Section~\ref{sec:jordan}, which adds one
+double point at the end of the multiplicity sequence: $(4,2,2)\to(4,2,2,2)$. The twist of the first handle changes the companion, $T(3,2)\to T(5,2)\to T(7,2)$; on
+sequences it puts one more four-fold point at the beginning, $(4,2,2)\to(4,4,2,2)\to(4,4,4,2,2)$, the operation of
+Proposition~\ref{prop:tower}, and its labels $j\in\{0,2,4\}$ give the eigenvalues $1$, $qt$, $q^4t^2$. With three strands, in (iv), the ratio of
+the eigenvalues of the second twist is $q^2t$. The two twists commute. So for these knots, and at $a=-t^2$, the two towers of this paper,
+one for each Puiseux pair, are the two commuting Dehn twists of the two handles.
+
+(3) Since $a$ is specialised to $-t^2$, the powers of $a$ are mixed with signs, and nothing about positivity at $a=0$ can be read from
+genus two.\end{remark}
+
+\subsection{The number of Puiseux pairs as a genus}
+\begin{lemma}\label{lem:genus2}Let $K'$ be a torus knot, lying on a torus parallel to the boundary inside an unknotted solid torus
+$V\subset S^3$, and let $N$ be a small closed neighbourhood of $K'$. Join $\partial N$ to $\partial V$ by a tube along an arc. The resulting surface
+$\Sigma$ of genus two is a Heegaard surface of $S^3$. It contains $\partial N$ minus a disc, hence every cable $\mathrm{Cab}(m,r)$ of $K'$; and
+the Dehn twist of $\Sigma$ along the meridian of $K'$ carries $\mathrm{Cab}(m,r)$ to $\mathrm{Cab}(m\pm r,r)$.\end{lemma}
+\begin{proof}One side of $\Sigma$ is the union of $N$, the tube and the complementary solid torus $S^3\setminus V$: two solid tori joined by a
+handle, a handlebody of genus two. For the other side cut $V$ along the torus $T'$ containing $K'$ into a solid torus $V_{in}$ and a collar
+$T'\times[0,1]$. The collar minus the tube is a punctured torus times an interval, a handlebody $W$ of genus two, and removing the half of $N$
+that lies in it does not change it. The other side of $\Sigma$ is $W\cup_AV_{in}$, glued along the annulus $A=T'\setminus N$, whose core is parallel
+to $K'$. In $W$ this core is a simple closed curve on the punctured torus which does not separate it, so it is a member of a basis of
+the free group $\pi_1(W)$ and meets some meridian disc of $W$ once; gluing a solid torus to a handlebody along such an annulus gives a
+handlebody of the same genus. A cable is a curve on $\partial N$ and can be moved off the disc. It meets the meridian $r$ times, so the twist
+adds $\pm r$ meridians to it.\end{proof}
+\status{Written for this draft from a sketch in our record; not refereed. We expect it to be known.}
+
+So a knot with two Puiseux pairs lies on a surface of genus two in such a way that changing the second pair is a twist of one handle, and
+by Proposition~\ref{prop:g2}(iii) changing the first pair is, in the cases computed, a twist of the other handle. The classical case is
+genus one: torus knots lie on a torus, and their superpolynomials are obtained from the action of the mapping class group of the torus on
+the double affine Hecke algebra (see \cite{CP1} and the references there); cables are treated there by iterating the construction for the
+torus. The observations of
+this section suggest another organisation: a branch with $g$ Puiseux pairs should be a curve on a surface of genus $g$, with one handle
+and one commuting twist for each pair, the twist being the tower of Section~\ref{sec:beyond} for that pair, and with the knots obtained by
+leaving out singular points as further curves on the same surface. We state this as a question. No algebra is available to test it
+beyond two pairs: the construction of \cite{AS1,AS2} is special to genus two and to rank one, and its authors state the case of higher
+genus as open.
+
 \section{What is open}\label{sec:open}
 \paragraph{Purity.} The first hypothesis of Theorem~\ref{thm:cond} is the conjecture that $\Jb(R)$ and $\Fl(R)$ have no odd cohomology. Outside the
 equivalued case \cite{GKM} we know of no argument that does not construct a paving for the particular curve. Three remarks on where the
@@ -1087,6 +1257,12 @@ not know a construction of $\M(R)$ from the symplectic family of Section~\ref{se
 ring is $\M(R)$ for torus knots, but for cables the two rings differ (Proposition~\ref{prop:Q0}). The notes behind
 Theorems~\ref{thm:S} and~\ref{thm:Q0} need a reader.
 
+\paragraph{Other knots and genus two.} Everything in Section~\ref{sec:genus2} is an observation. We do not know which positions of points
+with a given sequence give the knot whose polynomial is the hook polynomial of the ring of the sequence (Remark~\ref{rem:position}), what the
+sets $X_k$ of Proposition~\ref{prop:gapflag} are as spaces, or why the identity \eqref{eq:threeterm} holds. The curves on the genus-two surface
+behind the words of Proposition~\ref{prop:g2} are not identified. An algebra for genus $g\ge3$, or for genus two with the variable $a$, is not
+available.
+
 \section*{Acknowledgements}
 The author thanks Ivan Cherednik for conversations.
 
@@ -1098,12 +1274,16 @@ proofs have not been checked by a mathematician are marked as such.
 
 \begin{thebibliography}{99}
 \bibitem{AK} A. B. Altman, S. L. Kleiman, \emph{Compactifying the Picard scheme}, Adv. Math. 35 (1980), no. 1, 50--112.
+\bibitem{AS1} S. Arthamonov, Sh. Shakirov, \emph{Refined Chern--Simons theory in genus two}, J. Knot Theory Ramifications 29 (2020), no. 7, 2050044; arXiv:1504.02620.
+\bibitem{AS2} S. Arthamonov, Sh. Shakirov, \emph{Genus two generalization of $A_1$ spherical DAHA}, Selecta Math. (N.S.) 25 (2019), no. 2, Paper No. 17; arXiv:1704.02947.
 \bibitem{BBMY} R. Bezrukavnikov, P. Boixeda Alvarez, M. McBreen, Z. Yun, \emph{Non-abelian Hodge moduli spaces and homogeneous affine Springer fibers}, Pure Appl. Math. Q. 21 (2025), no. 1, 61--130; arXiv:2209.14695.
 \bibitem{BM} W. Borho, R. MacPherson, \emph{Partial resolutions of nilpotent varieties}, Ast\'erisque 101--102 (1983), 23--74.
+\bibitem{CGHM} C. Caprau, N. Gonz\'alez, M. Hogancamp, M. Mazin, \emph{Khovanov--Rozansky homology of Coxeter knots and Schr\"oder polynomials for paths under any line}, arXiv:2407.18123.
 \bibitem{CO} E. Carlsson, A. Oblomkov, \emph{Affine Schubert calculus and double coinvariants}, arXiv:1801.09033.
 \bibitem{CP1} I. Cherednik, I. Philipp, \emph{DAHA and plane curve singularities}, Algebr. Geom. Topol. 18 (2018), no. 1, 333--385; arXiv:1605.00978.
 \bibitem{CP2} I. Cherednik, I. Philipp, \emph{Modules over plane curve singularities in any ranks and DAHA}, J. Algebra 520 (2019), 186--236; arXiv:1711.07605.
 \bibitem{Ch} I. Cherednik, \emph{Superpolynomials of algebraic links}, Q. J. Math. 76 (2025), no. 3, 883--944; arXiv:2410.14703.
+\bibitem{ChI} I. Cherednik, \emph{Instanton slices and their superpolynomials}, arXiv:2607.25666.
 \bibitem{FGvS} B. Fantechi, L. G\"ottsche, D. van Straten, \emph{Euler number of the compactified Jacobian and multiplicity of rational curves}, J. Algebraic Geom. 8 (1999), no. 1, 115--133; arXiv:alg-geom/9708012.
 \bibitem{GKM} M. Goresky, R. Kottwitz, R. MacPherson, \emph{Purity of equivalued affine Springer fibers}, Represent. Theory 10 (2006), 130--146; arXiv:math/0305141.
 \bibitem{Go} E. Gorsky, \emph{Arc spaces and DAHA representations}, Selecta Math. (N.S.) 19 (2013), no. 1, 125--140; arXiv:1110.1674.
