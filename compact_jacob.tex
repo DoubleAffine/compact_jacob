@@ -24,10 +24,10 @@ To a plane curve branch $R$ we attach two finite-dimensional bigraded rings, $\M
 polarisation operators and depending only on the multiplicities $n_1\ge n_2\ge\dots$ of the infinitely near points of $R$. The ring $\Mfl(R)$
 carries an action of the symmetric group $S_{n_1}$, and $\M(R)$ is its ring of invariants. We prove that the tautological subring of the
 cohomology of the compactified Jacobian of $R$ maps onto $\M(R)$, and that of the affine flag Springer fibre onto $\Mfl(R)$. We show that if the
-odd cohomology of these spaces vanishes and one numerical identity holds, then their cohomology rings \emph{are} $\M(R)$ and $\Mfl(R)$.
+odd cohomology of these spaces vanishes and the corresponding numerical identity holds, then their cohomology rings \emph{are} $\M(R)$ and $\Mfl(R)$.
 The bigraded character of $\Mfl(R)$ is a symmetric function $F_R$; its pairings with hook Schur functions give a polynomial in three
 variables, which we compare with the superpolynomials of Cherednik and the author \cite{CP1,CP2} defined through double affine Hecke algebras and
-through counts of flagged modules. For nineteen links (eight torus knots and eleven cables of torus knots) we verify by computer that it is the
+through counts of flagged modules. For nineteen knots (eight torus knots and eleven cables of torus knots) we verify by computer that it is the
 DAHA superpolynomial, in every power of the third variable. We show that the flags counted in \cite{CP1,CP2} are the hook part of the count of
 modules by Jordan type, so that the conjecture of \cite{CP1,CP2} becomes the hook part of one identity between $F_R$ and that count; we verify
 this identity in all its components on seven curves, and we prove it, and with it the conjecture of \cite{CP1,CP2} for $R$, assuming purity
@@ -76,8 +76,10 @@ onto our rings, and the Betti numbers are bounded below by their graded dimensio
 cohomology and the Euler characteristic equals the dimension of our ring, then the cohomology ring is our ring; if this holds for each level
 set, then the second grading of our rings is the grading by level; and if the Springer action is compatible with the tautological classes,
 the isomorphism respects the symmetric group. By a theorem of Oblomkov \cite{Ob} the Euler characteristics depend only on the multiplicity
-sequence, so the numerical hypothesis is an identity between two explicit functions of that sequence; it has been proved for multiplicity at most $4$, in notes that are not yet refereed. Section~\ref{sec:super} is about the character $F_R$ of $\Mfl(R)$. Its hook components form a polynomial $P_R(q,t,a)$, which we find equal to
-the DAHA superpolynomial on nineteen links (Proposition~\ref{prop:A}). We prove (Lemma~\ref{lem:dict}) that the flags of modules counted in
+sequence, so the numerical hypothesis is an identity between two explicit functions of that sequence. The identity $\dim\M(R)=\chi(\Jb(R))$, without
+levels and flags, has been proved for multiplicity at most $4$ in notes that are not yet refereed; the identities by level and with flags
+are known only curve by curve (Remark~\ref{rem:hyp}). Section~\ref{sec:super} is about the character $F_R$ of $\Mfl(R)$. Its hook components form a polynomial $P_R(q,t,a)$, which we find equal to
+the DAHA superpolynomial on nineteen knots (Proposition~\ref{prop:A}). We prove (Lemma~\ref{lem:dict}) that the flags of modules counted in
 \cite{CP1,CP2} are the hook part of the count of all modules by the Jordan type of $y$ on $M/xM$; so the conjecture of \cite{CP1,CP2} is the hook
 part of Conjecture~\ref{conj:char}, which says that $F_R$ \emph{is} this count, in all components. Theorem~\ref{thm:CP} proves
 Conjecture~\ref{conj:char}, and the conjecture of \cite{CP1,CP2} for all branches with the multiplicity sequence of $R$, from four statements:
@@ -361,7 +363,9 @@ in $\Mfl(n)$. With \eqref{eq:specfl} and the surjection $T(R')\to\M(R')$ the arg
 $g\in J^{fl}(R)$. This proves Theorem~\ref{thm:L}.\qed
 
 \begin{remark}[the Springer action]\label{rem:springer}The map $\Fl(R)\to\Jb(R)$ is the pull-back of the Springer resolution of the nilpotent cone
-along $M\mapsto(M/xM,\,y)$. So $S_n$ acts on the direct image of the constant sheaf, hence on $H^*(\Fl(R))$ and on $H^*_c(\Fl_l(R))$, compatibly
+along $M\mapsto(M/xM,\,y)$. (Here $M/xM$ is a vector bundle of rank $n$ on $\Jb(R)$; so this is a map to the nilpotent cone locally on
+$\Jb(R)$, after a trivialisation of the bundle, and the constructions glue because the Springer sheaf and its $S_n$-action are
+equivariant for $GL_n$.) So $S_n$ acts on the direct image of the constant sheaf, hence on $H^*(\Fl(R))$ and on $H^*_c(\Fl_l(R))$, compatibly
 with the restriction maps and linearly over $H^*(\Jb(R))$; we normalise the action so that its invariants are the pull-back of $H^*(\Jb(R))$. For
 a single Springer fibre it is classical that this action is compatible with the permutation of the Chern roots on the flag variety. We do not
 prove the corresponding statement here:
@@ -398,7 +402,8 @@ $c_j(\OO/M)$ restricts to zero for $j>l$: $K_l$ contains the ideal $C_l$ generat
 In the ring $\Lambda$ of symmetric functions the power sum products $p_\mu$ with at most $l$ parts span the same subspace $P_l$ as the monomial
 functions $m_\mu$ with at most $l$ parts (the transition matrix is triangular for the dominance order), and the $m_\mu$ with more than $l$ parts
 span the ideal $F^{l+1}$ generated by the elementary functions $e_j$, $j>l$; so $\Lambda=P_l\oplus F^{l+1}$. Both summands are spanned by monomial
-functions, and so is the kernel of $\Lambda\to\Q[p_1,\dots,p_{n-1}]$ (the span of the $m_\mu$ with $\mu_1\ge n$); so the decomposition descends to
+functions, and so is the kernel of the map $\Lambda\to\Q[p_1,\dots,p_{n-1}]$ which sends $p_k$ to $0$ for $k\ge n$ (it is the span of the $m_\mu$ with
+$\mu_1\ge n$); so the decomposition descends to
 $\Q[p]=\Q[p_1,\dots,p_{n-1}]$: the monomials in the $p_k$ with at most $l$ factors, and the ideal $(c_j,\ j>l)$, are complementary.
 Since $I(R)$ is homogeneous for the level, the image of the first summand in $\M(R)$ is $\bigoplus_{l'\le l}\M(R)_{\cdot,l'}$. Therefore
 $\dim(C_l)_d\ge\sum_{l'>l}\dim\M(R)_{d,l'}$ in every degree $d$. Summing over $d$ gives $\dim C_l\ge\dim K_l$; so $C_l=K_l$, equality holds in
@@ -424,8 +429,9 @@ polynomials. No purity enters them.
 (2) Purity implies odd vanishing: the $E$-polynomial of $\Jb(R)$ is a polynomial in the product of its two variables, and if
 $H^k$ is pure of weight $k$ no cancellation can occur, so only classes of type $(p,p)$ exist. Conversely, in the situation of (a) the
 cohomology is spanned by Chern classes, so it is pure of Tate type. So, given Theorem~\ref{thm:L} and the count identity, odd vanishing and
-purity are equivalent; and in (c), by \cite{Ob} again, the number of points of $X_l(R)$ over a field with $q$ elements is
-$\sum_d\dim\M(R)_{d,l}\,q^d$.
+purity are equivalent; and in (c), by the argument of Step 1 of the proof of Theorem~\ref{thm:CP}, $H_c^{2d}(X_l(R))$ is a sum of copies of $\Q(-d)$, so that by
+\cite{Ob} again every plane branch over a field with $q$ elements with the multiplicity sequence of $R$ has
+$\sum_d\dim\M(R)_{d,l}\,q^d$ modules of level $l$.
 
 (3) Status of the identity $\dim\M(R)=\chi(\Jb(R))$. \status{For multiplicity at most $3$ it is proved in our notes by a count of lattice points
 (the dual of $\M(R)$ is spanned by monomials). For multiplicity $4$ it is proved there with computer algebra: an exact presentation of all the spaces
@@ -478,8 +484,9 @@ $\C[[t^4,t^6+t^7]]$, with link $\mathrm{Cab}(13,2)T(3,2)$. Terms: the values at 
 
 \begin{remark}[letters]\label{rem:letters}In \cite{CP1,CP2} the letter $q$ is attached to the number of gaps added to the semigroup and $t$ to
 the codimension of a cell; here $q$ marks the cohomological degree and $t$ the level, which is the opposite assignment. The two are exchanged
-by the super-duality of DAHA superpolynomials \cite[Theorem 1.2(iv)]{CP1}, $H_R(q,t,a)=(qt)^\delta H_R(t^{-1},q^{-1},a)$; the monomial factor is not
-specified there, and it is $(qt)^\delta$ for the nineteen polynomials of Table~\ref{tab:A}. This is why the same letters can be used.\end{remark}
+by the substitution $q,t\mapsto t^{-1},q^{-1}$. The nineteen polynomials of Table~\ref{tab:A} satisfy
+$H_R(q,t,a)=(qt)^\delta H_R(t^{-1},q^{-1},a)$ (verified; this is the super-duality of DAHA superpolynomials, of which we use only these nineteen
+instances). This is why the same letters can be used for them.\end{remark}
 
 \subsection{The count of flagged modules}\label{sec:CP}
 We recall the geometric superpolynomial of \cite{CP1,CP2}. Let $R$ be defined over $\Z$ and let $\F$ be a finite field (outside finitely many
@@ -492,11 +499,12 @@ motivic superpolynomial is
 and the conjecture of \cite[Conjecture 2.5(iii)]{CP1}, \cite[Conjecture 2.12(ii)]{CP2} (in rank one) is $H^{mot}_R=H_R$.
 In a flag $d+\ell=\delta-\dim\OO/M_\ell$. So in our letters, with $q=|\F|$:
 \begin{equation}\label{eq:G}G_R(q,t,a):=(qt)^\delta H^{mot}_R(t^{-1},q^{-1},a)=\sum_{\ell\ge0}\ \sum_{M_0\subset\dots\subset M_\ell}t^{\dim\OO/M_\ell}\,a^\ell ,\end{equation}
-the sum over all standard flags over $\F$; and by the super-duality of Remark~\ref{rem:letters} the conjecture reads $G_R=H_R$.
+the sum over all standard flags over $\F$; so the conjecture reads $G_R(q,t,a)=(qt)^\delta H_R(t^{-1},q^{-1},a)$, and $G_R=H_R$ for the knots of
+Table~\ref{tab:A}, by Remark~\ref{rem:letters}.
 The standard flags are the admissible flags of \cite[Section 8.1]{Ob}, so by \cite[Theorem 1.3]{Ob} $G_R(q,t,a)$ is the value at $Q=q$ of a
 polynomial $P_{\mu,1}(Q,T,a)\in\Z[Q,T,a]$ which depends only on the multiplicity sequence $\mu$ and is given by an explicit expression in
 operators of the elliptic Hall algebra. Hence the conjecture of \cite{CP1,CP2} for $R$ is now equivalent to an identity between two explicit
-polynomials, $P_{\mu,1}=H_R$. \status{This identity is not stated in \cite{Ob}. We evaluated his formula with our own implementation and found
+polynomials, $P_{\mu,1}(q,t,a)=(qt)^\delta H_R(t^{-1},q^{-1},a)$. \status{This identity is not stated in \cite{Ob}. We evaluated his formula with our own implementation and found
 $P_{\mu,1}=H_R$ in every power of $a$ on $22$ curves of multiplicity at most $6$, among them $15$ of the curves of Table~\ref{tab:A}; a sign
 convention of the formula had to be fixed first, from the examples of \cite{Ob}.}
 % record: report 48.174 (27 stored DAHA files = 22 curves); obl_compare/.
@@ -549,9 +557,12 @@ If $N=0$ the same sum over all $U$ vanishes and the term of $U=0$ is missing fro
 $e_k=\sum_\alpha(-1)^{k-\ell(\alpha)}h_\alpha$, so $\langle\Ht_\lambda,e_kh_{n-k}\rangle$ is the sum of $S(F,N)$ over the $N$-stable subspaces $F$ of
 dimension $k$; this is $q^{\binom k2}$ times the number of $k$-dimensional subspaces of $\ker N$, that is $q^{\binom k2}\qbin\mu k_q$. Since
 $e_kh_{n-k}=s_{(n-k,1^k)}+s_{(n-k+1,1^{k-1})}$,
-\[(1+a)\sum_ka^k\langle\Ht_\lambda,s_{(n-k,1^k)}\rangle=\sum_ka^kq^{\binom k2}\qbin\mu k_q=\prod_{j=0}^{\mu-1}(1+aq^j).\qedhere\]\end{proof}
-\status{Parts (i), (ii) are \cite[Proposition 2.3]{CP1}, \cite[Proposition 2.4]{CP2} in the form we need; the proof above is self-contained.
-It was written for this draft and has not been refereed.}
+\[(1+a)\sum_ka^k\langle\Ht_\lambda,s_{(n-k,1^k)}\rangle=\sum_ka^kq^{\binom k2}\qbin\mu k_q=\prod_{j=0}^{\mu-1}(1+aq^j).\]
+Both sides of (iii) are polynomials in $q$ which agree for all prime powers $q$, so they are equal.\end{proof}
+\status{Parts (i), (ii) are \cite[Proposition 2.3]{CP1}, \cite[Proposition 2.4]{CP2} in the form we need, and (ii) is, in every rank,
+\cite[Lemma 8.1 and Proposition 8.2]{Ob}. Part (iii) is the Hall--Littlewood case of the formula for the hook components of modified
+Macdonald functions, for which we did not locate a reference in this form. The proof above is self-contained; it was written for this
+draft and has not been read by a second mathematician.}
 % record: report line 1369 (Nov 5, `mu-weight = flag definition'); LXIII Add. 1 item 1 (user: hooks = the a-grading).
 
 \subsection{The character as a count}
@@ -571,8 +582,8 @@ with the same multiplicity sequence.}
 
 \begin{corollary}\label{cor:CP}If $F_R=C_R$ at $q=|\F|$ (Conjecture~\ref{conj:char} for $R$ and $\F$), then
 \[P_R(q,t,a)=G_R(q,t,a)=(qt)^\delta H^{mot}_R(t^{-1},q^{-1},a).\]
-So, given Conjecture~\ref{conj:char} for $R$, the equality $P_R=H_R$ of Proposition~\ref{prop:A} is the conjecture of
-\cite{CP1,CP2} for $R$; and under the hypotheses of Theorem~\ref{thm:cond}(d) the hook polynomial, which is the superpolynomial when $P_R=H_R$, is a
+So, given Conjecture~\ref{conj:char} for $R$, the equality $P_R(q,t,a)=(qt)^\delta H_R(t^{-1},q^{-1},a)$, which holds for the knots of
+Table~\ref{tab:A} by Proposition~\ref{prop:A} and Remark~\ref{rem:letters}, is the conjecture of \cite{CP1,CP2} for $R$; and under the hypotheses of Theorem~\ref{thm:cond}(d) the hook polynomial, which is the superpolynomial when $P_R=H_R$, is a
 Poincar\'e series in three gradings,
 \[P_R(q,t,a)=\sum_{k,d,l}a^k\,q^d\,t^l\ \dim\operatorname{Hom}_{S_n}\bigl(\Lambda^kV,\ H_c^{2d}(\Fl_l(R))\bigr).\]\end{corollary}
 \begin{proof}By Lemma~\ref{lem:dict}(iii) the hook part of $C_R$ is $\sum_lt^l\sum_{M\in X_l(R)(\F)}\prod_{j=1}^{\mu(M)-1}(1+aq^j)$; a module of level
@@ -588,7 +599,9 @@ classical fact about the Springer action of Remark~\ref{rem:springer} is used:
 space of invariants of the Young subgroup $S_\alpha$.\end{quote}
 For the Springer resolution this is the theorem of Borho and MacPherson \cite{BM}: the direct image of the constant sheaf from the variety of
 pairs (nilpotent matrix, partial flag of type $\alpha$ stable under it) is the sheaf of $S_\alpha$-invariants of the Springer sheaf, in the
-normalisation where the invariants of $S_n$ are the constant sheaf. Statement (Sp) follows by base change along $M\mapsto(M/xM,y)$.
+normalisation where the invariants of $S_n$ are the constant sheaf. Statement (Sp) follows by base change along $M\mapsto(M/xM,y)$: the isomorphism is induced by $p_\alpha^*$, and the cohomology with
+compact supports of a level set commutes with taking $S_\alpha$-invariants, which are a direct summand. Here \cite{BM} is used for the
+variety of all pairs (nilpotent matrix, partial flag stable under it).
 \status{(Sp) is quoted; we checked the bibliographic data of \cite{BM} but did not re-read the source for this draft.}
 
 \begin{theorem}\label{thm:CP}Let $R$ be a plane branch over $\C$ with multiplicity sequence $\mu$. Assume
@@ -602,14 +615,16 @@ Then for every finite field $\F$ and every plane branch $A=\F[[u,w]]\subset\F[[t
 \item[(1)] $C_A(z;q,t)=F_R(z;q,t)$: Conjecture~\ref{conj:char} holds;
 \item[(2)] $G_A(q,t,a)=P_R(q,t,a)$: the count of the flagged modules of \cite{CP1,CP2} is the hook polynomial of $\Mfl(R)$;
 \item[(3)] if moreover
-\begin{itemize}\item[(D)] $P_R(q,t,a)=H_R(q,t,a)$, the DAHA superpolynomial,\end{itemize}
+\begin{itemize}\item[(D)] $P_R(q,t,a)=(qt)^\delta H_R(t^{-1},q^{-1},a)$, where $H_R$ is the DAHA superpolynomial,\end{itemize}
 then $H^{mot}_A(q,t,a)=H_R(q,t,a)$ for $t^{-1}=|\F|$: the conjecture of \cite[Conjecture 2.5(iii)]{CP1} and of \cite[Conjecture 2.12(ii)]{CP2} in rank
 one holds.
 \end{itemize}\end{theorem}
 \begin{proof}\emph{Step 1.} By Theorem~\ref{thm:cond}(c), (d), applied to $\Fl(R)$: $H^*(\Fl(R))=T^{fl}(R)$, $H_c^{\rm odd}(\Fl_l(R))=0$ and
 $H_c^{2d}(\Fl_l(R))\cong\Mfl(R)_{d,l}$ as $S_n$-modules. $H^{2d}(\Fl(R))$ is spanned by polynomials in Chern classes of algebraic vector bundles on a
-projective variety, so its mixed Hodge structure is a sum of copies of the Tate structure $\Q(-d)$. $H_c^{2d}(\Fl_l(R))$ is a subquotient of it
-through restriction maps, which are morphisms of mixed Hodge structures; so it is also a sum of copies of $\Q(-d)$.
+projective variety; after a twist by an ample line bundle such a bundle is pulled back from a Grassmannian, whose cohomology is of
+Tate type, so the mixed Hodge structure of $H^{2d}(\Fl(R))$ is a sum of copies of the Tate structure $\Q(-d)$. $H_c^{2d}(\Fl_l(R))$ is a
+subquotient of it through the maps of the exact sequences of the pairs $(\Fl_{\le l}(R),\Fl_{\le l-1}(R))$, which are morphisms of mixed Hodge
+structures; so it is also a sum of copies of $\Q(-d)$.
 
 \emph{Step 2.} The map $p_\alpha$ is proper, so $p_\alpha^*$ is a morphism of mixed Hodge structures. By (Sp), $H_c^{\rm odd}(\Fl^\alpha_l(R))=0$ and
 $H_c^{2d}(\Fl^\alpha_l(R))$ is a sum of copies of $\Q(-d)$, of dimension $\dim(\Mfl(R)_{d,l})^{S_\alpha}=\langle\mathrm{Frob}\,\Mfl(R)_{d,l},h_\alpha\rangle$. Hence the
@@ -622,10 +637,8 @@ $\rho(\mathbb L)$ is $\rho(uv)$; comparing with Step 2, $\rho(Q)=\sum_d\langle\m
 $\langle C_A,h_\alpha\rangle=\sum_lt^l\,|\Fl^\alpha_l(A)(\F)|$, which is therefore $\langle F_R,h_\alpha\rangle$ at $q=|\F|$. The $h_\alpha$ span the symmetric
 functions of degree $n$; this proves (1).
 
-\emph{Step 4.} (2) is Corollary~\ref{cor:CP}. For (3): by (2), (D) and \eqref{eq:G}, $H^{mot}_A(q,t,a)=(qt)^\delta H_R(t^{-1},q^{-1},a)$, and this is
-$H_R(q,t,a)$ by the super-duality \cite[Theorem 1.2(iv)]{CP1}. The monomial factor there is $(qt)^\delta$: by (D) the terms $q^dt^s$ of
-$H_R(q,t,0)$ are those of the Hilbert series of $\M(R)$, which has $0\le s\le d\le\delta$ and contains $1$ and $(qt)^\delta$, and a substitution
-$q^dt^s\mapsto q^{A-s}t^{B-d}$ can preserve such a set of monomials only for $A=B=\delta$.\end{proof}
+\emph{Step 4.} (2) is Corollary~\ref{cor:CP}. For (3): by (2), (D) and \eqref{eq:G},
+$(qt)^\delta H^{mot}_A(t^{-1},q^{-1},a)=G_A(q,t,a)=P_R(q,t,a)=(qt)^\delta H_R(t^{-1},q^{-1},a)$, hence $H^{mot}_A=H_R$.\end{proof}
 
 \begin{remark}[what is assumed]\label{rem:assumed}(P) is the purity conjecture, by level and with flags; it is the geometric hypothesis.
 (S) is expected to be a theorem. (N) and (D) are identities between explicit polynomials and involve no geometry: by \cite[Theorem 7.4]{Ob},
@@ -634,7 +647,8 @@ $\Mfl(R)$ with a DAHA superpolynomial. Besides these the proof uses Theorem~\ref
 \cite{Ob}. The conclusion holds for all branches with the multiplicity sequence of $R$ over all finite fields, because the polynomials of
 \cite{Ob} depend only on that sequence. The homological form of the conjecture \cite[Conjecture 2.5(i)]{CP1}, on the homology of the flagged
 Jacobian factors themselves, is not addressed here.
-\status{(D) is verified on the nineteen links of Table~\ref{tab:A} (Proposition~\ref{prop:A}). (N) holds on nine curves, $T(3,4)$, $T(3,5)$, $T(3,7)$,
+\status{(D) holds for the nineteen knots of Table~\ref{tab:A}, by Proposition~\ref{prop:A} and the identity of Remark~\ref{rem:letters}; no general
+statement of super-duality is used. (N) holds on nine curves, $T(3,4)$, $T(3,5)$, $T(3,7)$,
 $T(4,5)$, $T(4,7)$, $T(4,9)$, $\langle4,6,13\rangle$, $\langle4,6,15\rangle$, $\langle4,10,21\rangle$, by comparison with exact counts of the flag level sets.
 Theorem~\ref{thm:CP} was written for this draft and has not been refereed.}\end{remark}
 
@@ -830,7 +844,8 @@ $(2^j)$, $j\le3$&$\dfrac{q\,(qt)^j}{qt-1}\,\omega\Ht_2-\dfrac{q}{qt-1}\,\omega\H
 $(3)$&$\dfrac{q^5t^3}{(qt-1)(qt^2-1)}\,\omega\Ht_3-\dfrac{q^4t(1+q+qt)}{(qt^2-1)(q^2t-1)}\,\omega\Ht_{21}+\dfrac{q^3}{(qt-1)(q^2t-1)}\,\omega\Ht_{111}$\\\bottomrule
 \end{tabular}
 \caption{The character in the Jordan model basis and in the Macdonald basis. At $q=t=1$ the Jordan coefficients for $(4,2,2)$ are
-$3,11,3,5,1$: the numbers of pieces of $\Jb(\C[[t^4,t^6+t^7]])$ of each Jordan type.}\label{tab:J}
+$3,11,3,5,1$: the Euler characteristics of the strata of $\Jb(\C[[t^4,t^6+t^7]])$ by Jordan type (Conjecture~\ref{conj:char} is verified
+for this curve).}\label{tab:J}
 \end{table}
 
 \section{Torus knots}\label{sec:torus}
@@ -907,8 +922,8 @@ level at most $l$ is the ideal generated by the Chern classes $c_j$, $j>l$, of t
 $\dim H_c^{2d}(X_l(R))=\dim\M(R)_{d,l}$, $\dim H_c^{2d}(\Fl_l(R))=\dim\Mfl(R)_{d,l}$: the second grading of our rings is the grading by level.
 \item[(3)] If statement (S) of Remark~\ref{rem:springer} holds for $R$, then the conclusions (1) and (2) of Theorem~\ref{thm:CP} hold: for
 every plane branch $A$ over a finite field with the multiplicity sequence of $R$, the count $C_A$ of the modules by Jordan type is the
-character $F_R$, and the count of the flagged modules of \cite{CP1,CP2} is the hook polynomial $P_R$. For the eight torus knots of
-Table~\ref{tab:A} conclusion (3) of Theorem~\ref{thm:CP} holds as well.
+character $F_R$, and the count of the flagged modules of \cite{CP1,CP2} is the hook polynomial $P_R$. Still assuming (S), conclusion (3) of
+Theorem~\ref{thm:CP} holds as well for the eight torus knots of Table~\ref{tab:A}.
 \end{itemize}\end{theorem}
 \begin{proof}(1) By Lemma~\ref{lem:cells}, $H^{\rm odd}(\Fl(R))=0$ and $\dim H^*(\Fl(R))=m^{n-1}$; by Theorem~\ref{thm:L},
 \[\dim_\Q\Mfl(R)\ \le\ \dim T^{fl}(R)\ \le\ \dim H^*(\Fl(R))=m^{n-1}.\]
@@ -918,7 +933,7 @@ bigraded piece of the reduction has at most the dimension of the piece over $\Q$
 Proposition~\ref{prop:torusnum} are those over $\Q$. (2) $H_c^{\rm odd}$ of the level sets vanishes and their Euler characteristics are the numbers of strata
 (Lemma~\ref{lem:cells}(iii)), which are the dimensions required by Proposition~\ref{prop:torusnum}(b). (3) Hypothesis (P) of
 Theorem~\ref{thm:CP} is Lemma~\ref{lem:cells}(iii), hypothesis (N) is Proposition~\ref{prop:torusnum}(b) summed over $d$, and (D) is
-Proposition~\ref{prop:A}.\end{proof}
+Proposition~\ref{prop:A} with Remark~\ref{rem:letters}.\end{proof}
 \status{Computer-assisted (Proposition~\ref{prop:torusnum}); written for this draft, not refereed. In our notes (1) for $\Fl(R)$ was
 stated for ten of these knots. For $\Jb(R)$ the equality $T(R)=H^*(\Jb(R))$ is also \cite[Theorem 1.1.2]{OY}. For the grading
 by level compare \cite{Ki}. We have not checked how much of the conclusions in (3) about the superpolynomial is already contained in the
@@ -1137,23 +1152,23 @@ when the sequence is not that of a branch.\end{remark}
 
 \paragraph{Subsets of the compactified Jacobian.} Let $g_1<g_2<\dots<g_\delta$ be the gaps of the semigroup of $R$, and for $M\in\Jb(R)$ let
 $\Delta_0(M)$ be the set of the orders of the elements of $M$, shifted so that its smallest element is $0$. Put
-\[X_k(R)=\{M\in\Jb(R):\ g_1,\dots,g_k\notin\Delta_0(M)\},\qquad\Jb(R)=X_0(R)\supset X_1(R)\supset\dots\supset X_\delta(R),\]
-where $X_\delta(R)$ is the set of the modules isomorphic to $R$. These sets are not closed in $\Jb(R)$, only inside each level set.
+\[\Jb_k(R)=\{M\in\Jb(R):\ g_1,\dots,g_k\notin\Delta_0(M)\},\qquad\Jb(R)=\Jb_0(R)\supset \Jb_1(R)\supset\dots\supset \Jb_\delta(R),\]
+where $\Jb_\delta(R)$ is the set of the modules isomorphic to $R$. These sets are not closed in $\Jb(R)$, only inside each level set.
 \begin{proposition}[verified by computer]\label{prop:gapflag}For the eleven torus knots $T(3,m)$, $m=4,5,7,8,10$, $T(4,m)$, $m=5,7,9,11$, $T(5,8)$,
-$T(5,9)$ and for the cables $\langle4,6,13\rangle$, $\langle4,10,21\rangle$, at every step $0\le k\le\delta$, the number of points of $X_k(R)$ over a finite field,
+$T(5,9)$ and for the cables $\langle4,6,13\rangle$, $\langle4,10,21\rangle$, at every step $0\le k\le\delta$, the number of points of $\Jb_k(R)$ over a finite field,
 counted by level, is
-\[\sum_{M\in X_k(R)(\F)}t^{\,\mathrm{level}(M)}=(qt)^k\sum_{d,s}\dim\M(s_k)_{d,s}\,q^dt^s\]
+\[\sum_{M\in \Jb_k(R)(\F)}t^{\,\mathrm{level}(M)}=(qt)^k\sum_{d,s}\dim\M(s_k)_{d,s}\,q^dt^s\]
 for a non-increasing sequence $s_k$ with $\sum_i\binom{n_i}2=\delta-k$. For $\langle4,6,13\rangle$ the sequences are
 \[(4,2,2),\ (4,2),\ (3,2,2,2),\ (3,2,2),\ (3,2),\ (3),\ (2,2),\ (2),\ \emptyset,\]
 so that the polynomials at $a=0$ of $\mathrm{Cab}(11,2)T(3,2)$, $P(-2,3,9)$, $P(-2,3,7)$, $T(3,5)$, $T(3,4)$, $T(2,5)$ and the trefoil appear, in this order, as the
 counts of subsets of the compactified Jacobian of $\C[[t^4,t^6+t^7]]$: each step lowers $\delta$ by one. For $T(4,7)$ they are $(4,3)$, $(4,2,2)$, $(4,2)$, $(3,3)$, $(3,2,2)$, $(3,2)$, $(3)$, $(2,2)$,
 $(2)$, $\emptyset$. The statement fails at one step for each of $T(5,6)$, $T(5,7)$ and $\langle6,9,19\rangle$, where the count is not that of any sequence.\end{proposition}
 \status{Counts of cells, from our record (the cells of the cables from stored data). Checked again for this draft on $43$ steps of eight
-torus knots, those for which the ring of the sequence was available. In our record the flags of \cite{CP1,CP2} inside $X_k$ were also
+torus knots, those for which the ring of the sequence was available. In our record the flags of \cite{CP1,CP2} inside $\Jb_k$ were also
 counted, for $145$ members on $13$ curves, and the count is the superpolynomial with $a$ wherever one was available for comparison; this
-was not rechecked. These are counts: nothing is known about the cohomology of the sets $X_k$.}
+was not rechecked. These are counts: nothing is known about the cohomology of the sets $\Jb_k$.}
 
-For torus knots the knot side of Proposition~\ref{prop:gapflag} is known: the sets of cells of $X_k$ are the sets of invariant subsets which
+For torus knots the knot side of Proposition~\ref{prop:gapflag} is known: the sets of cells of $\Jb_k$ are the sets of invariant subsets which
 Caprau, Gonz\'alez, Hogancamp and Mazin attach to a family of Coxeter knots, and they prove that the corresponding generating function
 is the Poincar\'e series of the Khovanov--Rozansky homology of the knot \cite{CGHM}; in our record the count with flags agrees with their
 series on $70$ members of eight torus knots. What is added here is the ring of a sequence, and the cables.
@@ -1297,7 +1312,7 @@ Theorems~\ref{thm:S} and~\ref{thm:Q0} need a reader.
 
 \paragraph{Other knots and genus two.} Everything in Section~\ref{sec:genus2} is an observation. We do not know which positions of points
 with a given sequence give the knot whose polynomial is the hook polynomial of the ring of the sequence (Remark~\ref{rem:position}), what the
-sets $X_k$ of Proposition~\ref{prop:gapflag} are as spaces, or why the identity \eqref{eq:threeterm} holds. The curves on the genus-two surface
+sets $\Jb_k(R)$ of Proposition~\ref{prop:gapflag} are as spaces, or why the identity \eqref{eq:threeterm} holds. The curves on the genus-two surface
 behind the words of Proposition~\ref{prop:g2} are not identified. An algebra for genus $g\ge3$, or for genus two with the variable $a$, is not
 available.
 
