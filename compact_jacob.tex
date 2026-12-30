@@ -94,7 +94,9 @@ model (Hall--Littlewood) basis and the Macdonald basis. Section~\ref{sec:torus} 
 known: for seventeen pairs $(n,m)$ the cohomology rings of $\Jb(R)$ and $\Fl(R)$ are $\M(R)$ and $\Mfl(R)$, with the grading by level
 (Theorem~\ref{thm:torus}), and we conjecture this for all coprime pairs as a statement about spaces of polynomials
 (Conjecture~\ref{conj:rational}). Section~\ref{sec:Q0} describes a second ring, the Milnor algebra $Q_0$ of a Hamiltonian on the relative
-compactified Jacobian over a canonical slice, which is symplectic (Theorems~\ref{thm:S}, \ref{thm:Q0}), and compares it with $\M(R)$.
+compactified Jacobian over a canonical slice, which is symplectic (Theorems~\ref{thm:S}, \ref{thm:Q0}), and compares it with $\M(R)$; a
+flagged version $L(R)$ of $Q_0$ carries the blow-up exactly as $\Mfl(R)$ does (Corollary~\ref{cor:Lblowup}), and on the step to the blow-up
+the two sides differ only in a few constants (Section~\ref{sec:Lflag}).
 Section~\ref{sec:genus2} is of a different kind: it collects observations, found by computer, on knots obtained from a deformed branch by
 enclosing only some of its singular points in a sphere, on the rings of sequences which are not multiplicity sequences of branches, and
 on the genus-two algebra of Arthamonov and Shakirov \cite{AS1,AS2}, and it ends with a question: is the number of Puiseux pairs a genus?
@@ -1124,6 +1126,130 @@ statement is Proposition~\ref{prop:Q0}(ii). (2), (3): for $\langle4,6,13\rangle,
 $\langle4,14,29\rangle$, $\langle4,14,31\rangle$ and $\langle6,8,25\rangle$; for the last curve one correction of $\operatorname{gr}_FQ_0$ lowers the order, which
 is why its Hilbert function differs from that of $\M(R)$ in two bidegrees. The displayed rule is proved by the argument indicated.}
 
+\subsection{A flagged $Q_0$ and the blow-up}\label{sec:Lflag}
+% Record: report VI (root variables, Nov 11), 48.251 + Addenda 1-3 (Dec 30); programs singularities/flag_q0/ (flagq0_check, rs_compare,
+% kernel_step, atop, slice_scan, tilt_test, uncollided, uncollided_actual).
+In plain words: $\M(R)$ has a flagged version $\Mfl(R)$, and the passage from one to the other carries the blow-up
+(Proposition~\ref{prop:blowup}). The ring $Q_0$ also has a flagged version: write the same potential in the $n$ roots of $x(\varphi)$ instead
+of its coefficients. Its Milnor algebra $L(R)$ carries an action of $S_n$, its invariants are a ring with the Hilbert function of $Q_0$, and
+its sign part is $Q_0$ of the blown-up branch, by a short argument that works for every function with an isolated critical point. So on the
+side of the potential the blow-up is seen exactly as on the side of $\Mfl$. Comparing the two sides on the step from $R$ to its blow-up shows
+where $\M(R)$ and $Q_0$ part: in a few constants with which the new part of the step is cut off.
+
+\paragraph{The ring.} Let $r_1,\dots,r_n$ be coordinates on $k^n$, $\mathfrak h=\{\sum_ir_i=0\}$, and $\pi\colon\mathfrak h\to\mathfrak h/S_n$ the
+quotient, $\prod_i(\varphi-r_i)=\varphi^n+a_2\varphi^{n-2}+\dots+a_n$, so that $a_2,\dots,a_n$ are the variables of $G_0$. Let $T(\varphi)$ be the
+polynomial part of $y_0(\xi)$, $\xi=x(\varphi)^{1/n}$, expanded as in the definition of $G_0$, with $x(\varphi)=\prod_i(\varphi-r_i)$. Let $\Delta(r)=\prod_{i<j}(r_i-r_j)$.
+\begin{definition}\label{def:Lroot}$L(R)=k[[r_1,\dots,r_n]]\big/\bigl(\textstyle\sum_ir_i,\ T(r_1),\dots,T(r_n)\bigr)$, with $S_n$ permuting
+the $r_i$, and $R_S(R)=L(R)^{S_n}$.\end{definition}
+For the cusp $(t^2,t^3)$: $x=\varphi^2-r^2$, $T(\varphi)=\varphi^3-\frac32r^2\varphi$, $T(\pm r)=\mp\frac12r^3$, so $L=k[r]/(r^3)$, of length $3$, against
+$Q_0=k[a_2]/(a_2^2)$, of length $2$; and $\Fl$ of the cusp is two projective lines meeting in a point (Example~\ref{ex:cusp}), with Euler number $3$.
+
+Let $R'=k[[x,y_0/x]]$ be the blow-up of $R$, and let $G_0'$ be the function of the definition of $G_0$ with $y_0$ replaced by $y_0/x$, in the same
+variables $a_2,\dots,a_n$ (so the coordinate $x=t^n$ of $R$ is kept even when $R'$ has smaller multiplicity), and $Q_0'(R')$ its Milnor algebra.
+\begin{lemma}\label{lem:Lpot}$\partial(G_0'\circ\pi)/\partial r_i=-T(r_i)$, where $G_0'\circ\pi$ is regarded as a function on $k^n$ through
+$x(\varphi)=\prod_i(\varphi-r_i)$, and $\sum_iT(r_i)=0$. So $L(R)$ is the Milnor algebra of the function $G_0'\circ\pi$ on $\mathfrak h$.\end{lemma}
+\begin{proof}Let $\Gamma$ be the antiderivative in $x$, without constant term, of $g(x)=y_0(x^{1/n})/x$ (the exponents $m/n-1$ of $g$, $m>n$, are never $-1$, so no logarithm occurs). Integrating by parts,
+$G_0'=-\operatorname{Res}_\varphi(\varphi\,g(x)\,dx)=\operatorname{Res}_\varphi\Gamma(x(\varphi))\,d\varphi$. Since $\partial x/\partial r_i=-x/(\varphi-r_i)$,
+$\partial G_0'/\partial r_i=-\operatorname{Res}_\varphi\bigl(y_0(\xi)/(\varphi-r_i)\bigr)d\varphi=-T(r_i)$: the part of $y_0(\xi)$ with negative powers of
+$\varphi$ contributes nothing, and $T(\varphi)/(\varphi-r_i)$ has residue $T(r_i)$. The sum over $i$ is the derivative along a translation
+$\varphi\mapsto\varphi+c$, which does not change the residue; so it vanishes. On $\mathfrak h$ the derivatives are the differences
+$T(r_i)-T(r_j)$, and with $\sum_iT(r_i)=0$ they generate the ideal of Definition~\ref{def:Lroot}.\end{proof}
+\status{Proved here. In our record the computations used $x\,dy_0/dx$ in the place of $y_0$ (and $dy_0/dx$ in the place of $y_0/x$), which
+multiplies the coefficient of $t^{m}$ by $m/n$; on every curve below the results are the same for both conventions.}
+
+\paragraph{The space.} By the argument of Theorem~\ref{thm:Q0}(a), the zero scheme of $\xi_v$ on the relative space of chains
+$M_0\supset M_1\supset\dots\supset M_n=xM_0$ of $y$-stable lattices over the canonical slice is the fibre product of $Z_R$ with $\mathfrak h$ over
+$\mathfrak h/S_n$: at a zero the module $M_0/xM_0$ is cyclic for $y$, and its $y$-stable full flags are the orderings of the roots. Its ring is
+$Q_0\otimes_{k[[a]]}k[[\mathfrak h]]$, of length $n!\dim Q_0$, which is not $\chi(\Fl(R))$: the lengths are $4,30,42,336,552$ for the cusp, $T(3,4)$,
+$T(3,5)$, $T(4,5)$, $\langle4,6,13\rangle$, against $\dim L(R)=3,16,25,125,243$. The ring $L(R)$ appears instead if one takes \emph{nilpotent} chains,
+$yM_i\subset M_{i+1}$ (on the central fibre this is $\Fl(R)$), over the family of curves whose Puiseux root differs from $y_0$ by negative
+powers of $\xi$ and on which the line $x=0$ meets the curve only at the origin: at a zero the flag is again an ordering of the roots, and
+nilpotency says $T(r_i)=0$ for every $i$. For the cusp this family is $y^2=x^3+sx$, the curves are $x=\varphi^2-r^2$, $y=\varphi^3-\frac32r^2\varphi$, and
+the zero scheme is $k[r]/(r^3)$.
+\status{By hand, at the level of the functor of points, unrefereed; worked out only for the cusp. Not known: smoothness of the total space,
+and $\dim L(R)=\chi(\Fl(R))$ in general. The lengths of the fibre product: exact computation over $\Q$ on the five curves.}
+
+\begin{remark}[from our record]\label{rem:Lrecord}The multiplicities of the representations $\Lambda^i\mathfrak h$ of $S_n$ in $L(R)$, graded
+by the weight and by the powers of the ideal of the invariants of positive degree, are the coefficients of $a^i$ of the DAHA
+superpolynomial of $R$, all of them, for the ten branches $(t^3,t^4)$, $(t^3,t^7)$, $(t^4,t^5)$, $(t^4,t^7)$, $\langle4,6,13\rangle$,
+$\langle4,6,15\rangle$, $\langle4,6,17\rangle$, $\langle4,6,19\rangle$, $\langle4,10,21\rangle$, $\langle4,10,23\rangle$; on these $\dim L(R)=16$, $49$, $125$, $343$,
+$243$, $297$, $351$, $405$, $1075$, $1225$; for the four torus knots this is $m^{n-1}=\chi(\Fl(R))$, and for $\langle4,6,13\rangle$ it is $\dim\Mfl(R)$. $R_S(R)$ has the bigraded Hilbert function of $Q_0$,
+and for a monomial $y_0$ it is $Q_0$; for the cables computed it is a different ideal.\end{remark}
+\status{Computed in November (exact linear algebra modulo a prime, certified by a degree bound), not recomputed for this draft. A comparison
+of polynomials; nothing is proved about the coincidence.}
+
+\begin{proposition}\label{prop:Lmilnor}Let $k$ be a field of characteristic $0$, $f\in k[[a_2,\dots,a_n]]$, $L=k[[\mathfrak h]]/J(f\circ\pi)$ and
+$Q=k[[a]]/J(f)$, where $J$ denotes the ideal generated by the partial derivatives. Then
+\begin{itemize}
+\item[(i)] $J(f\circ\pi)\subset J(f)\,k[[\mathfrak h]]$, so $L\to Q\otimes_{k[[a]]}k[[\mathfrak h]]$ is onto;
+\item[(ii)] $\Delta\,J(f)\subset J(f\circ\pi)$;
+\item[(iii)] the sign-isotypic part of $L$ is $L^{\rm sgn}=\Delta\cdot Q$, free of rank one over $Q$;
+\item[(iv)] $L^{S_n}\to Q$ is onto, and it is multiplication by $\Delta$ followed by the identification (iii); its kernel is the annihilator of
+$\Delta$ in $L^{S_n}$.
+\end{itemize}\end{proposition}
+\begin{proof}(i) is the chain rule. (ii) The matrix $A=(\partial a_j/\partial r_i)$, in coordinates on $\mathfrak h$, has determinant $c\Delta$ with
+$c\ne0$; the gradient of $f\circ\pi$ is $A$ times the pull-back of the gradient of $f$, and multiplying by the adjugate of $A$ gives
+$c\Delta\,\pi^*(\partial f/\partial a_j)\in J(f\circ\pi)$. (iii) $k[[\mathfrak h]]^{\rm sgn}=\Delta\,k[[a]]$, and the projection to the sign part is
+$k[[a]]$-linear. By (ii) $\Delta J(f)$ lies in the sign part of $J(f\circ\pi)$; by (i) that sign part lies in the sign part of
+$J(f)k[[\mathfrak h]]$, which is $J(f)\Delta$. So $L^{\rm sgn}=\Delta k[[a]]/\Delta J(f)\cong Q$, since $\Delta$ is not a zero divisor.
+(iv) $L^{S_n}=k[[a]]/(J(f\circ\pi)\cap k[[a]])$, and by (i) and the Reynolds operator $J(f\circ\pi)\cap k[[a]]\subset J(f)$. For $g\in k[[a]]$ the
+element $g\Delta$ of $L^{\rm sgn}$ corresponds to the class of $g$ in $Q$ under (iii); so multiplication by $\Delta$ is the surjection, and its kernel
+consists of the $g$ with $g\Delta=0$ in $L$.\end{proof}
+\status{Proved here (by hand; not refereed). For torus knots (iii) should be the shift isomorphism of rational Cherednik algebras between the
+sign part of one finite-dimensional representation and the spherical part of the representation of the next lower slope; we have not
+checked this in a source.}
+
+\begin{corollary}[the blow-up for the flagged $Q_0$]\label{cor:Lblowup}With $f=G_0'$ (Lemma~\ref{lem:Lpot}):
+$L(R)^{\rm sgn}=\Delta\cdot Q_0'(R')$, and multiplication by $\Delta$ maps $R_S(R)$ onto $Q_0'(R')$ with kernel the annihilator of $\Delta$; degrees
+shift by $\binom n2$. This is Proposition~\ref{prop:blowup} word for word, with $\M(R)$, $\Mfl(R)$, $\M(R')$ replaced by $R_S(R)$, $L(R)$,
+$Q_0'(R')$.\end{corollary}
+\status{Proved, given Lemma~\ref{lem:Lpot} and Proposition~\ref{prop:Lmilnor}. Not proved: that $Q_0'(R')$, computed in the coordinate $x$ of $R$,
+is $Q_0(R')$; verified (equal lengths, and the same bigraded ring) on the six curves of Proposition~\ref{prop:Lnum}. Geometrically the map
+$L(R)\to Q_0'(R')\otimes_{k[[a]]}k[[\mathfrak h]]$ consists of the maps that factor through the blow-up; it should be the potential-side form of the
+restriction from $\Fl(R)$ to the flag bundle over $\Jb(R')$; the lengths agree ($2,6,12,24,72=n!\,\chi(\Jb(R'))$ for the cusp, $T(3,4)$, $T(3,5)$, $T(4,5)$, $\langle4,6,13\rangle$), nothing more is known.}
+
+\begin{proposition}[verified by computer]\label{prop:Lnum}For $R=T(4,5)$, $(t^3,t^4)$, $\langle4,6,13\rangle$, $\langle4,6,15\rangle$, $\langle4,10,21\rangle$,
+$\langle4,10,23\rangle$, with $\operatorname{gr}$ the bigraded ring $\operatorname{gr}_{\mathfrak m}\operatorname{gr}_F$ of Section~\ref{sec:Q0}:
+\begin{itemize}
+\item[(i)] $\dim Q_0'(R')=\dim\M(R')=1,1,3,4,23,27$, with equal bigraded Hilbert functions; the kernels of $R_S(R)\to Q_0'(R')$ and of
+$\M(R)\to\M(R')$ (Proposition~\ref{prop:blowup}) have the same dimension in every bidegree (in total $13,4,20,23,53,58$).
+\item[(ii)] $\operatorname{gr}R_S(R)\cong\M(R)$ as bigraded rings, by a rescaling of the generators, for $T(4,5)$, $\langle4,6,13\rangle$, $\langle4,6,15\rangle$;
+not for $\langle4,10,21\rangle$, $\langle4,10,23\rangle$, as for $Q_0$ (Proposition~\ref{prop:Q0}(iv)). In these two cases the bidegrees where no
+rescaling fits have degree larger than $\delta(R')$: the mismatch lies in the kernel of the step $R\to R'$.
+\item[(iii)] (the kernel of the step, $\langle4,10,21\rangle\to\langle4,6,13\rangle$) In the language of Remark~\ref{rem:strings}(2), with the basis
+$\tau=1,a_3,a_4,a_3^2,a_3a_4,a_4^2,a_3^3,a_3^2a_4,a_3^4$: on both sides the kernel consists of the same strings, $a_2^j\tau$, cut at the same
+positions (the last six classes of the strings of $1,a_3,a_4,a_3^2$, which survive in $R'$, and the whole strings of the other five). The two
+sides differ only in five constants, the corrections in the cuts of the strings of $a_3^2$, $a_3^3$, $a_3^2a_4$ and $a_3^4$ (two). In $\M(R)$
+they are $\gamma/\binom{e+d}d$ with $\gamma=4,12,4,24,24$ ($e$ the exponent of $a_2$ at which the string is cut, $d$ the power of $a_2$ in the correction term), the divided powers given by the rule
+for a double point in Remark~\ref{rem:strings}(2); in $\operatorname{gr}R_S(R)$ they are smaller by $5$ to $13\%$, and not proportional, so no
+rescaling of $a_2,a_3,a_4$ matches them; $\operatorname{gr}_FQ_0(R)$ is within $0.1\%$ of $\operatorname{gr}R_S(R)$. The same holds for
+$\langle4,10,23\rangle\to\langle4,6,15\rangle$, with the same $\gamma$. For $\langle4,6,13\rangle\to(t^2,t^5)$ there is a single such constant, and
+a rescaling absorbs it; this is why $\langle4,6,13\rangle$ is still isomorphic.
+\item[(iv)] Changing the representative $y_0=t^{10}+t^{11}+ct^{m}$ ($13\le m\le27$, $4\nmid m$, $c=\pm1,2$), or tilting the canonical slice to first
+order towards a lower direction, does not change the five constants of (iii).
+\item[(v)] (knots) The coefficient of the highest power of $a$ in the DAHA superpolynomial of $R$ is $q^{\binom n2}$ times the part at $a=0$ of
+that of $R'$, for $T(3,7)\to T(3,4)$, $T(4,7)\to T(3,4)$, $\langle4,10,21\rangle\to\langle4,6,13\rangle$, $\langle4,10,23\rangle\to\langle4,6,15\rangle$.
+\end{itemize}\end{proposition}
+\status{(i)--(iv): exact over $\Q$, computed on Dec 30 (the graded rings by the block algorithm behind Proposition~\ref{prop:Q0}); the claim
+in (iv) that only the second Puiseux term can move a cut constant in a slice of this type is an argument by hand. (v): exact comparison of
+stored polynomials. The link of $R$ is the closure of $\beta\Delta^2$ with $\beta$ an $n$-strand braid of the link of $R'$, $\Delta^2$ the full
+twist; for the HOMFLY-PT polynomial a coefficient of the closure of $\beta$ and one of the closure of $\beta\Delta^2$ agree up to sign for every
+$\beta$ by a theorem of K\'alm\'an \cite{Ka} (we read the statement in the abstract only, and did not match his normalisation with ours).}
+
+\begin{remark}[grade, then collide]\label{rem:gradecollide}The constants of (iii) have a reading in terms of uncollided curves. Pull the
+singular point of $\langle4,10,21\rangle$ apart into a point of type $T(4,9)$ (the first block $(4,4)$ of the sequence $(4,4,2,2)$) and two double
+points. If each double point contributes $\Q[\varepsilon]/(\varepsilon^2)$ and the power sums add over the points, $a_2\mapsto a_2+\varepsilon_1+\varepsilon_2$,
+then: with the zero scheme $Q_0(T(4,9))$ of the first point the image has length $118$, not $76=\dim\M(R)$ (for $\langle4,6,13\rangle$, $33$ against
+$23$; for $\langle4,6,15\rangle$, $42$ against $27$); with its graded ring $\operatorname{gr}_{\mathfrak m}Q_0(T(4,9))$, which is $\M(4,4)$, the image is
+$\M(R)$ in every bidegree, as the tensor form (Proposition~\ref{prop:tensor}) says it must be, and it differs from $\operatorname{gr}Q_0(R)$
+exactly in the bidegrees of the five constants. So $\M(R)$ is `grade the points, then collide them', and $Q_0(R)$ is `collide, then grade'.
+For torus knots the two orders agree in the cases of Proposition~\ref{prop:Q0}(ii). A consequence for cohomology, under the hypotheses of
+Theorem~\ref{thm:cond}(c) for $\langle4,10,21\rangle$ (odd vanishing of the level sets and the counts by level): $H^*(\Jb(R))$ is then $\M(R)$
+as a bigraded ring, so it is not isomorphic to $\operatorname{gr}_{\mathfrak m}\operatorname{gr}_FQ_0(R)$ as a bigraded ring (Proposition~\ref{prop:Q0}(iv)).\end{remark}
+\status{Lengths and ideals: exact over $\Q$ on $\langle4,6,13\rangle$, $\langle4,6,15\rangle$, $\langle4,10,21\rangle$, $\langle4,10,23\rangle$. The
+model of the uncollided zero scheme as a tensor product of the local ones is by hand. Section~\ref{sec:genus2} shows that this configuration
+exists on an actual curve with nodes in the place of the double points (Example~\ref{ex:nodes}).}
+
 
 \section{Knots which are not links of singularities, and genus two}\label{sec:genus2}
 % Record: report 48.245 (virtual classes are knots; the curve; the gap flag; genus two at a = -t^2), 48.246 (order ideals; flags; Coxeter
@@ -1176,6 +1302,73 @@ with two double points gives $T(5,7)$, with $66$ terms at $a=0$, in one position
 only together with the position of its points, and the rings $\M$, $\Mfl$ belong to one particular position. We have no rule for the position
 when the sequence is not that of a branch.\end{remark}
 \status{From our record: braids as in Example~\ref{ex:pretzel}; the numbers $66$ and $70$ are the lowest parts of HOMFLY-PT polynomials.}
+
+\paragraph{Uncolliding with nodes.} In plain words: the rings $\M(R)$ come from pulling the infinitely near points of $R$ apart into ordinary
+multiple points (Section~\ref{sec:L}), and Remark~\ref{rem:gradecollide} uses a configuration in which the first block of the sequence stays
+together as a torus-knot point and the double points of the tail become separate points. Such a configuration does not occur with cusps on
+a nearby curve, but it does with nodes, and for the tautological classes a node and a cusp are the same.
+\begin{lemma}\label{lem:nocusps}Let $(x_s(t),y_s(t))$, $t$ in a disc, be a deformation of the parametrisation of a branch of multiplicity $n$, with
+$\operatorname{ord}_tx_0=n$. For small $s$, a branch of multiplicity $m$ of the image, at a parameter value $t_1$ in the disc, accounts for at least
+$m-1$ of the $n-1$ zeros of $dx_s/dt$ in the disc, counted with multiplicity. So the sum of $m-1$ over the singular branches is at most
+$n-1$; in particular, if the image has a branch of multiplicity $n$, every other singular point in the disc has only smooth branches. If the
+singular point of $\langle4,10,21\rangle$ is deformed so that a point of type $T(4,9)$ remains, the further singular points have only smooth
+branches; they cannot be cusps.\end{lemma}
+\begin{proof}The multiplicity of a branch is the smaller of the orders of $x_s-x_s(t_1)$ and $y_s-y_s(t_1)$ at $t_1$, so
+$\operatorname{ord}_{t_1}(x_s-x_s(t_1))\ge m$ and $dx_s/dt$ vanishes to order at least $m-1$ at $t_1$; by Rouch\'e's theorem $dx_s/dt$ has $n-1$ zeros in
+the disc for small $s$.\end{proof}
+\status{By hand, unrefereed. Every $\delta$-constant family of a branch admits such a parametrisation (simultaneous normalisation); we use the
+lemma only for the curves below, which are given parametrised.}
+\begin{example}\label{ex:nodes}The curve $x=t^4$, $y=\varepsilon t^9+t^{10}+t^{11}$, $0<|\varepsilon|\ll1$, has a singular point of type $T(4,9)$ at
+$t=0$ ($\delta=12$) and, in $|t|<1/2$, exactly two further singular points, both ordinary nodes, at $\{t,-t\}$ with $t^2=-\varepsilon$ and at
+$\{t,it\}$ with $t\approx-\varepsilon(1-i)/2$; so a small ball around the origin contains singular points with $\delta=12+1+1=14=\delta(\langle4,10,21\rangle)$,
+and the curve is a member of a $\delta$-constant deformation of $\langle4,10,21\rangle$ ($\varepsilon=0$). It has a third node, near $|t|=\sqrt2$.\end{example}
+\status{Numerical, for $\varepsilon=10^{-3},10^{-4},10^{-5}$ (the singular points located by solving $x(t)=x(t')$, $y(t)=y(t')$); the transversality of the
+first node by hand. From our record.}
+
+For the tautological classes a node and a cusp give the same ring $\Q[p_1]/(p_1^2)$: the compactified Jacobian of a rational curve with one
+node is that curve, its $H^2$ is spanned by $p_1$, and its other class lies in $H^1$, which no polynomial in the $p_k$ reaches. The power sums
+add over the singular points, so the subring generated by the total classes $p_k$ in $H^*(\Jb(T(4,9)))\otimes H^*(\Jb(\text{nodal cubic}))^{\otimes2}$
+is the image of $\Q[p]$ in $\M(4,4)\otimes\M(2)\otimes\M(2)$, using Theorem~\ref{thm:torus} for $T(4,9)$; by Proposition~\ref{prop:tensor} this is
+$\M(4,4,2,2)=\M(\langle4,10,21\rangle)$. So $\M(R)$ is the tautological part of a genuine nearby curve. Whether the specialisation from
+$H^*(\Jb(R))$ to the cohomology of the compactified Jacobian of this curve is injective is not known to us.
+\status{By hand, from the tensor form and Theorem~\ref{thm:torus}; not refereed.}
+
+\paragraph{Every sphere on a polynomial curve.} A rational curve given by polynomials $x(t)$, $y(t)$ of coprime degrees $N$, $M$ has, in
+$\C^2$, singular points with total $\delta$ equal to $\frac{(N-1)(M-1)}2=\delta(T(N,M))$: it has one place at infinity, at which its closure in
+the weighted projective plane of the triangle with vertices $(0,0)$, $(M,0)$, $(0,N)$ is smooth and transversal to the line at infinity, away
+from the singular points of that surface, and the arithmetic genus of a curve with this Newton triangle is the number of interior lattice points. The
+curves $\bigl(\lambda^Nx(t/\lambda),\lambda^My(t/\lambda)\bigr)$ are isomorphic to it for $\lambda\ne0$ and tend to $(at^N,bt^M)$ for $\lambda\to0$, while
+their singular points move into the origin. So every such curve is a member of a $\delta$-constant family whose central member is the
+singularity of $T(N,M)$, and every sphere around some of its singular points cuts out a knot or link that lies in this family. The curve
+of Example~\ref{ex:pretzel} has degrees $(3,7)$ and $\delta=4+1+1=6$; its spheres give $T(3,4)$, $P(-2,3,7)$, $10_{139}$, $T(3,7)$. The curve of
+Example~\ref{ex:nodes} has degrees $(4,11)$ and $\delta=12+3=15$; its spheres give $T(4,9)$, $\langle4,10,21\rangle$ and $T(4,11)$.
+\status{The genus count and the rescaling: by hand, not checked against a source. The $\delta$ of the examples: Example~\ref{ex:pretzel} and
+Example~\ref{ex:nodes}.}
+
+\begin{proposition}\label{prop:quotients}By Proposition~\ref{prop:tensor}, forgetting some of the points is a surjection of rings: for a
+configuration of singular points with sequences $s_1,\dots,s_k$, the map $p\mapsto p$ from $\M(s_1\cup\dots\cup s_k)$ (the image of $\Q[p]$ in
+$\M(s_1)\otimes\dots\otimes\M(s_k)$) to the corresponding ring of a subset of the points is onto. For the curve of Example~\ref{ex:pretzel}, whose
+points have the sequences $(3)$, $(2,2)$, $(2)$:
+\[\M(3,3)\twoheadrightarrow\M(3,2,2,2)\twoheadrightarrow\M(3,2,2),\qquad\dim=12,\ 11,\ 9,\]
+where the first map is $p\mapsto p$, from the ring of $T(3,7)$; its kernel is spanned by $p_2^2$.\end{proposition}
+\status{The second map: the counit of the factors left out, a ring map with $p\mapsto p$. The first: $I(3,3)\subset I(3,2,2,2)$ and the kernel,
+exact computation; here the tacnode is given the ring $\M(2,2)=\Q[p_1]/(p_1^3)$ of $T(2,5)$. We checked the inclusion of ideals for this curve
+only. Its geometric reading, specialisation from $T(3,7)$ followed by restriction, would need the cohomology of the nearby compactified
+Jacobian, which we have not computed.}
+
+So the ring of the enclosed points is a quotient of the ring of the torus knot, and the kernel records the points that were broken: the
+second triple point of $T(3,7)$, broken into a tacnode and a node, carries no $p_2$. Only the uncollision that keeps every multiplicity of
+the sequence, as in Example~\ref{ex:nodes}, gives the ring of the collided branch.
+
+\begin{remark}[which knots occur]\label{rem:qp}The boundary of a smooth complex curve in $\C^2$ meeting the unit sphere transversally is a
+quasipositive link: this is a theorem of Boileau and Orevkov \cite{BO}, conjectured by Rudolph, in the form stated as
+\cite[Corollary 4.4]{Hay}. A curve with singular points inside the ball can be perturbed inside the ball to a smooth one without changing
+its boundary, so a knot cut out from a complex curve by a round sphere is quasipositive, and a knot which is not quasipositive does not
+arise in this way. For smoothly embedded balls this is no longer true: Kruzhilin and Orevkov give examples of links that are not
+quasipositive and arise as the intersection of an algebraic curve with the boundary of such a ball \cite{KO}. The regions over discs of the
+$x$-line used in Example~\ref{ex:pretzel} are not round balls, and we have not checked whether the theorem applies to them.\end{remark}
+\status{\cite{BO}: the statement as given in \cite[Corollary 4.4]{Hay}, which we read; the note \cite{BO} itself was not read. \cite{KO}: the
+abstract was read.}
 
 \paragraph{Subsets of the compactified Jacobian.} Let $g_1<g_2<\dots<g_\delta$ be the gaps of the semigroup of $R$, and for $M\in\Jb(R)$ let
 $\Delta_0(M)$ be the set of the orders of the elements of $M$, shifted so that its smallest element is $0$. Put
@@ -1334,7 +1527,9 @@ $G_{\mathrm{tail}}$ in general, and no computation of $F_R$ for multiplicity $6$
 \paragraph{Torus knots and $Q_0$.} Conjecture~\ref{conj:rational} is open for every pair $(n,m)$ outside the seventeen of
 Proposition~\ref{prop:torusnum}; for each pair it is a finite computation, and in general it is a problem about spaces of polynomials. We do
 not know a construction of $\M(R)$ from the symplectic family of Section~\ref{sec:Q0}: the ring $Q_0$ has the right length, and its graded
-ring is $\M(R)$ for the torus knots computed, but for most of the cables computed the two rings differ (Proposition~\ref{prop:Q0}). The notes behind
+ring is $\M(R)$ for the torus knots computed, but for most of the cables computed the two rings differ (Proposition~\ref{prop:Q0}), and
+$\M(R)$ is obtained by grading the separate points before colliding them (Remark~\ref{rem:gradecollide}); we know no family of spaces in
+which this order of operations happens. The notes behind
 Theorems~\ref{thm:S} and~\ref{thm:Q0} need a reader.
 
 \paragraph{Other knots and genus two.} Everything in Section~\ref{sec:genus2} is an observation. We do not know which positions of points
@@ -1356,6 +1551,7 @@ proofs have not been checked by a mathematician are marked as such.
 \bibitem{AK} A. B. Altman, S. L. Kleiman, \emph{Compactifying the Picard scheme}, Adv. Math. 35 (1980), no. 1, 50--112.
 \bibitem{AS1} S. Arthamonov, Sh. Shakirov, \emph{Refined Chern--Simons theory in genus two}, J. Knot Theory Ramifications 29 (2020), no. 7, 2050044; arXiv:1504.02620.
 \bibitem{AS2} S. Arthamonov, Sh. Shakirov, \emph{Genus two generalization of $A_1$ spherical DAHA}, Selecta Math. (N.S.) 25 (2019), no. 2, Paper No. 17; arXiv:1704.02947.
+\bibitem{BO} M. Boileau, S. Orevkov, \emph{Quasi-positivit\'e d'une courbe analytique dans une boule pseudo-convexe}, C. R. Acad. Sci. Paris S\'er. I Math. 332 (2001), no. 9, 825--830.
 \bibitem{BBMY} R. Bezrukavnikov, P. Boixeda Alvarez, M. McBreen, Z. Yun, \emph{Non-abelian Hodge moduli spaces and homogeneous affine Springer fibers}, Pure Appl. Math. Q. 21 (2025), no. 1, 61--130; arXiv:2209.14695.
 \bibitem{BM} W. Borho, R. MacPherson, \emph{Partial resolutions of nilpotent varieties}, Ast\'erisque 101--102 (1983), 23--74.
 \bibitem{CGHM} C. Caprau, N. Gonz\'alez, M. Hogancamp, M. Mazin, \emph{Khovanov--Rozansky homology of Coxeter knots and Schr\"oder polynomials for paths under any line}, arXiv:2407.18123.
@@ -1370,8 +1566,11 @@ proofs have not been checked by a mathematician are marked as such.
 \bibitem{GM} E. Gorsky, M. Mazin, \emph{Compactified Jacobians and $q,t$-Catalan numbers, I}, J. Combin. Theory Ser. A 120 (2013), 49--63; arXiv:1105.1151.
 \bibitem{GMV} E. Gorsky, M. Mazin, M. Vazirani, \emph{Affine permutations and rational slope parking functions}, Trans. Amer. Math. Soc. 368 (2016), 8403--8445; arXiv:1403.0303.
 \bibitem{Ha} M. Haiman, \emph{Vanishing theorems and character formulas for the Hilbert scheme of points in the plane}, Invent. Math. 149 (2002), no. 2, 371--407; arXiv:math/0201148.
+\bibitem{Hay} K. Hayden, \emph{Quasipositive links and Stein surfaces}, Geom. Topol. 25 (2021), 1441--1477; arXiv:1703.10150.
 \bibitem{Hi} T. Hikita, \emph{Affine Springer fibers of type $A$ and combinatorics of diagonal coinvariants}, Adv. Math. 263 (2014), 88--122; arXiv:1203.5878.
+\bibitem{Ka} T. K\'alm\'an, \emph{Meridian twisting of closed braids and the Homfly polynomial}, Math. Proc. Cambridge Philos. Soc. 146 (2009), no. 3, 649--660; arXiv:0803.0103.
 \bibitem{Ki} O. Kivinen, \emph{Opposite filtrations on the parabolic compactified Jacobian}, arXiv:2611.26789.
+\bibitem{KO} N. G. Kruzhilin, S. Yu. Orevkov, \emph{Plane algebraic curves in fancy balls}, Izv. Math. 85 (2021), no. 3, 407--420; arXiv:2007.00098.
 \bibitem{Mac} I. G. Macdonald, \emph{Symmetric functions and Hall polynomials}, 2nd ed., Clarendon Press, Oxford University Press, 1995.
 \bibitem{Ob} A. Oblomkov, \emph{Motivic polynomiality and elliptic Hall operators for plane branches}, arXiv:2612.10126.
 \bibitem{OY} A. Oblomkov, Z. Yun, \emph{The cohomology ring of certain compactified Jacobians}, arXiv:1710.05391.
