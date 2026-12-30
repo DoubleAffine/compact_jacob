@@ -1,7 +1,7 @@
-% compact_jacob.tex -- draft, started Dec 29, 2026. The main object is the complete S_n character of M^fl; the superpolynomial is its evaluation on hooks.
-% DRAFT STATE: Sections 0-1 written (definitions, statements, no proofs). Sections 2-5: statements and marked gaps only.
-% Every \todo{..} must be resolved before the text is shown to anyone. Sources of each statement in the project record are in the
-% comments and in the last section (to be removed).
+% compact_jacob.tex -- draft, started Dec 29, 2026; the \todo items of the first public version were filled on Dec 30, 2026.
+% The main object is the complete S_n character of M^fl; the superpolynomial is its evaluation on hooks.
+% Blue \status{..} notes say, for each statement, what is proved, who has read the proof, or on which cases it is verified.
+% Pointers into the project record (report.tex, notes, programs) are kept in comments only.
 \documentclass[11pt]{article}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
@@ -11,10 +11,11 @@
 \theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
 \newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}\newcommand{\OO}{\mathcal O}
 \newcommand{\Jb}{\overline J}\newcommand{\Fl}{\mathrm{Fl}}\newcommand{\M}{\mathcal M}\newcommand{\Mfl}{\mathcal M^{fl}}
-\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\Ht}{\widetilde H}\newcommand{\mm}{\mathfrak m}\newcommand{\F}{\mathbb F}
+\newcommand{\qbin}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}}
 \newcommand{\status}[1]{\textcolor{blue}{\textsf{\small[#1]}}}
 \title{Cohomology ring of the compactified Jacobian\\ {\normalsize (draft of \today)}}
-\author{}
+\author{Ian Philipp}
 \date{}
 \begin{document}\maketitle
 
@@ -25,39 +26,83 @@ carries an action of the symmetric group $S_{n_1}$, and $\M(R)$ is its ring of i
 cohomology of the compactified Jacobian of $R$ maps onto $\M(R)$, and that of the affine flag Springer fibre onto $\Mfl(R)$. We show that if the
 odd cohomology of these spaces vanishes and one numerical identity holds, then their cohomology rings \emph{are} $\M(R)$ and $\Mfl(R)$.
 The bigraded character of $\Mfl(R)$ is a symmetric function $F_R$; its pairings with hook Schur functions give a polynomial in three
-variables, which we compare with the superpolynomials of Cherednik and Philipp \cite{CP1,CP2} defined through double affine Hecke algebras and through
-counts of flagged modules. \todo{one sentence on the evidence, once Section 4 is fixed}
+variables, which we compare with the superpolynomials of Cherednik and the author \cite{CP1,CP2} defined through double affine Hecke algebras and
+through counts of flagged modules. For nineteen links (eight torus knots and eleven cables of torus knots) we verify by computer that it is the
+DAHA superpolynomial, in every power of the third variable. We show that the flags counted in \cite{CP1,CP2} are the hook part of the count of
+modules by Jordan type, so that the conjecture of \cite{CP1,CP2} becomes the hook part of one identity between $F_R$ and that count; we verify
+this identity in all its components on seven curves.
 \end{abstract}
 
 \section{Introduction}
 % Plain prose first (no notation), then the objects written in full.
 Let $R$ be the ring of a plane curve singularity with one branch, for example $R=\C[[t^4,t^6+t^7]]$. The $R$-submodules of $\C[[t]]$ of a
 fixed codimension form a projective variety, the compactified Jacobian of the singularity; it is also an affine Springer fibre for $GL_n$,
-where $n$ is the multiplicity of $R$. Its cohomology is conjecturally concentrated in even degrees and pure (Goresky, Kottwitz and
-MacPherson \cite{GKM}), and its Betti numbers, refined by a second grading and by flags of modules, are conjecturally the coefficients of the
-superpolynomial of the knot of the singularity \cite{CP1,CP2}. Neither statement is known in general.
+where $n$ is the multiplicity of $R$. Its cohomology is conjecturally concentrated in even degrees and pure; Goresky, Kottwitz and
+MacPherson proved this for equivalued elements \cite{GKM}, which covers the singularities $x^p=y^q$. Its Betti numbers, refined by a second
+grading and by flags of modules, are conjecturally the coefficients of the superpolynomial of the knot of the singularity \cite{CP1,CP2}.
+Neither statement is known in general.
 
 This paper does not prove them. It gives a candidate for the answer as a \emph{ring with a group action}, written down in closed form from the
 simplest discrete invariant of the singularity, and proves the half of the comparison that needs no purity.
 
-\todo{Paragraph: the construction in words (one Vandermonde per infinitely near point; the classes $p_k$ act as polarisation operators).}
-\todo{Paragraph: statements of Theorems \ref{thm:L}, \ref{thm:cond} and Section 4, in words; what is conditional and on what.}
-\todo{Paragraph: relation to Oblomkov--Yun \cite{OY} (torus knots: their ring is our ring for the sequence $(n^k)$, to be checked against their
-Thm 1.1.2), Oblomkov \cite{Ob} (counts), Kivinen \cite{Ki}, Yun \cite{Yun}.}
+\paragraph{The construction.} The only datum used is the multiplicity sequence $n_1\ge n_2\ge\dots$ of $R$: the multiplicity of $R$, of its
+blow-up, of the blow-up of that, and so on. For each term $n_i$ take $n_i$ points on a line, that is a block of $n_i$ variables, and the
+Vandermonde determinant in them; multiply these determinants. Then apply to the product the polarisation operators
+$E_k=\sum y\,\partial^k/\partial x^k$, the sum running over the variables of \emph{all} blocks: the polynomials obtained form $\M(R)$. If one
+applies in addition the partial derivatives in the variables of the first block, one obtains $\Mfl(R)$. For one block this is Haiman's
+space of diagonal harmonics \cite{Ha}; in general it is a subspace of a tensor product of such spaces, one for each infinitely near point.
+The operators $E_k$ are the images of the power sums $p_k$ of the Chern roots of the tautological bundle $\OO/M$ on the compactified
+Jacobian, and the derivatives are the images of the first Chern classes of the steps of the flag. So both spaces are quotients of a
+polynomial ring by the annihilator of one polynomial, hence rings, and the symmetric group of the first block acts on $\Mfl(R)$ with
+invariants $\M(R)$. The product of Vandermonde determinants has a geometric origin: a deformation which pulls the infinitely near points of
+$R$ apart replaces $R$ by ordinary multiple points of multiplicities $n_1,n_2,\dots$, and the Vandermonde determinant in $n$ variables is what
+the compactified Jacobian of an ordinary $n$-fold point contributes.
+
+\paragraph{The statements.} Theorem~\ref{thm:L} is unconditional: every relation between the tautological classes in the cohomology of the
+compactified Jacobian $\Jb(R)$, or of the flag variety $\Fl(R)$ above it, holds in $\M(R)$, respectively $\Mfl(R)$. So the tautological rings map
+onto our rings, and the Betti numbers are bounded below by their graded dimensions. Theorem~\ref{thm:cond} is conditional: if there is no odd
+cohomology and the Euler characteristic equals the dimension of our ring, then the cohomology ring is our ring; if this holds for each level
+set, then the second grading of our rings is the grading by level; and if the Springer action is compatible with the tautological classes,
+the isomorphism respects the symmetric group. By a theorem of Oblomkov \cite{Ob} the Euler characteristics depend only on the multiplicity
+sequence, so the numerical hypothesis is an identity between two explicit functions of that sequence; it has been proved for multiplicity at most $4$, in notes that are not yet refereed. Section~\ref{sec:super} is about the character $F_R$ of $\Mfl(R)$. Its hook components form a polynomial $P_R(q,t,a)$, which we find equal to
+the DAHA superpolynomial on nineteen links (Proposition~\ref{prop:A}). We prove (Lemma~\ref{lem:dict}) that the flags of modules counted in
+\cite{CP1,CP2} are the hook part of the count of all modules by the Jordan type of $y$ on $M/xM$; so the conjecture of \cite{CP1,CP2} is the hook
+part of Conjecture~\ref{conj:char}, which says that $F_R$ \emph{is} this count, in all components. The components outside the hooks are not seen
+by the superpolynomial; for them we give evidence in Section~\ref{sec:beyond}.
+
+\paragraph{Status of the statements.} This is a draft, and the proofs are at different stages. A statement followed by a proof is proved
+here. For Theorem~\ref{thm:L} and for some propositions of Section~\ref{sec:rings} only an outline is given: complete arguments exist in
+notes which have been checked by automated referees (see the disclosure at the end) but not yet by a second mathematician. Statements found
+by computer are called verified, with the list of cases. A blue note after each statement says which of these applies.
+
+\paragraph{Relation to other work.} For $R=\C[[t^p,t^q]]$ the variety $\Jb(R)$ is paved by affine spaces, and Oblomkov and Yun proved that its
+cohomology ring is generated by tautological classes \cite[Theorem 1.1.2]{OY} (by a comparison in our notes their classes generate the same
+subring as our $p_k$) and
+gave a presentation of the equivariant cohomology ring \cite[Theorem 1.1.3]{OY}. With Theorem~\ref{thm:L} this reduces the isomorphism
+$H^*(\Jb(R))\cong\M(R)$ for torus knots to the equality of $\dim\M(R)$ with the number $\frac1{p+q}\binom{p+q}p$ of cells
+\cite[2.3.3, 2.3.4]{OY}, which we have checked by computer (ranks modulo a prime) for $32$ pairs $(p,q)$ with $p\le7$; we have not compared the two presentations.
+Oblomkov \cite{Ob} proved that the classes of the level sets of $\Jb(R)$, of the spaces of chains and of the flagged spaces of \cite{CP1,CP2} in
+the Grothendieck ring of varieties are polynomials in the class of the line depending only on the multiplicity sequence, and computed them
+by operators of the elliptic Hall algebra; his variables $(Q,T,a)$ are our $(q,t,a)$. We use his theorem in
+Sections~\ref{sec:cond} and~\ref{sec:super}. Kivinen \cite{Ki} proved, for the singularities $x^p=y^q$, that the Hikita filtration on the cohomology of the
+parabolic compactified Jacobian (our $\Fl(R)$) is opposite to the perverse filtration; in our reading the Hikita filtration is the filtration
+by level, and our second grading is modelled on this. Yun \cite{Yun} constructed a perverse filtration on the pure part of the cohomology
+of affine Springer fibres and showed that the top cohomology contains, as a representation of the Weyl group, a large part of the cohomology
+of certain Springer fibres; by his Proposition 4.15 the top cohomology is generated by classes of degree two. The superpolynomials of algebraic links are treated in \cite{Ch}.
 
 \section{The rings $\M(R)$ and $\Mfl(R)$}\label{sec:rings}
 
 \subsection{Setting}
 $R=\C[[x,y]]/(f)\subset\OO=\C[[t]]$ is a plane branch, $n=\operatorname{ord}_tx$ its multiplicity, in coordinates with $\operatorname{ord}_ty>n$,
 and $\delta=\dim_\C\OO/R$. Its \emph{multiplicity sequence} is the sequence $n=n_1\ge n_2\ge\dots\ge n_r\ge2$ of the multiplicities of the
-infinitely near points of $R$ that are at least $2$; one has $\delta=\sum_i\binom{n_i}2$.
-\todo{source for $\delta=\sum\binom{n_i}2$ (Noether's formula); which textbook to cite.}
+infinitely near points of $R$ that are at least $2$; one has $\delta=\sum_i\binom{n_i}2$ (Noether's formula; a short proof is
+\cite[Lemma 2.6]{Ob}).
 
 \subsection{Definition}
 For each $i=1,\dots,r$ take a block of $2n_i$ variables $x^{(i)}_1,\dots,x^{(i)}_{n_i}$, $y^{(i)}_1,\dots,y^{(i)}_{n_i}$. Put
-\[\Delta=\prod_{i=1}^r\ \prod_{1\le a<b\le n_i}\bigl(x^{(i)}_a-x^{(i)}_b\bigr),\qquad
-E_k=\sum_{i=1}^r\sum_{a=1}^{n_i}y^{(i)}_a\,\frac{\partial^k}{\partial\bigl(x^{(i)}_a\bigr)^k}\quad(k\ge1),\qquad
-\partial_a=\frac{\partial}{\partial x^{(1)}_a}\quad(a=1,\dots,n).\]
+\[\Delta=\prod_{i=1}^r\ \prod_{1\le a<b\le n_i}\bigl(x^{(i)}_a-x^{(i)}_b\bigr),\quad
+E_k=\sum_{i=1}^r\sum_{a=1}^{n_i}y^{(i)}_a\,\frac{\partial^k}{\partial\bigl(x^{(i)}_a\bigr)^k}\ \ (k\ge1),\quad
+\partial_a=\frac{\partial}{\partial x^{(1)}_a}\ \ (a=1,\dots,n).\]
 So $\Delta$ is the product of the Vandermonde determinants of the blocks, of degree $\delta$ in $x$; the $E_k$ are the polarisation operators
 summed over \emph{all} blocks; the $\partial_a$ are the partial derivatives in the \emph{first} block only. All these operators commute.
 
@@ -66,14 +111,19 @@ summed over \emph{all} blocks; the $\partial_a$ are the partial derivatives in t
 An element of $x$-degree $\delta-d$ and $y$-degree $s$ has \emph{bidegree} $(d,s)$; we call $d$ the degree and $s$ the level.
 \end{definition}
 
-Both spaces depend only on the multiplicity sequence, and we also write $\M(n_1,\dots,n_r)$, $\Mfl(n_1,\dots,n_r)$.
+Both spaces depend only on the multiplicity sequence, and we also write $\M(n_1,\dots,n_r)$ and $\Mfl(n_1,\dots,n_r)$. The definition makes
+sense for every non-increasing sequence, whether or not it is the multiplicity sequence of a plane branch.
 Since $\Delta$ has degree $n_i-1$ in each variable of the $i$-th block, $E_k\Delta=0$ for $k\ge n$.
 
 \paragraph{Ring structure.} Let $B=\Q[p_1,\dots,p_{n-1};\xi_1,\dots,\xi_n]$ with $p_k$ of bidegree $(k,1)$ and $\xi_a$ of bidegree $(1,0)$.
 The map $B\to\Mfl(R)$, $g\mapsto g(E,\partial)\Delta$, is onto and its kernel $I^{fl}(R)$ is a bihomogeneous ideal; so
 \[\Mfl(R)\cong B/I^{fl}(R),\qquad\M(R)\cong\Q[p_1,\dots,p_{n-1}]/I(R),\quad I(R)=I^{fl}(R)\cap\Q[p],\]
-are bigraded rings, finite-dimensional over $\Q$. \todo{add: top degree $\delta$ and $\dim\M(R)_\delta$; $\M(R)$ is Gorenstein
-only for $n=2$ (record: TGALG, 172 sequences)}
+are bigraded rings, finite-dimensional over $\Q$. The degree runs from $0$ to $\delta$, and $p_1^\delta$ maps to
+$E_1^\delta\Delta=\delta!\prod_i\prod_{a<b}\bigl(y^{(i)}_a-y^{(i)}_b\bigr)\ne0$, of bidegree $(\delta,\delta)$.
+\status{verified on $172$ sequences with $n\le8$, $\delta\le56$ ($98$ of them multiplicity sequences of plane branches): $\M(R)$ is
+one-dimensional in degree $\delta$; and $\M(R)$ is a Gorenstein ring only for $n=2$ (for the sequences $(n)$, $n=3,\dots,8$, the socle has
+dimension $2,3,7,14,30,69$). So $\M(R)$ does not satisfy Poincar\'e duality; what replaces it is the symmetry of Remark~\ref{rem:obs}(a).}
+% record: genus2_dec26/iw28/wave2/TGALG (out/I_*.json), re-read Dec 30.
 
 \paragraph{The group.} $S_n$ acts on $B$ by permuting the $\xi_a$ and fixing the $p_k$; $I^{fl}(R)$ is stable, so $S_n$ acts on $\Mfl(R)$ by
 automorphisms of bigraded rings. (On the polynomial model $S_n$ permutes the pairs $(x^{(1)}_a,y^{(1)}_a)$; the two actions differ by the sign
@@ -85,134 +135,418 @@ the Frobenius characteristic of the bigraded $S_n$-module $\Mfl(R)$ for the acti
 
 \begin{proposition}[invariants]\label{prop:inv}The ring of $S_n$-invariants of $\Mfl(R)$ is $\M(R)$; that is,
 $\langle F_R,h_n\rangle=\sum_{d,s}\dim\M(R)_{d,s}\,q^dt^s$.\end{proposition}
-\status{proved; record: notes/proofs/flagged\_L.tex, Lemma `sign part' (refereed once by an agent, Nov 24). Five-line proof: a symmetric
-operator in the $\partial_a$ without constant term kills $\Delta$.}
+\begin{proof}In the polynomial model the invariants are the elements alternating in the first block. The $E_k$ are symmetric, $\Delta$ is
+alternating, and all the operators commute; so the alternating projection of $g(\partial)h(E)\Delta$ is $\bar g(\partial)h(E)\Delta$ with
+$\bar g$ the symmetrisation of $g$. A symmetric constant-coefficient operator in the first block without constant term kills the
+Vandermonde determinant of that block, hence $\Delta$; so $\bar g(\partial)h(E)\Delta=\bar g(0)\,h(E)\Delta\in\M(R)$.\end{proof}
 
 \begin{proposition}[tensor form]\label{prop:tensor}Let $T_m=\M(m)$ and $DH_m=\Mfl(m)$ (one block). Then
 $\M(R)$ is the image of $\Q[p]\to T_{n_1}\otimes\dots\otimes T_{n_r}$, $p_k\mapsto\sum_i1\otimes\dots\otimes p_k\otimes\dots\otimes1$, and
 $\Mfl(R)\subset DH_{n}\otimes\M(n_2,\dots,n_r)$ is the subring generated by the $\xi_a\otimes1$ and the $p_k\otimes1+1\otimes p_k$.\end{proposition}
-\status{immediate from the definition. $DH_m$ is the space of diagonal harmonics and $T_m$ its alternating part \todo{this identification is
-Haiman's operator theorem; find and verify the exact reference before stating it; the paper's definitions do not need it}.}
+\status{immediate from the definition. By Haiman's theorem \cite[Theorem 4.2]{Ha} (numbering of the arXiv version), $DH_m$ is the space of
+diagonal harmonics, and $T_m$ is its alternating part; the definitions of this paper do not use this identification.}
 
 \begin{example}[the cusp, sequence $(2)$]\label{ex:cusp}$\Delta=x_1-x_2$, $E_1\Delta=y_1-y_2$, $\partial_1\Delta=1$. So $\M=\langle\Delta,\,y_1-y_2\rangle$ with
 Hilbert series $1+qt$, and $\Mfl=\M\oplus\langle1\rangle$ with $F=(1+qt)\,h_2+q\,e_2$. The compactified Jacobian of the cusp is a projective
 line (the point $\OO$ at level $0$ and an affine line at level $1$), and the flag variety is two projective lines meeting in a point.
 The hook pairing of Section~\ref{sec:super} gives $1+qt+aq$.\end{example}
 
-\begin{example}[one block]\label{ex:block}For the sequence $(n)$, the ring of $T(n,n+1)$, $\dim\Mfl=(n+1)^{n-1}$ and $\dim\M$ is the Catalan number
-\todo{these are Haiman's theorems on diagonal harmonics; cite after verification}. For $(4,2,2)$, the ring of $\C[[t^4,t^6+t^7]]$:
-$\dim\M=23$, $\dim\Mfl=243$ \todo{recompute both with gc/mfl19/mflring before printing}.\end{example}
+\begin{example}[one block]\label{ex:block}For the sequence $(n)$, the ring of $T(n,n+1)$: by \cite[Theorem 4.2]{Ha} $\Mfl(n)$ is the space of
+diagonal harmonics, so $\dim\Mfl(n)=(n+1)^{n-1}$ \cite[Proposition 3.12]{Ha}, and $\M(n)$ is its alternating part, of dimension the Catalan
+number $\frac1{n+1}\binom{2n}n$ \cite[Corollary 3.14]{Ha}. For $(4,2,2)$, the ring of $\C[[t^4,t^6+t^7]]$: $\dim\M=23$, $\dim\Mfl=243$
+(computed; the character is in Table~\ref{tab:F}).\end{example}
 
 \subsection{Structure}
-% Each item: statement, then its status in the record. Proofs to be written in the paper only for those marked 'proved'.
+% Each item: statement, then its status. Record: CONJECTURES_Mfl_dec20.md (S1-S4), report 48.212, wave7/C4RULE.
 \begin{proposition}[restriction to the blow-up]\label{prop:blowup}Let $R'$ be a branch with multiplicity sequence $(n_2,\dots,n_r)$.
 Multiplication by $\prod_{a<b}(\xi_a-\xi_b)$ maps $\M(R)$ onto the sign-isotypic part of $\Mfl(R)$, which is isomorphic to $\M(R')$ with degrees
 shifted by $\binom n2$ and levels unchanged; the kernel is the annihilator of the Vandermonde in $\M(R)$.\end{proposition}
-\status{holds by construction of the tensor form (record: CONJECTURES\_Mfl\_dec20.md S1; TGALG; checked as rings on 172 sequences). Proof to be
-written; short.}
+\status{holds by construction of the tensor form; the proof is short and not yet written here. Checked as an isomorphism of rings on $172$
+sequences.}
 
 \begin{proposition}[translations]\label{prop:transl}For $\lambda\in\Z^n$ let $t_\lambda$ be the automorphism of $B$ with $t_\lambda(p_k)=p_k+\sum_a\lambda_a\xi_a^k$,
 $t_\lambda(\xi_a)=\xi_a$. Let $I_0=(e_1(\xi),\dots,e_n(\xi))+I(R')B$. Then $I^{fl}(R)=\bigcap_{\lambda\in\Z^n}t_\lambda(I_0)$; in particular
 $S_n\ltimes\Z^n$ acts on $\Mfl(R)$ by ring automorphisms.\end{proposition}
-\status{proved by hand, ten lines, NOT refereed (record: CONJECTURES\_Mfl\_dec20.md S2; report 48.212). To be read by the author.}
+\status{proved in our notes in ten lines (evaluate $g(E,\partial)\Delta$ at integer values of the $y$-variables of the first block); not
+refereed.}
 
-\begin{proposition}[level rule]\label{prop:level}$I(R)$ is homogeneous also for the grading of $\Q[p]$ in which the monomial symmetric function
-$m_\mu$ of the Chern roots has degree the number of parts of $\mu$. Consequently, for every $m$, the span of the elements of $\M(R)$ of
-level $>m$ in that grading is the ideal generated by the elementary symmetric functions $c_j$, $j>m$.\end{proposition}
-\status{by hand, NOT refereed (record: wave7/C4RULE Theorem 1; checked on 172 sequences). \todo{state precisely how this grading relates to
-the level of Definition~\ref{def:rings}: only the dimensions agree (REFTG on TGGEO Thm C(v); OPEN8 2.3). Decide whether this belongs in the paper.}}
+\begin{proposition}[level rule]\label{prop:level}Identify $\Q[p_1,\dots,p_{n-1}]$ with the quotient of the ring of symmetric functions by the
+span of the monomial functions $m_\mu$ with $\mu_1\ge n$; it has the basis $m_\mu$, $\mu_1<n$. Then $I(R)$ is homogeneous also for the grading
+in which $m_\mu$ has degree the number of parts of $\mu$. Consequently, for every $m$, the ideal of $\M(R)$ generated by the elementary symmetric
+functions $c_j$, $j>m$, is the span of the pieces of degree $>m$ for that grading, and its dimension in degree $d$ is
+$\sum_{s>m}\dim\M(R)_{d,s}$.\end{proposition}
+\status{proved in our notes, not refereed; verified on $172$ sequences at two primes. \emph{Relation to the level of Definition~\ref{def:rings}}:
+the monomials in the $p_k$ with at most $m$ factors and the $m_\mu$ with at most $m$ parts span the same subspace of $\Q[p]$. So the grading of
+this proposition and the level are two splittings of one increasing filtration of $\M(R)$; their pieces have equal dimensions, but they are
+different subspaces: for the sequence $(3)$, where $\M=\Q[p_1,p_2]/(p_1p_2,\,p_2^2,\,p_1^4)$, the piece of degree $2$ and level $2$ is
+$\Q p_1^2$ for Definition~\ref{def:rings} and $\Q(p_1^2-p_2)$ here.}
 
-\begin{remark}[observed, not proved]\label{rem:obs}On the sequences computed (\todo{list; 22 with flags, 172 without}): (a) $\dim\M(R)_{d,s}=\dim\M(R)_{\delta-s,\delta-d}$;
-(b) $p_1$ and $\sum x\,\partial_y$ generate an $\mathfrak{sl}_2$ and hard Lefschetz holds in every bidegree block of $\Mfl(R)$;
+\begin{remark}[observed, not proved]\label{rem:obs}(a) $\dim\M(R)_{d,s}=\dim\M(R)_{\delta-s,\delta-d}$, on the $172$ sequences above.
+On the $22$ sequences for which $\Mfl$ was computed, namely
+$(2)$, $(2,2)$, $(2,2,2)$, $(3)$, $(3,2)$, $(3,2,2)$, $(3,3)$, $(3,3,2)$, $(3,3,3)$, $(4)$, $(4,2)$, $(4,2,2)$, $(4,2,2,2)$, $(4,2,2,2,2)$,
+$(4,3)$, $(4,4)$, $(4,4,2,2)$, $(4,4,3)$, $(5)$, $(5,2,2)$, $(5,3,2)$, $(5,4)$:
+(b) $p_1$ and $\sum x\,\partial_y$ generate an $\mathfrak{sl}_2$ and hard Lefschetz holds in every bidegree block of $\Mfl(R)$ (so the symmetry
+(a) holds for $\Mfl(R)$ too);
 (c) $I^{fl}(R)$ is generated by the $e_k(\xi)$ and the smallest ideal containing $I(R)$ and stable under the derivations
-$D_a=\sum_k\xi_a^k\partial/\partial p_k$. \status{record: 48.212 S1, S3; TGALG item 1.}\end{remark}
+$D_a=\sum_k\xi_a^k\partial/\partial p_k$.\end{remark}
 
 \section{The lower bound}\label{sec:L}
-% Statements only. Proof = notes/proofs/multiplicity_ring.tex (Lemmas def, spec, D; with the target as defined here no Haiman is needed:
-% TGONE 'Theorem L''; Lemma D re-refereed in full by REFTG, Dec 29) and notes/proofs/flagged_L.tex.
+% Record: notes/proofs/multiplicity_ring.tex (Lemmas def, spec, D; Proposition E', step (1)); notes/proofs/flagged_L.tex;
+% referees: Nov 14, Nov 24 (narrow), Dec 29 (wave7/REFTG: Lemma D in full, Theorem L').
 $\Jb(R)$ is the variety of $R$-submodules $M\subset\OO$ with $\dim\OO/M=\delta$; $\Fl(R)$ is the variety of chains
 $M=F_0\supset F_1\supset\dots\supset F_n=xM$ of $R$-submodules with one-dimensional steps, $M\in\Jb(R)$. On $\Jb(R)$ let $p_k$ be the $k$-th power
 sum of the Chern roots of the bundle $\OO/M$; on $\Fl(R)$ let moreover $\xi_a=c_1(F_{a-1}/F_a)$. The subrings $T(R)\subset H^*(\Jb(R);\Q)$ and
 $T^{fl}(R)\subset H^*(\Fl(R);\Q)$ generated by these classes are the \emph{tautological rings}.
 
+The \emph{level} of $M\in\Jb(R)$ is $\delta-\min\{\operatorname{ord}_tm:\ m\in M\}$; it is the codimension in $\OO$ of the multiple of $M$ that
+contains a unit. For $0\le l\le\delta$ let $Z_l(R)=\{M\subset t^{\delta-l}\OO\}$ be the closed set of modules of level at most $l$, and
+$X_l(R)=Z_l(R)\setminus Z_{l-1}(R)$ the set of modules of level $l$. So $Z_0(R)$ is the point $t^\delta\OO$, $Z_\delta(R)=\Jb(R)$, and $X_l(R)$ is
+identified with the variety of $R$-modules $M\subset\OO$ that contain a unit and have $\dim\OO/M=l$. $\Fl_l(R)$ and $\Fl_{\le l}(R)$ are the
+preimages of $X_l(R)$ and $Z_l(R)$ in $\Fl(R)$.
+
 \begin{theorem}[lower bound]\label{thm:L}For every plane branch $R$ the relations between the classes $p_k$ in $H^*(\Jb(R))$ lie in $I(R)$, and
-those between the $p_k$, $\xi_a$ in $H^*(\Fl(R))$ lie in $I^{fl}(R)$. So there are surjections of graded rings
+those between the $p_k$, $\xi_a$ in $H^*(\Fl(R))$ lie in $I^{fl}(R)$ (here the ideals are extended by the $p_k$ with $k\ge n$, which act by
+zero on $\Delta$). So there are surjections of graded rings
 \[T(R)\twoheadrightarrow\M(R),\qquad T^{fl}(R)\twoheadrightarrow\Mfl(R),\]
 and $\dim H^{2d}(\Jb(R))\ge\dim\M(R)_d$, $\dim H^{2d}(\Fl(R))\ge\dim\Mfl(R)_d$.\end{theorem}
-\status{$\Jb$: proved in the note, inputs: relative compactified Jacobians (Altman--Kleiman; \cite{FGvS}) and purity of equivalued fibres
-\cite{GKM}; refereed by agents (Nov 14; Lemma D again Dec 29). $\Fl$: note flagged\_L.tex, refereed once narrowly (Nov 24), repairs not re-read.
-NO PERSON has read either. \todo{the author reads Lemma D and the flagged Lemma D first.}}
-\todo{Is the second surjection $S_n$-equivariant for the Springer action on $H^*(\Fl(R))$? Needed for Theorem~\ref{thm:cond}(c). Check flagged\_L.tex
-and 48.212; if not proved, state it as a hypothesis.}
+\status{The complete proof is not in this draft. It is written in notes; the part for $\Jb$ has been checked by automated referees (the key
+Lemma twice), the part for $\Fl$ once and narrowly. No person other than the author has read either.}
 
-\begin{proposition}\label{prop:pure}For every plane branch, $T(R)$ injects into the pure quotient $\bigoplus_kH^k(\Jb(R))/W_{k-1}$.\end{proposition}
-\status{by hand, one agent referee (record: wave7/MARKMAN Prop. 2; wave8/PURETG). Optional for the paper. \todo{decide.}}
+\paragraph{Outline of the proof.} Induction on the length of the multiplicity sequence; let $R'$ be the blow-up of $R$.
+(1) \emph{Deformation.} Translating the strict transform off the exceptional curve gives a $\delta$-constant family whose general member has two
+singular points: one isomorphic to $R'$ and an ordinary $n$-fold point $D$ ($n$ smooth branches with distinct tangents).
+(2) \emph{Specialisation.} Put the family on projective curves and form the relative compactified Jacobian with its universal sheaf
+(\cite{AK}, quoted; and \cite{FGvS} for the existence of the family of projective curves). The total space retracts to the central fibre, so
+restriction to a general fibre is a ring homomorphism from the cohomology of the central fibre; it sends $p_k$ to
+$p_k\otimes1+1\otimes p_k$ in the cohomology of the product of the local factors at $R'$ and at $D$. So a relation between the $p_k$ on $\Jb(R)$
+is a relation in $T(R')\otimes T(D)$.
+(3) \emph{The ordinary $n$-fold point.} Its local factor is an affine Springer fibre of an equivalued element of a split torus; by \cite{GKM} it is
+paved by affine spaces, so its closed finite unions of pieces are equivariantly formal for the torus $(\C^*)^n$. The fixed points are indexed by
+$\Z^n$, and localisation along the one-dimensional orbits shows that a relation $g$ between the $p_k$ satisfies
+$g\bigl(\sum_ma_my_m^k\bigr)\in(e_1(y),\dots,e_n(y))$ for every $a\in\Z^n$. The quotient of $\Q[p]$ by the ideal of all such $g$ is
+$\Q[E]\cdot\prod_{a<b}(x_a-x_b)$, by the classical description of the annihilator of the Vandermonde determinant.
+(4) By induction $T(R')$ maps onto $\M(R')$, and the image of $\Q[p]$ in $\M(R')\otimes\M(n)$ under $p_k\mapsto p_k\otimes1+1\otimes p_k$ is $\M(R)$.
+With flags the same steps are carried out in the affine flag variety, where the fixed points are indexed by $\Z^n\times S_n$.
+
+\begin{remark}[the Springer action]\label{rem:springer}The map $\Fl(R)\to\Jb(R)$ is the pull-back of the Springer resolution of the nilpotent cone
+along $M\mapsto(M/xM,\,y)$. So $S_n$ acts on the direct image of the constant sheaf, hence on $H^*(\Fl(R))$ and on $H^*_c(\Fl_l(R))$, compatibly
+with the restriction maps and linearly over $H^*(\Jb(R))$; we normalise the action so that its invariants are the pull-back of $H^*(\Jb(R))$. For
+a single Springer fibre it is classical that this action is compatible with the permutation of the Chern roots on the flag variety. We do not
+prove the corresponding statement here:
+\begin{quote}(S)\quad the map $B\to H^*(\Fl(R))$, $g\mapsto g(p,\xi)$, is $S_n$-equivariant.\end{quote}
+It is a hypothesis in Theorem~\ref{thm:cond}(d).\end{remark}
+\status{An argument for (S) through the Grothendieck--Springer sheaf is sketched in our notes; no source has been checked and it has not
+been refereed.}
+
+\begin{remark}In our notes there is an argument, read by one automated referee, that $T(R)$ injects into the pure quotient
+$\bigoplus_kH^k(\Jb(R))/W_{k-1}$, for every plane branch. It is not used below.\end{remark}
+% record: wave7/MARKMAN Prop. 2; wave8/PURETG; REFTG map D (the proof printed in TGSPEC is wrong and must not be quoted).
 
 \section{The conditional theorem}\label{sec:cond}
+Euler characteristics $\chi$ are taken with compact supports.
 \begin{theorem}\label{thm:cond}Let $R$ be a plane branch.
 \begin{itemize}
 \item[(a)] If $H^{\rm odd}(\Jb(R))=0$ and $\chi(\Jb(R))=\dim\M(R)$, then $H^*(\Jb(R))=T(R)\cong\M(R)$ as graded rings.
 \item[(b)] If $H^{\rm odd}(\Fl(R))=0$ and $\chi(\Fl(R))=\dim\Mfl(R)$, then $H^*(\Fl(R))=T^{fl}(R)\cong\Mfl(R)$ as graded rings.
-\item[(c)] \todo{the statement with the $S_n$-action and with the level: under (b), the Springer action corresponds to the action of
-Section~\ref{sec:rings}, and the level filtration of $H^*$ has graded dimensions $\dim\Mfl(R)_{d,s}$, PROVIDED the level sets have no odd
-compactly supported cohomology and the count identity holds level by level. Write the exact hypotheses; record: TGGEO Thm C, REFTG's map (B).}
+\item[(c)] (levels) If $H_c^{\rm odd}(X_l(R))=0$ and $\chi(X_l(R))=\sum_d\dim\M(R)_{d,l}$ for every $l$, then the hypotheses of (a) hold, and for
+every $l$ the restriction $H^*(\Jb(R))\to H^*(Z_l(R))$ is onto, its kernel is the ideal generated by the Chern classes $c_j(\OO/M)$, $j>l$, and
+\[\dim H_c^{2d}(X_l(R))=\dim\M(R)_{d,l}\qquad\text{for all }d,l.\]
+The same holds for $\Fl(R)$, $\Fl_l(R)$, $\Fl_{\le l}(R)$, $\Mfl(R)$ and the classes $c_j(\OO/F_0)$.
+\item[(d)] (the group) If the hypotheses of (c) hold for $\Fl(R)$ and (S) of Remark~\ref{rem:springer} holds, then the isomorphism of (b) is
+$S_n$-equivariant and $\mathrm{Frob}\,H_c^{2d}(\Fl_l(R))=\mathrm{Frob}\,\Mfl(R)_{d,l}$ for all $d,l$; that is,
+\[F_R(z;q,t)=\sum_{d,l}q^d\,t^l\ \mathrm{Frob}\,H_c^{2d}(\Fl_l(R)).\]
 \end{itemize}\end{theorem}
-\begin{proof}[Proof of (a), (b)]$T\subset H^{\rm even}=H^*$, and $\dim T\ge\dim\M=\chi=\dim H^*$ by Theorem~\ref{thm:L}.\end{proof}
+\begin{proof}(a), (b): $T\subset H^{\rm even}=H^*$, and $\dim T\ge\dim\M=\chi=\dim H^*$ by Theorem~\ref{thm:L}.
 
-\begin{remark}[the two hypotheses]\label{rem:hyp}Odd vanishing is equivalent to purity, because the number of points over finite fields is a
-polynomial \cite{Ob} \todo{quote his Thm 1.1--1.3 exactly, from lit/obl2612; weight lemma: Crawley-Boevey--Van den Bergh, App. A (verify
-reference)}. The Euler characteristics are then values of that polynomial at $1$, so the second hypothesis is an identity between two explicit
-quantities attached to the multiplicity sequence and the Puiseux characteristic; it is \todo{state its status exactly: proved for multiplicity
-$\le4$ (record 48.214, unrefereed), verified on the curves of Section~\ref{sec:super}}.\end{remark}
+(c) All $H_c^*(X_l)$ are even. By induction on $l$, the exact sequences of the pairs $(Z_l,Z_{l-1})$ show that $H^{\rm odd}(Z_l)=0$ and that
+$0\to H_c^{2d}(X_l)\to H^{2d}(Z_l)\to H^{2d}(Z_{l-1})\to0$ is exact. Hence $H^{\rm odd}(\Jb)=0$ and $\chi(\Jb)=\sum_l\chi(X_l)=\dim\M(R)$, so
+$H^*(\Jb)=\M(R)$ by (a); the restriction to $Z_l$ is onto, and its kernel $K_l$ has dimension $\sum_{l'>l}\chi(X_{l'})=\sum_{l'>l}\dim\M(R)_{\cdot,l'}$.
+On $Z_l$ the bundle $\OO/M$ is an extension of the trivial bundle $\OO/t^{\delta-l}\OO$ by the bundle $t^{\delta-l}\OO/M$ of rank $l$, so
+$c_j(\OO/M)$ restricts to zero for $j>l$: $K_l$ contains the ideal $C_l$ generated by these classes. It remains to bound $C_l$ from below.
+In the ring $\Lambda$ of symmetric functions the power sum products $p_\mu$ with at most $l$ parts span the same subspace $P_l$ as the monomial
+functions $m_\mu$ with at most $l$ parts (the transition matrix is triangular for the dominance order), and the $m_\mu$ with more than $l$ parts
+span the ideal $F^{l+1}$ generated by the elementary functions $e_j$, $j>l$; so $\Lambda=P_l\oplus F^{l+1}$. Both summands are spanned by monomial
+functions, and so is the kernel of $\Lambda\to\Q[p_1,\dots,p_{n-1}]$ (the span of the $m_\mu$ with $\mu_1\ge n$); so the decomposition descends to
+$\Q[p]=\Q[p_1,\dots,p_{n-1}]$: the monomials in the $p_k$ with at most $l$ factors, and the ideal $(c_j,\ j>l)$, are complementary.
+Since $I(R)$ is homogeneous for the level, the image of the first summand in $\M(R)$ is $\bigoplus_{l'\le l}\M(R)_{\cdot,l'}$. Therefore
+$\dim(C_l)_d\ge\sum_{l'>l}\dim\M(R)_{d,l'}$ in every degree $d$. Summing over $d$ gives $\dim C_l\ge\dim K_l$; so $C_l=K_l$, equality holds in
+every degree, and $\dim H_c^{2d}(X_l)=\dim(K_{l-1}/K_l)_d=\dim\M(R)_{d,l}$. With flags the argument is the same, with $B=\Q[p]\otimes\Q[\xi]$ in
+the place of $\Q[p]$.
 
-\begin{conjecture}\label{conj:M}Both hypotheses of Theorem~\ref{thm:cond} hold for every plane branch.\end{conjecture}
+(d) By (b) and (S) the isomorphism $B/I^{fl}(R)\to H^*(\Fl(R))$ is equivariant. The kernels $K_l$ of the restrictions to $\Fl_{\le l}(R)$ are the
+ideals $(c_j,\ j>l)$, which are stable under $S_n$, and by Remark~\ref{rem:springer} the identification $H_c^*(\Fl_l(R))=K_{l-1}/K_l$ is
+equivariant. In $\Mfl(R)$ the subspaces $P_l$ (image of the polynomials with at most $l$ factors $p_k$) and $K_l$ are complementary and stable,
+so $K_{l-1}/K_l\cong P_l/P_{l-1}\cong\Mfl(R)_{\cdot,l}$ as graded $S_n$-modules.\end{proof}
+
+\begin{remark}[the two hypotheses]\label{rem:hyp}Oblomkov's theorem \cite[Theorem 1.1]{Ob} says: for every multiplicity sequence $\mu$ there is a
+polynomial $P_{\mu,1}(Q,T)=\sum_cP_{\mu,1,c}(Q)T^c\in\Z[Q,T]$ such that, over every field $k$ and for every plane branch $A\subset k[[t]]$ with
+multiplicity sequence $\mu$, the class in the Grothendieck ring of varieties of the scheme of $A$-submodules $L\subset k[[t]]$ with
+$k[[t]]L=k[[t]]$ and $\dim k[[t]]/L=c$ is $P_{\mu,1,c}(\mathbb L)$. This scheme is our $X_c(R)$, so $T$ marks the level. The spaces $\Fl_l(R)$ are
+the chain schemes of \cite[Section 2.6]{Ob} for the composition $(1^n)$, and their classes are polynomials of the same kind
+\cite[Theorem 7.4]{Ob}. Three consequences.
+
+(1) $\chi(X_l(R))=P_{\mu,1,l}(1)$ and $\chi(\Jb(R))=P_{\mu,1}(1,1)$. So the numerical hypotheses of Theorem~\ref{thm:cond} are identities between two
+explicit functions of the multiplicity sequence, the dimensions of the spaces of Definition~\ref{def:rings} and the values at $1$ of Oblomkov's
+polynomials. No purity enters them.
+
+(2) Purity implies odd vanishing: the $E$-polynomial of $\Jb(R)$ is a polynomial in the product of its two variables, and if
+$H^k$ is pure of weight $k$ no cancellation can occur, so only classes of type $(p,p)$ exist. Conversely, in the situation of (a) the
+cohomology is spanned by Chern classes, so it is pure of Tate type. So, given Theorem~\ref{thm:L} and the count identity, odd vanishing and
+purity are equivalent; and in (c), by \cite{Ob} again, the number of points of $X_l(R)$ over a field with $q$ elements is
+$\sum_d\dim\M(R)_{d,l}\,q^d$.
+
+(3) Status of the identity $\dim\M(R)=\chi(\Jb(R))$. \status{For multiplicity at most $3$ it is proved in our notes by a count of lattice points
+(the dual of $\M(R)$ is spanned by monomials). For multiplicity $4$ it is proved there with computer algebra: an exact presentation of all the spaces
+$\M(4^a,3^c,2^b)$ at once, with a certificate, gives closed formulas which are compared with the Euler numbers. Neither is refereed. For
+multiplicity $\ge5$ it is known only curve by curve; each case is one rank computation. The identity by level is not established as a class
+for any multiplicity $\ge4$; it holds on $15$ of the curves of Table~\ref{tab:A}, by Proposition~\ref{prop:A} at $a=0$ and the evaluation of the
+formula of \cite[Theorem 1.3]{Ob} mentioned in Section~\ref{sec:CP}.}\end{remark}
+% record: report 48.214, gc/cm21/NOTE_item2_dec21.md (Theorem A, Corollary B; line 75: bigraded statement NOT claimed); REFTG logical map B.
+
+\begin{conjecture}\label{conj:M}The hypotheses of Theorem~\ref{thm:cond}(c), for $\Jb(R)$ and for $\Fl(R)$, and (S) hold for every plane
+branch.\end{conjecture}
 
 \section{The character $F_R$ and superpolynomials}\label{sec:super}
+\subsection{The hook polynomial}
 \begin{definition}Let $V$ be the reflection representation of $S_n$, so that $\Lambda^kV$ has Frobenius characteristic $s_{(n-k,1^k)}$. Put
 \[P_R(q,t,a)=\sum_{k=0}^{n-1}a^k\,\bigl\langle F_R,\ s_{(n-k,1^k)}\bigr\rangle .\]\end{definition}
-So $P_R(q,t,0)$ is the Hilbert series of $\M(R)$, and $P_R$ uses only the hook components of $F_R$.
+So $P_R(q,t,0)$ is the Hilbert series of $\M(R)$ (Proposition~\ref{prop:inv}), and $P_R$ uses only the hook components of $F_R$.
+Theorem and equation numbers of \cite{CP1}, \cite{CP2} are those of the arXiv versions.
 
-\todo{Statement A (verified, scope): $P_R$ equals the DAHA superpolynomial of the link of $R$ \cite{CP1} in the normalisation \dots, on 19 curves with
-$a$ and 22 at $a=0$ (record 48.248 Add. 23; XXXVIII). Fix the change of variables against \cite{CP1,CP2}: record line 1369 has
-$\mathcal H^{mot}=t^\delta\sum|J^\ell[d](\mathbb F)|q^{d+\ell}a^\ell$, $1/t=|\mathbb F|$, and `our formula after $(q,t)\mapsto(1/t,1/q)$ and the factor
-$(qt)^\delta$'. Sanity check: cusp gives $1+qt+aq$.}
+\begin{proposition}[verified by computer]\label{prop:A}Let $H_R(q,t,a)$ be the DAHA superpolynomial of the link of $R$ for the fundamental
+weight, in the normalisation of \cite[Theorem 1.2]{CP1}: a polynomial in $q,t,a$ with constant term $1$. For the nineteen sequences of
+Table~\ref{tab:A},
+\[P_R(q,t,a)=H_R(q,t,a),\]
+with the same letters $q$, $t$, $a$ and in every power of $a$.\end{proposition}
+\status{How this was checked. $F_R$: from Definition~\ref{def:rings} by linear algebra modulo the prime $2^{31}-1$, characters lifted from their
+residues; strictly, the statement is verified for the reduction of Definition~\ref{def:rings} modulo this prime. $H_R$: by our implementation of
+the construction of \cite{CP1} for $GL_N$, interpolated in $a$ from the first ranks and checked at further ranks. For $\C[[t^4,t^6+t^7]]$,
+$P_R$ is also equal to the polynomial printed in \cite[Section 4.1]{CP1}. Two of the sequences, $(4,2)$ and $(4,4,2)$, are not multiplicity
+sequences of plane branches; the DAHA construction still applies to the corresponding cables, which are not algebraic knots.}
+% record: gc/mfl19/paper_checks/hookcheck.py, cp1check.py (Dec 30); characters gc/mfl19/out/c_*.txt; DAHA: the stored files listed in
+% hookcheck.py. Earlier, through the nabla form: report 48.248 Add. 23.
 
-\todo{Statement B (the dictionary flags $\leftrightarrow$ hooks): Cherednik--Philipp count flags $M_0\subset\dots\subset M_\ell$ with $\mathfrak mM_\ell\subset M_0$
-(in $M_\ell/\mathfrak mM_\ell$), we use flags in $M/xM$ stable under $y$. The two agree on hook components because the number of generators of $M$
-is the number of Jordan blocks of $y$ on $M/xM$; fibre weight $\prod_{j=1}^{\mu-1}(1+aq^j)$ (record: report line 1369, proved given their
-Prop. 2.3). Write as a lemma with proof.}
+\begin{table}[h]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lll@{\quad}lll}\toprule
+sequence&link&terms&sequence&link&terms\\\midrule
+$(2)$&$T(2,3)$&$2,1$&$(4,2,2)$&$\langle4,6,13\rangle$&$23,39,20,3$\\
+$(2,2)$&$T(2,5)$&$3,2$&$(4,2^3)$&$\langle4,6,15\rangle$&$27,47,25,4$\\
+$(3)$&$T(3,4)$&$5,5,1$&$(4,2^4)$&$\langle4,6,17\rangle$&$31,55,30,5$\\
+$(3,3)$&$T(3,7)$&$12,16,5$&$(4,2^5)$&$\langle4,6,19\rangle$&$35,63,35,6$\\
+$(3,3,3,3)$&$T(3,13)$&$35,56,22$&$(4,4,2,2)$&$\langle4,10,21\rangle$&$76,159,107,23$\\
+$(4)$&$T(4,5)$&$14,21,9,1$&$(4,4,2^3)$&$\langle4,10,23\rangle$&$85,180,123,27$\\
+$(4,3)$&$T(4,7)$&$30,54,30,5$&$(4^3,2,2)$&$\langle4,14,29\rangle$&$178,410,309,76$\\
+$(4,4)$&$T(4,9)$&$55,110,70,14$&$(4^3,2^3)$&$\langle4,14,31\rangle$&$194,450,342,85$\\
+$(4,2)$&$\mathrm{Cab}(11,2)T(3,2)$&$19,31,15,2$&$(4^4,2,2)$&$\langle4,18,37\rangle$&$345,840,674,178$\\
+$(4,4,2)$&$\mathrm{Cab}(19,2)T(5,2)$&$67,138,91,19$&&&\\\bottomrule
+\end{tabular}
+\caption{The nineteen cases of Proposition~\ref{prop:A}. A branch is named by the generators of its semigroup, so $\langle4,6,13\rangle$ is
+$\C[[t^4,t^6+t^7]]$, with link $\mathrm{Cab}(13,2)T(3,2)$. Terms: the values at $q=t=1$ of the coefficients of $a^0,a^1,\dots$ in $P_R$.}\label{tab:A}
+\end{table}
 
-\todo{Statement C (conditional corollary): under Theorem~\ref{thm:cond}(c) and Statement A for $R$, the Cherednik--Philipp conjecture \cite{CP1,CP2}
-holds for $R$, and the superpolynomial is the Poincar\'e series of $H^*(\Fl(R))$ in three gradings. Say that the count identity alone does not
-need purity: by \cite{Ob} it is equivalent to an identity between his formula and the DAHA superpolynomial (record 48.174: 27 curves).}
+\begin{remark}[letters]\label{rem:letters}In \cite{CP1,CP2} the letter $q$ is attached to the number of gaps added to the semigroup and $t$ to
+the codimension of a cell; here $q$ marks the cohomological degree and $t$ the level, which is the opposite assignment. The two are exchanged
+by the super-duality of DAHA superpolynomials \cite[Theorem 1.2(iv)]{CP1}, $H_R(q,t,a)=(qt)^\delta H_R(t^{-1},q^{-1},a)$; the monomial factor is not
+specified there, and it is $(qt)^\delta$ for the nineteen polynomials of Table~\ref{tab:A}. This is why the same letters can be used.\end{remark}
 
-\todo{Statement D (beyond hooks; this is the new prediction): the non-hook components of $F_R$. Evidence: equality with the Frobenius character
-of the flag level sets computed from point counts, every Schur component and level, 659 entries on $T(3,4)$, $T(3,5)$, $T(4,5)$, $T(4,7)$,
-$\langle4,6,13\rangle$, $\langle4,6,15\rangle$, $T(4,9)$ (record: wave7/HOOKTG); the tower rule $F_{(n^{j},\text{tail})}=q^{j\binom n2}\nabla^j(\cdot)$
-(record 48.248 Add. 22, 23, 28; conventions to be fixed); six strands: dimensions only. Table of $F_R$ for the small curves.}
+\subsection{The count of flagged modules}\label{sec:CP}
+We recall the geometric superpolynomial of \cite{CP1,CP2}. Let $R$ be defined over $\Z$ and let $\F$ be a finite field (outside finitely many
+characteristics). An $R$-module $M\subset\OO$ is \emph{standard} if it contains a unit; $\Delta(M)$ is the set of the orders of its elements,
+and $\mm$ is the maximal ideal of $R$. A \emph{standard flag of length $\ell$} is a chain $M_0\subset M_1\subset\dots\subset M_\ell$ of standard
+modules with $\dim M_i/M_{i-1}=1$ in which the added orders increase: $\Delta(M_i)=\Delta(M_{i-1})\cup\{g_i\}$ with $g_1<g_2<\dots<g_\ell$
+\cite[Definition 2.2]{CP1}, \cite[(2.23)]{CP2}. With $J^\ell_R[d]$ the set of standard flags of length $\ell$ with $\dim\OO/M_0=\delta-d$, the
+motivic superpolynomial is
+\[H^{mot}_R(q,t,a)=t^\delta\sum_{d,\ell}\bigl|J^\ell_R[d](\F)\bigr|\,q^{d+\ell}a^\ell,\qquad t^{-1}=|\F| ,\]
+and the conjecture of \cite[Conjecture 2.5(iii)]{CP1}, \cite[Conjecture 2.12(ii)]{CP2} (in rank one) is $H^{mot}_R=H_R$.
+In a flag $d+\ell=\delta-\dim\OO/M_\ell$. So in our letters, with $q=|\F|$:
+\begin{equation}\label{eq:G}G_R(q,t,a):=(qt)^\delta H^{mot}_R(t^{-1},q^{-1},a)=\sum_{\ell\ge0}\ \sum_{M_0\subset\dots\subset M_\ell}t^{\dim\OO/M_\ell}\,a^\ell ,\end{equation}
+the sum over all standard flags over $\F$; and by the super-duality of Remark~\ref{rem:letters} the conjecture reads $G_R=H_R$.
+The standard flags are the admissible flags of \cite[Section 8.1]{Ob}, so by \cite[Theorem 1.3]{Ob} $G_R(q,t,a)$ is the value at $Q=q$ of a
+polynomial $P_{\mu,1}(Q,T,a)\in\Z[Q,T,a]$ which depends only on the multiplicity sequence $\mu$ and is given by an explicit expression in
+operators of the elliptic Hall algebra. Hence the conjecture of \cite{CP1,CP2} for $R$ is now equivalent to an identity between two explicit
+polynomials, $P_{\mu,1}=H_R$. \status{This identity is not stated in \cite{Ob}. We evaluated his formula with our own implementation and found
+$P_{\mu,1}=H_R$ in every power of $a$ on $22$ curves of multiplicity at most $6$, among them $15$ of the curves of Table~\ref{tab:A}; a sign
+convention of the formula had to be fixed first, from the examples of \cite{Ob}.}
+% record: report 48.174 (27 stored DAHA files = 22 curves); obl_compare/.
 
-\section{What is open}
-\todo{One page: purity; where it is located (record 48.248 Add. 49--53); the count identity as a statement about products of alternants.}
+\subsection{Flags and Jordan blocks}
+For a partition $\lambda$ of $n$ let $\Ht_\lambda(z;q)$ be the modified Hall--Littlewood function \cite[Chapter III]{Mac}, normalised by the
+property that, for a nilpotent endomorphism $N$ of Jordan type $\lambda$ of an $n$-dimensional space over a field with $q$ elements and for
+every composition $\alpha$ of $n$, $\langle\Ht_\lambda,h_\alpha\rangle$ is the number of $N$-stable flags
+$0=U_0\subset U_1\subset\dots\subset U_r$ with $\dim U_i/U_{i-1}=\alpha_i$. It is the graded Frobenius characteristic of the cohomology of the
+Springer fibre of $N$, with the trivial representation in degree $0$ (classical; only the first property is used below). For example
+$\Ht_{(n)}=h_n$ and $\Ht_{(1,1)}=h_2+q\,e_2$.
 
-\section*{Preparation notes (to be removed)}
+\begin{lemma}[dictionary]\label{lem:dict}Let $k$ be a field, $R\subset\OO=k[[t]]$ a plane branch with coordinates as in Section~\ref{sec:rings}, and
+$M\subset\OO$ a standard $R$-module with $\mu=\dim_kM/\mm M$ generators.
 \begin{itemize}
-\item Conventions fixed on Dec 29 from the record: polynomial model $\Q[E,\partial]\Delta$; bidegree $(d,s)=(\delta-\deg_x,\deg_y)$; $S_n$ by ring
-automorphisms (invariants $=\M$); $a^k\leftrightarrow s_{(n-k,1^k)}$ (the record's Add. 23 uses the polynomial-model action, where it reads
-$s_{(k+1,1^{n-k-1})}$ and $\M$ is the pairing with $e_n$).
-\item Bibliography: arXiv metadata of the nine entries below verified on Dec 29 through the arXiv API (title, authors, date; journal reference
-where arXiv lists one). Still to verify before citing: Altman--Kleiman; Haiman (operator theorem, $(n+1)^{n-1}$); Crawley-Boevey--Van den Bergh;
-Noether's formula; journal data of \cite{CP2}, \cite{OY}, \cite{GKM}.
-\item To be read by the author before anything is claimed: Theorem~\ref{thm:L} (multiplicity\_ring.tex Lemmas spec, D; flagged\_L.tex);
-Proposition~\ref{prop:transl}; the count identity for multiplicity $\le4$ (gc/cm21/NOTE\_item2\_dec21.md).
+\item[(i)] $y$ is nilpotent on the $n$-dimensional space $M/xM$, and its Jordan type $\lambda(M)$ has exactly $\mu$ parts.
+\item[(ii)] The standard flags of length $\ell$ with $M_\ell=M$ correspond to the pairs of a subspace $W\subset M/\mm M$ of codimension $\ell$, not
+contained in the hyperplane $(M\cap t\OO)/\mm M$, and a complete flag in $(M/\mm M)/W$ in general position with respect to the flag given by
+the orders. If $k$ has $q$ elements their number is $q^{\ell(\ell+1)/2}\qbin{\mu-1}\ell_q$, and
+\[\sum_{\ell\ge0}a^\ell\,\#\{\text{standard flags of length $\ell$ with }M_\ell=M\}=\prod_{j=1}^{\mu-1}(1+aq^j).\]
+\item[(iii)] For every partition $\lambda$ of $n$ with $\mu$ parts,
+$\displaystyle\sum_{k=0}^{n-1}a^k\bigl\langle\Ht_\lambda(z;q),\,s_{(n-k,1^k)}\bigr\rangle=\prod_{j=1}^{\mu-1}(1+aq^j)$.
 \end{itemize}
+So the generating function of the standard flags below $M$ is the hook part of $\Ht_{\lambda(M)}$.\end{lemma}
+\begin{proof}(i) $M$ is a free $k[[x]]$-module of rank $n$, and $y^jM\subset xM$ for large $j$ because $M$ contains a power of $t$ times $\OO$.
+The number of Jordan blocks is the dimension of the cokernel of $y$ on $M/xM$, which is $M/(xM+yM)=M/\mm M$.
 
-\begin{thebibliography}{9}
-\bibitem{CP1} I. Cherednik, I. Philipp, \emph{DAHA and plane curve singularities}, Algebr. Geom. Topol. 18 (2018), 333--385; arXiv:1605.00978.
-\bibitem{CP2} I. Cherednik, I. Philipp, \emph{Modules over plane curve singularities in any ranks and DAHA}, arXiv:1711.07605.
-\bibitem{Ch} I. Cherednik, \emph{Superpolynomials of algebraic links}, arXiv:2410.14703.
-\bibitem{FGvS} B. Fantechi, L. G\"ottsche, D. van Straten, \emph{Euler number of the compactified Jacobian and multiplicity of rational curves}, arXiv:alg-geom/9708012.
-\bibitem{GKM} M. Goresky, R. Kottwitz, R. MacPherson, \emph{Purity of equivalued affine Springer fibers}, arXiv:math/0305141.
+(ii) Put $V=M/\mm M$ and let $V^{(g)}$ be the image of $M\cap t^g\OO$; $V^{(1)}$ is a hyperplane, because $M$ contains a unit and
+$\mm M\subset t\OO$. \emph{Every standard flag with top $M$ has $\mm M\subset M_0$.} Indeed $M_i$ and $M_{i-1}$ have the same elements of order
+$>g_i$ (their value sets differ only by $g_i$, and $\dim M_i/M_{i-1}=1$). If $m\in M_i$ has order $g_i$ and $r\in\mm$, then $rm\in M_i$ has order
+$>g_i$, so $rm\in M_{i-1}$; its order is $>g_{i-1}$, so $rm\in M_{i-2}$; and so on down to $M_0$. As $M_i=M_{i-1}+km$, induction on $i$ gives
+$\mm M_i\subset M_0$. So the flags with top $M$ are the chains of subspaces $W_0\subset W_1\subset\dots\subset W_\ell=V$, $W_i=M_i/\mm M$, and every
+subspace $W$ is the image of the module $M_W\supset\mm M$. Let $J(W)$ be the set of $g$ with $W+V^{(g)}\ne W+V^{(g+1)}$, the jumps of the filtration
+induced on $V/W$; then $\Delta(M_W)=\Delta(M)\setminus J(W)$ and $|J(W)|=\dim V/W$. The conditions on the flag become: $0\notin J(W_0)$, that is
+$W_0\not\subset V^{(1)}$; and $J(W_i)$ consists of the $\ell-i$ largest elements of $J(W_0)=\{g_1<\dots<g_\ell\}$ for every $i$. In $U=V/W_0$ let
+$U_j$ be the image of $V^{(g_j)}$, of dimension $\ell-j+1$; the second condition says $W_i/W_0+U_{i+1}=U$, that is, $W_i/W_0$ is a complement of
+$U_{i+1}$, for $i=1,\dots,\ell-1$. Complete flags in general position with respect to a given complete flag form an affine space of dimension
+$\ell(\ell-1)/2$. The subspaces of codimension $\ell$ of $k^\mu$ not contained in a given hyperplane number
+$\qbin\mu\ell_q-\qbin{\mu-1}{\ell-1}_q=q^\ell\qbin{\mu-1}\ell_q$. The product is $q^{\ell(\ell+1)/2}\qbin{\mu-1}\ell_q$, and the sum over $\ell$ is the
+$q$-binomial theorem.
+
+(iii) For a nilpotent $N$ on a space $F$ of dimension $k$ over a field with $q$ elements put
+\[S(F,N)=\sum_\alpha(-1)^{k-\ell(\alpha)}\,\#\{N\text{-stable flags of type }\alpha\text{ in }F\},\]
+the sum over the compositions $\alpha$ of $k$ ($S=1$ for $k=0$). Sorting the flags by their first step $U$ gives
+$\sum_U(-1)^{\dim U}S(F/U,N)=0$ for $F\ne0$, the sum over all $N$-stable subspaces $U$ of $F$, including $0$. We claim that
+$S(F,N)=q^{\binom k2}$ if $N=0$ and $S(F,N)=0$ otherwise. By induction on $k$ the term of $U\ne0$ is $(-1)^{\dim U}q^{\binom{k-\dim U}2}$ if
+$U\supset NF$ and $0$ if not. If $N\ne0$, all subspaces containing $NF$ are non-zero and $NF\ne F$, so with $m=\dim F/NF\ge1$
+\[S(F,N)=\pm\sum_{W\subset F/NF}(-1)^{\dim W}q^{\binom{m-\dim W}2}=\pm\prod_{i=0}^{m-1}(1-q^i)=0 .\]
+If $N=0$ the same sum over all $U$ vanishes and the term of $U=0$ is missing from it, so $S(F,0)=q^{\binom k2}$. Now
+$e_k=\sum_\alpha(-1)^{k-\ell(\alpha)}h_\alpha$, so $\langle\Ht_\lambda,e_kh_{n-k}\rangle$ is the sum of $S(F,N)$ over the $N$-stable subspaces $F$ of
+dimension $k$; this is $q^{\binom k2}$ times the number of $k$-dimensional subspaces of $\ker N$, that is $q^{\binom k2}\qbin\mu k_q$. Since
+$e_kh_{n-k}=s_{(n-k,1^k)}+s_{(n-k+1,1^{k-1})}$,
+\[(1+a)\sum_ka^k\langle\Ht_\lambda,s_{(n-k,1^k)}\rangle=\sum_ka^kq^{\binom k2}\qbin\mu k_q=\prod_{j=0}^{\mu-1}(1+aq^j).\qedhere\]\end{proof}
+\status{Parts (i), (ii) are \cite[Proposition 2.3]{CP1}, \cite[Proposition 2.4]{CP2} in the form we need; the proof above is self-contained.
+It was written for this draft and has not been refereed.}
+% record: report line 1369 (Nov 5, `mu-weight = flag definition'); LXIII Add. 1 item 1 (user: hooks = the a-grading).
+
+\subsection{The character as a count}
+\begin{definition}For a finite field $\F$ with $q$ elements put
+\[C_R(z;q,t)=\sum_{l=0}^\delta t^l\sum_{M\in X_l(R)(\F)}\Ht_{\lambda(M)}(z;q),\]
+where $\lambda(M)$ is the Jordan type of $y$ on $M/xM$. By the definition of $\Ht$, $\langle C_R,h_\alpha\rangle$ is the number of points over $\F$
+of the variety of partial flags $M=F_0\supset F_1\supset\dots\supset xM$ of $R$-modules with steps of dimensions $\alpha$, counted by the level of
+$M$; in particular $\langle C_R,h_1^n\rangle=\sum_lt^l\,|\Fl_l(R)(\F)|$ and $\langle C_R,h_n\rangle=\sum_lt^l\,|X_l(R)(\F)|$.\end{definition}
+
+\begin{conjecture}[the character is the count]\label{conj:char}For every plane branch $R$ defined over $\Z$ and every finite field $\F$ outside
+finitely many characteristics, $F_R(z;q,t)=C_R(z;q,t)$ at $q=|\F|$.\end{conjecture}
+\status{Verified in every Schur component and at every level on seven curves: $T(3,4)$, $T(3,5)$ at $q=3,5$; $T(4,5)$, $T(4,7)$,
+$\langle4,6,13\rangle$, $\langle4,6,15\rangle$ at $q=3,5,7$; $T(4,9)$ at $q=3$; in all $659$ entries (level, Schur function, field), no mismatch. The
+count side is a direct enumeration of the modules of each level and Jordan type. This is a comparison of point counts; it is implied by
+Theorem~\ref{thm:cond}(d) wherever its hypotheses are known.}
+% record: genus2_dec26/iw28/wave7/HOOKTG section 5 (pred.py); earlier LXIII (five curves, classes of pieces).
+
+\begin{remark}Conjecture~\ref{conj:char} is what Conjecture~\ref{conj:M} gives on points: under the hypotheses of Theorem~\ref{thm:cond}(d),
+$H_c^*(\Fl_l(R))$ is a quotient of the cohomology of the ambient flag bundle, so Frobenius acts on $H^{2d}_c$ by $q^d$, and the trace formula
+for the Springer sheaf on $X_l(R)$ turns $\sum_dq^d\,\mathrm{Frob}\,H_c^{2d}(\Fl_l(R))$ into $\sum_{M\in X_l(R)(\F)}\Ht_{\lambda(M)}(z;q)$. We have not
+written this deduction with the comparison between $\C$ and $\F$; it is not used.\end{remark}
+
+\begin{corollary}\label{cor:CP}If $F_R=C_R$ at $q=|\F|$ (Conjecture~\ref{conj:char} for $R$ and $\F$), then
+\[P_R(q,t,a)=G_R(q,t,a)=(qt)^\delta H^{mot}_R(t^{-1},q^{-1},a).\]
+So, given Conjecture~\ref{conj:char} for $R$, the equality $P_R=H_R$ of Proposition~\ref{prop:A} is the conjecture of
+\cite{CP1,CP2} for $R$; and under the hypotheses of Theorem~\ref{thm:cond}(d) the superpolynomial is a Poincar\'e series in three gradings,
+\[P_R(q,t,a)=\sum_{k,d,l}a^k\,q^d\,t^l\ \dim\operatorname{Hom}_{S_n}\bigl(\Lambda^kV,\ H_c^{2d}(\Fl_l(R))\bigr).\]\end{corollary}
+\begin{proof}By Lemma~\ref{lem:dict}(iii) the hook part of $C_R$ is $\sum_lt^l\sum_{M\in X_l(R)(\F)}\prod_{j=1}^{\mu(M)-1}(1+aq^j)$; a module of level
+$l$ is, after multiplication by a power of $t$, a standard module with $\dim\OO/M=l$; and by Lemma~\ref{lem:dict}(ii) this sum is the right
+side of \eqref{eq:G}. The last formula is Theorem~\ref{thm:cond}(d).\end{proof}
+
+\subsection{Beyond hooks}\label{sec:beyond}
+The components of $F_R$ on Schur functions that are not hooks do not enter $P_R$; the first one is $s_{(2,2)}$ for $n=4$. In the count $C_R$ they
+separate Jordan types with the same number of blocks, for instance $(2,2)$ and $(3,1)$, which no count of the flags of \cite{CP1,CP2} can do. So
+Conjecture~\ref{conj:char} is a statement about more than the superpolynomial, and the evidence quoted after it includes these components.
+Table~\ref{tab:F} gives $F_R$ for the smallest sequences. A second kind of evidence is the following rule, which describes how $F_R$ changes
+when one more $n$-fold point is put at the beginning of the sequence.
+
+\begin{proposition}[verified by computer]\label{prop:tower}Let $\nabla$ be the operator on symmetric functions which multiplies the modified
+Macdonald function $\Ht_\mu(z;u,v)$ by $u^{n(\mu')}v^{n(\mu)}$, taken at $u=t$, $v=q^{-1}$, and $\omega$ the involution exchanging $e_k$ and $h_k$.
+For each of the eight towers of Table~\ref{tab:G} there is a symmetric function $G$ with coefficients in $\mathbb N[q,t]$ on Schur functions,
+depending only on the tail, such that for all members listed
+\[F_{(n^j,\,\mathrm{tail})}(z;q,t)=q^{\,j\binom n2}\ \omega\,\nabla^j\,G_{\mathrm{tail}} .\]\end{proposition}
+\status{$22$ sequences in $8$ towers; every Schur component; $F_R$ as in Proposition~\ref{prop:A}, $\nabla$ exact over $\Q(q,t)$. For the empty tail
+$G=e_n$; the hook part then agrees with the description of the superpolynomials of $T(n,jn+1)$ through $\nabla^je_n$ in the literature on
+torus knots (not re-checked by us against a source). The seeds were first found from the Hilbert series of $\M$ alone, along each tower.}
+% record: gc/mfl19/paper_checks/tower.sage (Dec 30); report 48.248 Add. 22, 23 (seeds fitted at a = 0), LXIII Add. 1 (items 2, 4).
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lll}\toprule
+$n$, tail&members $j$&seed $G_{\mathrm{tail}}$\\\midrule
+$2,3,4$; $\emptyset$&$j\le3$; $\le4$; $\le2$&$e_n$\\
+$3$; $(2)$&$1,2$&$(1+qt)\,s_{111}+q\,s_{21}$\\
+$4$; $(2)$&$1,2$&$(1+qt)\,s_{1111}+q\,s_{211}$\\
+$4$; $(2,2)$&$1,\dots,4$&$(1+qt+q^2t^2)\,s_{1111}+q(1+qt)\,s_{211}+q^2\,s_{22}$\\
+$4$; $(2,2,2)$&$1,2,3$&$(1+qt+q^2t^2+q^3t^3)\,s_{1111}+q(1+qt+q^2t^2)\,s_{211}+q^2(1+qt)\,s_{22}$\\[1pt]
+$4$; $(3)$&$1,2$&$(1+qt+q^2t+q^2t^2+q^3t^3)\,s_{1111}+q(1+q+qt+q^2t+q^2t^2)\,s_{211}$\\
+&&$\quad{}+q^2(1+qt)\,s_{22}+q^3\,s_{31}$\\\bottomrule
+\end{tabular}
+\caption{The towers of Proposition~\ref{prop:tower} and their seeds.}\label{tab:G}
+\end{table}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{ll}\toprule
+sequence&$F_R$ in the Schur basis\\\midrule
+$(2)$&$(1+qt)\,s_2+q\,s_{11}$\\
+$(2,2)$&$(1+qt+q^2t^2)\,s_2+(q+q^2t)\,s_{11}$\\
+$(3)$&$(1+qt+q^2t+q^2t^2+q^3t^3)\,s_3+(q+q^2+q^2t+q^3t+q^3t^2)\,s_{21}+q^3\,s_{111}$\\
+$(3,2)$&$(1+qt+q^2t+q^2t^2+q^3t^2+q^3t^3+q^4t^4)\,s_3$\\
+&${}+(q+q^2+q^2t+2q^3t+q^3t^2+q^4t^2+q^4t^3)\,s_{21}+(q^3+q^4t)\,s_{111}$\\
+$(4,2,2)$&dimensions of the components $s_4,s_{31},s_{22},s_{211},s_{1111}$: $23,39,20,20,3$; non-hook component:\\
+&$\langle F,s_{22}\rangle=q^2+q^3t+q^4(1+t+t^2)+q^5(2t+t^2+t^3)+q^6(3t^2+t^3+t^4)$\\
+&$\qquad{}+q^7(2t^3+t^4+t^5)+q^8(t^4+t^6)$\\\bottomrule
+\end{tabular}
+\caption{The character $F_R$ for small sequences. The coefficient of $s_n$ is the Hilbert series of $\M(R)$; the hooks give $P_R$.}\label{tab:F}
+\end{table}
+
+\section{What is open}\label{sec:open}
+\paragraph{Purity.} The first hypothesis of Theorem~\ref{thm:cond} is the conjecture that $\Jb(R)$ and $\Fl(R)$ have no odd cohomology. Outside the
+equivalued case \cite{GKM} we know of no argument that does not construct a paving for the particular curve. Three remarks on where the
+difficulty is; the statements are from our notes, checked by automated referees only.
+(1) Given Theorem~\ref{thm:L} and the count identity, odd vanishing is \emph{equivalent} to $T(R)=H^*(\Jb(R))$: the cohomology is tautological.
+Level by level it is equivalent to the injectivity of $H^{BM}_*(X_l(R))\to H^{BM}_*(X_l^\infty)$, where $X^\infty_l$ is the space of all
+$\C[[x]]$-lattices of codimension $l$ in $\OO$ containing a unit, in which $X_l(R)$ is closed and whose cohomology with compact supports is the
+span of the monomial functions $m_\mu$ with exactly $l$ parts, all smaller than $n$. This is a reformulation, not a reduction.
+(2) The modules over the blow-up $R'$ form a closed subset $X_l(R')\subset X_l(R)$. The vanishing of $H_c^{\rm odd}(X_l(R))$ for all branches and
+all $l$ is equivalent, again given the lower bound and the counts by level, to the same vanishing for the complements
+$X_l(R)\setminus X_l(R')$. For multiplicity $2$ and $3$ the complement is an iterated affine bundle, and the vanishing is proved in our notes.
+(3) From multiplicity $4$ on, the pieces of a level set by the Jordan type of $y$ on $M/xM$ do \emph{not} have even, pure cohomology in
+general: for $\C[[t^4,t^6+t^7]]$, level $3$, the piece of type $(2,2)$ has $q^5-q^4$ points. So the odd classes of the pieces cancel only in the
+whole level set, and Conjecture~\ref{conj:char} cannot be proved stratum by stratum.
+
+\paragraph{The count identity.} $\dim\M(R)=\chi(\Jb(R))$ asks for the dimension of the space spanned by the polynomials $g(E)\Delta$, where
+$\Delta$ is a product of $r$ Vandermonde determinants. For one block the answer is the Catalan number of \cite{Ha}. In a dual form (from our
+notes) the general case asks for the dimension of the span of certain products of $r$ alternants in $n_1$ points of the plane, a statement
+of the same type as the theorems of \cite{Ha}.
+We know it as a class only for multiplicity at most $4$ (Remark~\ref{rem:hyp}), and the identity by level for no class of multiplicity $\ge4$.
+By \cite{Ob} the other side is explicit, so this is a problem of algebra and combinatorics; equivalently, by Section~\ref{sec:CP}, one asks for
+$P_{\mu,1}(Q,T,0)=\sum\dim\M(R)_{d,l}\,Q^dT^l$.
+
+\paragraph{The Springer action.} Statement (S) of Remark~\ref{rem:springer} should be a theorem.
+
+\paragraph{The structure of the rings.} Propositions~\ref{prop:transl} and~\ref{prop:level} need a referee; the three statements of
+Remark~\ref{rem:obs} need proofs. Statement (c) there would reduce the flagged ring to $\M(R)$ and the affine Weyl group.
+
+\paragraph{Beyond hooks.} We have no proof of Proposition~\ref{prop:tower} for any tower with a non-empty tail, no description of the seeds
+$G_{\mathrm{tail}}$ in general, and no computation of $F_R$ for multiplicity $6$, where the cables of $T(3,2)$ with three strands first appear.
+
+\section*{Acknowledgements}
+The author thanks Ivan Cherednik for many conversations.
+
+\section*{Disclosure on the use of AI}
+This work was carried out with extensive use of an AI system (Claude, Anthropic): the programs, the computer experiments, a large part
+of the arguments and of the text were produced in dialogue with it, and the ``automated referees'' mentioned above are instances of the same
+system reading a proof with the instruction to find errors. The author directed the work and is responsible for the text. Statements whose
+proofs have not been checked by a mathematician are marked as such.
+
+\begin{thebibliography}{99}
+\bibitem{AK} A. B. Altman, S. L. Kleiman, \emph{Compactifying the Picard scheme}, Adv. Math. 35 (1980), no. 1, 50--112.
+\bibitem{CP1} I. Cherednik, I. Philipp, \emph{DAHA and plane curve singularities}, Algebr. Geom. Topol. 18 (2018), no. 1, 333--385; arXiv:1605.00978.
+\bibitem{CP2} I. Cherednik, I. Philipp, \emph{Modules over plane curve singularities in any ranks and DAHA}, J. Algebra 520 (2019), 186--236; arXiv:1711.07605.
+\bibitem{Ch} I. Cherednik, \emph{Superpolynomials of algebraic links}, Q. J. Math. 76 (2025), no. 3, 883--944; arXiv:2410.14703.
+\bibitem{FGvS} B. Fantechi, L. G\"ottsche, D. van Straten, \emph{Euler number of the compactified Jacobian and multiplicity of rational curves}, J. Algebraic Geom. 8 (1999), no. 1, 115--133; arXiv:alg-geom/9708012.
+\bibitem{GKM} M. Goresky, R. Kottwitz, R. MacPherson, \emph{Purity of equivalued affine Springer fibers}, Represent. Theory 10 (2006), 130--146; arXiv:math/0305141.
+\bibitem{Ha} M. Haiman, \emph{Vanishing theorems and character formulas for the Hilbert scheme of points in the plane}, Invent. Math. 149 (2002), no. 2, 371--407; arXiv:math/0201148.
 \bibitem{Ki} O. Kivinen, \emph{Opposite filtrations on the parabolic compactified Jacobian}, arXiv:2611.26789.
+\bibitem{Mac} I. G. Macdonald, \emph{Symmetric functions and Hall polynomials}, 2nd ed., Clarendon Press, Oxford University Press, 1995.
 \bibitem{Ob} A. Oblomkov, \emph{Motivic polynomiality and elliptic Hall operators for plane branches}, arXiv:2612.10126.
 \bibitem{OY} A. Oblomkov, Z. Yun, \emph{The cohomology ring of certain compactified Jacobians}, arXiv:1710.05391.
 \bibitem{Yun} Z. Yun, \emph{Perverse filtration on the cohomology of affine Springer fibers}, arXiv:2606.01507.
