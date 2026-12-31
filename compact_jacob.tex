@@ -32,6 +32,8 @@ DAHA superpolynomial, in every power of the third variable. We show that the fla
 modules by Jordan type, so that the conjecture of \cite{CP1,CP2} becomes the hook part of one identity between $F_R$ and that count; we verify
 this identity in all its components on seven curves, and we prove it, and with it the conjecture of \cite{CP1,CP2} for $R$, assuming purity
 by level, a compatibility of the Springer action with tautological classes, and two explicit identities between polynomials.
+For the branches with multiplicity sequence $(4,2,\dots,2)$ we prove, without a paving, that the tautological ring is $\M(R)$, by degenerating
+the curve to the cusp in the square of the plane and comparing the cells of the special fibre with the lower bound.
 For seventeen torus knots, where purity is known, we find that the cohomology rings are $\M(R)$ and $\Mfl(R)$ and that their second grading
 is the grading by level; this suggests that our rings are models for the rational $q,t$-Catalan numbers and for rational parking
 functions. Finally we describe a symplectic form on the relative compactified Jacobian over a canonical slice and the Milnor
@@ -97,6 +99,11 @@ known: for seventeen pairs $(n,m)$ the cohomology rings of $\Jb(R)$ and $\Fl(R)$
 compactified Jacobian over a canonical slice, which is symplectic (Theorems~\ref{thm:S}, \ref{thm:Q0}), and compares it with $\M(R)$; a
 flagged version $L(R)$ of $Q_0$ carries the blow-up exactly as $\Mfl(R)$ does (Corollary~\ref{cor:Lblowup}), and on the step to the blow-up
 the two sides differ only in a few constants (Section~\ref{sec:Lflag}).
+Section~\ref{sec:squeeze} proves the converse of Theorem~\ref{thm:L} on tautological classes, $T(R)\cong\M(R)$, for the branches with
+multiplicity sequence $(4,2^K)$ (Theorem~\ref{thm:squeeze}), with no paving of $\Jb(R)$ and no purity: the curve degenerates to the cusp
+$\C[[t^4,t^6]]$, whose module space has cells counted by a piece of $\M(R)$, and Theorem~\ref{thm:L} and these cells squeeze the
+relations from both sides; the two top degrees are controlled by punctual Hilbert schemes of at most three points. The statement was known
+from a paving; the point is the method, and Remark~\ref{rem:squeezeOther} says how far it goes in other towers.
 Section~\ref{sec:genus2} is of a different kind: it collects observations, found by computer, on knots obtained from a deformed branch by
 enclosing only some of its singular points in a sphere, on the rings of sequences which are not multiplicity sequences of branches, and
 on the genus-two algebra of Arthamonov and Shakirov \cite{AS1,AS2}, and it ends with a question: is the number of Puiseux pairs a genus?
@@ -1486,6 +1493,171 @@ leaving out singular points as further curves on the same surface. We state this
 beyond two pairs: the construction of \cite{AS1,AS2} is special to genus two and to rank one, and its authors state the case of higher
 genus as open.
 
+\section{Relations from a limit}\label{sec:squeeze}
+% Record: report 48.251 Add. 17-19 (plan, squeeze, window, referee iwlimit/REFEREE_add18.md); IWTG.md (Prop. D, Lemma 2.2, Prop. 4.2);
+% 48.248 Add. 8 (strings for the head (4)); check script compact_jacob/checks/squeeze_algebra.sage. The form below uses the member R itself
+% in the squeeze (no member far up the tower and no limit ideal), which the string formula at R allows.
+Theorem~\ref{thm:L} says that every relation between the tautological classes holds in $\M(R)$. The converse, that every relation of $\M(R)$
+holds in $H^*(\Jb(R))$, is the statement $T(R)\cong\M(R)$; it is weaker than Conjecture~\ref{conj:M}, since it says nothing about classes
+that are not tautological. In this section we prove it for one infinite family of curves without using a paving of $\Jb(R)$ or purity.
+The idea is a squeeze. The curve degenerates to a simpler ring $R_\infty$, which is not a branch but whose module space has cells that can
+be listed; every relation that holds on the special fibre holds on $\Jb(R)$. The cells bound the number of independent tautological classes
+on the special fibre from above, Theorem~\ref{thm:L} bounds it from below, and the two bounds agree except in the top two degrees. These
+two degrees are controlled by the modules close to $R$, which are points of punctual Hilbert schemes of at most three points.
+
+The family is that of the branches with multiplicity sequence $(4,2^K)$, $K\ge2$, that is with Puiseux characteristic $(4;6,2K+3)$, for
+example $\C[[t^4,t^6+t^{2K+3}]]$; $\delta=6+K$. In the language of Section~\ref{sec:beyond} they form a tower that adds one double point at
+each step, and the ring $R_\infty$ is the cusp $\C[[s^2,s^3]]$ in $s=t^2$, over which $\OO$ is free of rank two.
+\begin{theorem}\label{thm:squeeze}Let $R$ be a plane branch with multiplicity sequence $(4,2^K)$, $K\ge2$. Then the relations between the
+classes $p_k$ in $H^*(\Jb(R))$ are exactly $I(R)$; that is, $T(R)\cong\M(R)$ as graded rings.\end{theorem}
+\status{proof written for this draft from our notes; an earlier, longer form of the argument (through a member far up the tower and the
+intersection of the ideals $I$ of the tower) was read once by an automated referee, which found it correct; the form below is not refereed.
+Inputs: Theorem~\ref{thm:L}, the computation of $\M(4)$ in Lemma~\ref{lem:ring42}(c) (exact, by computer), and the argument of
+\cite[Theorem 6.4]{Hu}. The statement itself is not new: these curves are paved by affine spaces \cite{Pi} (see \cite[Theorem 6.10]{GMO}),
+so their cohomology is even, and with the count identity for multiplicity $4$ (Remark~\ref{rem:hyp}(3)) Theorem~\ref{thm:cond}(a) gives
+$H^*(\Jb(R))=T(R)\cong\M(R)$. What is new is that the proof needs no paving of $\Jb(R)$.}
+
+\subsection{Spaces of modules over subrings of $\OO$}
+Let $A\subset\OO$ be a closed subalgebra containing $x=t^n$; it need not be a branch. For $l\ge0$ let $Z_l(A)$ be the variety of $A$-submodules
+$M\subset\OO$ with $\dim\OO/M=l$ (such an $M$ contains $x^l\OO$, so $Z_l(A)$ is closed in a Grassmannian of $\OO/x^l\OO$ and projective), $X_l(A)\subset
+Z_l(A)$ the open subset of modules containing a unit, and $Y_l(A)\subset X_l(A)$ the closed subset of modules containing $1$. Multiplication by
+$t$ embeds $Z_{l-1}(A)$ in $Z_l(A)$ as the closed complement of $X_l(A)$. On $Z_l(A)$ let $p_k$ be the power sums of the Chern roots of $\OO/M$,
+and let $J(Z)\subset\Q[p]=\Q[p_1,p_2,\dots]$ be the kernel of $\Q[p]\to H^*(Z)$. For a branch $R$, $Z_\delta(R)=\Jb(R)$ with its classes $p_k$, and
+$Z_l(R)$, $X_l(R)$ are the sets of modules of level at most $l$, resp.\ exactly $l$, of Section~\ref{sec:L}, after multiplication by $t^{\delta-l}$
+(which changes $\OO/M$ by a trivial bundle and so does not change the $p_k$).
+
+\begin{lemma}[degeneration]\label{lem:degen}Let $R=\C[[x,y]]$ be a branch with $x=t^n$ and $y=t^\beta(1+\dots)$, $n\nmid\beta$, and
+$R_0=\C[[t^n,t^\beta]]$. Then $J(Z_l(R_0))\subset J(Z_l(R))$ for every $l$, and $\dim Z_l(R)\le\dim Z_l(R_0)$.\end{lemma}
+\begin{proof}For $e\in\C$ put $y_e(t)=e^{-\beta}y(et)$ ($e\ne0$) and $y_0=t^\beta$; the coefficients of $y_e$ are polynomials in $e$. Let
+$\mathcal Z\subset Z_l(\C[[x]])\times\mathbb A^1$ be the closed subvariety of pairs $(M,e)$ with $y_eM\subset M$; the projection $\pi:\mathcal Z\to\mathbb A^1$ is
+proper, its fibre over $0$ is $Z_l(R_0)$ and its fibre over $1$ is $Z_l(R)$. The substitution $\varphi_\lambda:t\mapsto\lambda t$ satisfies
+$\varphi_\lambda(y_e)=\lambda^\beta y_{\lambda e}$, so $\lambda\cdot(M,e)=(\varphi_\lambda M,\lambda e)$ is an action of $\C^*$ on $\mathcal Z$ lifting the scaling
+of $\mathbb A^1$. The bundle $\OO/M$ and its classes $p_k$ live on $Z_l(\C[[x]])\times\mathbb A^1$, so it suffices that the restriction
+$H^*(\mathcal Z)\to H^*(\pi^{-1}(0))$ is an isomorphism: then a relation on $\pi^{-1}(0)$ holds on $\mathcal Z$, hence on $\pi^{-1}(1)$. Let
+$\mathcal G=R\pi_*\Q$, a constructible complex on $\mathbb A^1$ with $\mathcal G_0=H^*(\pi^{-1}(0))$ (proper base change). By the action its cohomology
+sheaves are locally constant on $\C^*$. For a small disc $D$ around $0$, $H^*(D,\mathcal G)=\mathcal G_0$; and $\mathbb A^1=D\cup(\mathbb A^1\setminus
+\bar D')$ for a smaller disc $D'$, where on the second set and on the annulus $D\setminus\bar D'$ the cohomology sheaves are local systems and the
+second set retracts onto the annulus; by Mayer--Vietoris $H^*(\mathbb A^1,\mathcal G)=H^*(D,\mathcal G)$. Finally the dimension of the fibres of
+the proper map $\pi$ is upper semicontinuous, and all fibres over $\C^*$ are isomorphic to $Z_l(R)$.\end{proof}
+
+\begin{lemma}[levels and modules above $R$]\label{lem:levelsY}For $A$ as above and every $l$, $H_c^k(X_l(A))\cong H^{k-2l}(Y_l(A))$.\end{lemma}
+\begin{proof}Let $N\ge nl$, so that every $M\in X_l(A)$ contains $t^N\OO$, and let $G=(1+t\OO)/(1+t^N\OO)$, an affine space of dimension $N-1$. Put
+$W=\{(u,M)\in G\times X_l(A):u\in M\}$. Since $M$ contains a unit, $M+t\OO=\OO$, so the fibre of $W\to X_l(A)$ over $M$ is an affine space of dimension
+$N-1-\dim t\OO/(M\cap t\OO)=N-1-l$, cut out by linear equations of constant rank; so $W$ is an affine bundle over $X_l(A)$. On the other hand
+$(u,M)\mapsto(u,u^{-1}M)$ is an isomorphism $W\cong G\times Y_l(A)$. Comparing compactly supported cohomology, and using that $Y_l(A)$ is
+projective, gives the claim.\end{proof}
+
+\subsection{The special fibre}
+From now on $n=4$, $s=t^2$, $R_\infty=\C[[t^4,t^6]]=\C[[s^2,s^3]]$, and $\OO=\C[[s]]\oplus t\,\C[[s]]$. For $c\ge0$ let $\Phi_c$ be the variety of
+$R_\infty$-submodules $M\subset\C[[s]]^2$ with $\C[[s]]M=\C[[s]]^2$ and $\dim\C[[s]]^2/M=c$.
+\begin{lemma}\label{lem:Phi2}(a) $\Phi_0$ is a point, $\Phi_1$ is an $\mathbb A^2$-bundle over $\mathbb P^1$, $\Phi_2\cong\mathbb A^4$, and $\Phi_c=\emptyset$ for $c\ge3$.
+(b) $X_l(R_\infty)$ is the disjoint union of locally closed pieces $P_{l,j}\cong\mathbb A^j\times\Phi_{l-j}$, $0\le j\le l$, and the union of the
+pieces with $j\ge j_0$ is closed.
+(c) Let $(w_f,c_f)$ run over the four pairs $(0,0),(2,1),(3,1),(4,2)$. For every $L$ and $w\le L$,
+\[\dim H^{2w}(Z_L(R_\infty))\le\#\{(j,f):\ j\ge0,\ j+w_f=w\},\]
+and $\dim Z_L(R_\infty)\le L+2$.\end{lemma}
+\begin{proof}(a) $R_\infty$ contains $s^2\C[[s]]$, so $M\supset s^2\C[[s]]M=s^2\C[[s]]^2$, and every subspace $H$ of $V=\C[[s]]^2/s^2\C[[s]]^2=\C^4$ gives an
+$R_\infty$-module; the condition $\C[[s]]M=\C[[s]]^2$ is $H+sV=V$. So $c\le2$; for $c=1$, $H\mapsto H\cap sV$ maps $\Phi_1$ onto $\mathbb P(sV)=\mathbb P^1$
+with fibre the hyperplanes of $V/(H\cap sV)$ not containing $sV/(H\cap sV)$, an $\mathbb A^2$; for $c=2$, $H$ is a complement of $sV$, a graph of a
+linear map $V/sV\to sV$.
+(b) For $M\in X_l(R_\infty)$ the lattice $L=\C[[s]]M=M+sM$ contains a unit and has some colength $j$. Such a lattice is
+$L=\C[[s]](1+tb)\oplus s^j\C[[s]]\,t$ with a unique $b\in\C[[s]]/s^j$, so these lattices form an $\mathbb A^j$, and the $\C[[s]]$-linear isomorphism
+$g_b:\C[[s]]^2\to L$, $(\alpha,\beta)\mapsto\alpha(1+tb)+\beta s^jt$, depends algebraically on $b$; $M\mapsto(b,g_b^{-1}M)$ identifies the piece with
+$\mathbb A^j\times\Phi_{l-j}$. The colength of $M+sM$ is upper semicontinuous, which gives the closedness.
+(c) $Z_L(R_\infty)$ is the disjoint union of the $t^{L-l}X_l(R_\infty)$, $l\le L$, ordered so that the unions are closed, and each of these is
+filtered by (b). So $\dim H^{2w}(Z_L)$ is at most the sum of the $\dim H_c^{2w}$ of the pieces. By (a), $H_c^*(\mathbb A^j\times\Phi_c)$ has one class in
+each of the degrees $2(j+w_f)$ with $c_f=c$; and the condition $j+c_f\le L$ is automatic when $j+w_f=w\le L$, because $c_f\le w_f$. The dimension
+bound is $\max_f(w_f-c_f)=2$.\end{proof}
+
+\subsection{The ring}
+Pair $\Q[p_1,p_2,p_3]$ with $\Q[\pi_1,\pi_2,\pi_3]$ by $\langle p^a,\pi^b\rangle=a!\,\delta_{ab}$ (multi-indices, $a!=\prod a_i!$); in each degree
+(degree $\sum ka_k$) this is perfect, and $\langle\partial f/\partial p_1,g\rangle=\langle f,\pi_1g\rangle$. For an ideal $I$ let $I^\perp$ be its
+orthogonal; then $\dim(\Q[p]/I)_d=\dim(I^\perp)_d$. Put $h=\pi_1\pi_3-\pi_2^2$, $g=\pi_1^2\pi_3-2\pi_1\pi_2^2$ and
+\[V_4=\bigl\langle\pi_1^i\ (i\le6),\ \pi_1^i\pi_2\ (i\le3),\ \pi_3,\ h,\ g\bigr\rangle .\]
+\begin{lemma}\label{lem:ring42}Let $I_K=I(4,2^K)\cap\Q[p_1,p_2,p_3]$, so that $I(4,2^K)=I_K+(p_4,p_5,\dots)$.
+(a) $f\in I_K$ if and only if $\partial^jf/\partial p_1^j\in I_0$ for $0\le j\le K$.
+(b) $I_K^\perp=\sum_{j=0}^K\pi_1^j\,I_0^\perp$.
+(c) $I_0^\perp=V_4$.
+(d) For $K\ge1$, $\dim\M(4,2^K)_d$ is $1,1,2,3$ for $d=0,1,2,3$, $4$ for $4\le d\le K+4$, $3$ for $d=K+5$, $1$ for $d=K+6$, and $0$ beyond. In
+particular, for $d\le\delta-2=K+4$, $\dim\M(4,2^K)_d=\#\{(j,f):\ j+w_f=d\}$ with the pairs of Lemma~\ref{lem:Phi2}(c).\end{lemma}
+\status{(a), (b), (d): by hand, below. (c): computed exactly from Definition~\ref{def:rings} (the kernel of $g\mapsto g(E)\Delta$ in each degree, and
+its orthogonal); (d) was checked in the same way from the definition for $K=2,3,4,5$.}
+\begin{proof}(a) Write $\Delta=\Delta_1\Delta''$ with $\Delta_1$ the Vandermonde of the first block and $\Delta''=\prod_{i=2}^{K+1}(x^{(i)}_1-x^{(i)}_2)$, and
+$E_k=E_k^{(1)}+E_k''$ accordingly. $E_1''$ is a derivation, and with $u_i=y^{(i)}_1-y^{(i)}_2$ one has $E_1''(x^{(i)}_1-x^{(i)}_2)=u_i$, $E_1''u_i=0$; so
+$E_1''^j\Delta''=j!\,\sigma_j$, where $\sigma_j$ is the sum over the $j$-element sets $S$ of blocks of $\prod_{i\in S}u_i\prod_{i\notin S}(x^{(i)}_1-x^{(i)}_2)$.
+Each variable of the blocks $\ge2$ occurs in these polynomials with degree at most one, so $E_k''$ kills them for $k\ge2$. Hence, by Taylor's
+formula in the first variable,
+\[f(E)\Delta=\sum_{j=0}^K\Bigl(\frac{\partial^jf}{\partial p_1^j}\Bigr)(E^{(1)})\Delta_1\cdot\sigma_j .\]
+The $\sigma_j$, $0\le j\le K$, are non-zero polynomials of different degrees in variables not occurring in the first factors, so the sum vanishes
+if and only if every term does.
+(b) follows from (a) and $\langle\partial^jf/\partial p_1^j,g\rangle=\langle f,\pi_1^jg\rangle$.
+(d) By (b) and (c), the dual of $\M(4,2^K)$ is $W_K=\sum_{j\le K}\pi_1^jV_4$, contained in $W_\infty=\Q[\pi_1]V_4$. Since $g=2\pi_1h-\pi_1^2\pi_3$, $W_\infty$ has
+the basis $\pi_1^j\cdot\{1,\pi_2,\pi_3,h\}$, $j\ge0$, of degrees $j+\{0,2,3,4\}$; so $\dim(W_\infty)_d=\#\{(j,f):j+w_f=d\}$. In degree $d\le K+4$
+every basis element of $W_\infty$ lies in $W_K$: $\pi_1^d=\pi_1^{d-i}\pi_1^i$ with $i=\min(d,6)$; $\pi_1^{d-2}\pi_2=\pi_1^{d-2-i}\pi_1^i\pi_2$ with
+$i=\min(d-2,3)$; $\pi_1^{d-4}h$ with $d-4\le K$; and $\pi_1^{d-3}\pi_3$ is $\pi_1^{d-3}\pi_3\in\pi_1^{d-3}V_4$ for $d\le K+3$, while for $d=K+4$ it is
+$2\pi_1^Kh-\pi_1^{K-1}g$, a combination of elements of $W_K$ (here $K\ge1$). So $(W_K)_d=(W_\infty)_d$ for $d\le K+4$. In degree $K+5$, $W_K$ is
+spanned by $\pi_1^{K+5}$, $\pi_1^{K+3}\pi_2$, $\pi_1^Kg$ (the elements $\pi_1^jv$, $v\in V_4$ of degree $\ge5$), and in degree $K+6$ by
+$\pi_1^{K+6}$.\end{proof}
+
+\subsection{The top degrees}
+\begin{lemma}\label{lem:top}Let $R$ be a plane branch of multiplicity $n$ and $i\le\min(n,3)$. Then $Y_{\delta-i}(R)$, the variety of
+$R$-modules $N$ with $R\subset N\subset\OO$ and $\dim N/R=i$, is homeomorphic to a closed subset of the punctual Hilbert scheme
+$\mathrm{Hilb}^i_0(\C^2)$; so $H^{2(i-1)}(Y_{\delta-i}(R))$ has dimension at most $1$ and $H^k(Y_{\delta-i}(R))=0$ for $k>2(i-1)$.\end{lemma}
+\begin{proof}$R$ is Gorenstein. For $N$ as in the statement put $N^\vee=(R:N)=\{r\in R:rN\subset R\}$, an ideal of $R$ containing the conductor
+$(R:\OO)$. Applying $\operatorname{Hom}_R(-,R)$ to $0\to R\to N\to N/R\to0$ gives $R/N^\vee\cong\operatorname{Ext}^1_R(N/R,R)$, whose length is that of $N/R$;
+this is the argument of \cite[Theorem 6.4]{Hu} (there for $N=\OO$; it uses only that $N$ is torsion free and $R$ Gorenstein). So
+$\dim R/N^\vee=i$. If $N_1^\vee=N_2^\vee$, then $(N_1+N_2)^\vee=N_1^\vee\cap N_2^\vee=N_1^\vee$, so $N_1+N_2$ has the same colength over $R$ as $N_1$
+and $N_2$, and $N_1=N_1+N_2=N_2$. The map $N\mapsto N^\vee/(R:\OO)$ is the kernel of a family of linear maps of constant rank, hence a morphism to a
+Grassmannian of $R/(R:\OO)$; being injective on a projective variety, it is a homeomorphism onto its closed image. The ideals of colength $i\le n$
+in $R=\C[[x,y]]/(f)$ are the ideals of colength $i$ in $\C[[x,y]]$, because these contain $\mm^i\ni f$; they form $\mathrm{Hilb}^i_0(\C^2)$, which for $i\le3$
+is irreducible of dimension $i-1$: a point, the projective line of tangent directions, and for $i=3$ the closure of the curvilinear ideals, an
+$\mathbb A^1$-bundle over $\mathbb P^1$, whose closure contains the only other point $\mm^2$ (e.g.\ $(y-bx^2,x^3)\to\mm^2$ as $b\to\infty$).\end{proof}
+
+\begin{lemma}\label{lem:window}Let $R$ be a branch with multiplicity sequence $(4,2^K)$, $K\ge2$. Then $\dim H^{2(\delta-1)}(\Jb(R))\le3$,
+$\dim H^{2\delta}(\Jb(R))\le1$ and $H^{2d}(\Jb(R))=0$ for $d>\delta$.\end{lemma}
+\begin{proof}After a change of the parameter, $x=t^4$ and $y=t^6(1+\dots)$, and Lemma~\ref{lem:degen} applies with $R_0=R_\infty$; with
+Lemma~\ref{lem:Phi2}(c), $\dim X_l(R)\le\dim Z_l(R)\le l+2$. Since $\Jb(R)$ is filtered by the closed sets $Z_l(R)$ with differences $X_l(R)$,
+$\dim H^{2d}(\Jb(R))\le\sum_l\dim H_c^{2d}(X_l(R))$, and $H_c^{2d}(X_l(R))=H^{2(d-l)}(Y_l(R))$ by Lemma~\ref{lem:levelsY}. This vanishes unless
+$d-2\le l\le d$, and $l\le\delta$. For $d=\delta-1$ the three terms are $H^4(Y_{\delta-3})$, $H^2(Y_{\delta-2})$, $H^0(Y_{\delta-1})$, each of dimension
+at most $1$ by Lemma~\ref{lem:top}; for $d=\delta$ they are $H^4(Y_{\delta-2})=H^2(Y_{\delta-1})=0$ and $H^0(Y_\delta)=H^0(\{R\})$; for $d>\delta$ only
+$Y_{\delta-1}$ and $Y_\delta$ occur, in positive degree, where they have no cohomology.\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:squeeze}}
+Write $J=J(\Jb(R))$ and $I=I(R)$; by Theorem~\ref{thm:L}, $J\subset I$, so it suffices to show $\operatorname{codim}J_d\le\operatorname{codim}I_d=\dim\M(R)_d$
+in every degree $d$ (the codimension in $\Q[p]_d$). Since $T(R)_d\subset H^{2d}(\Jb(R))$, $\operatorname{codim}J_d\le\dim H^{2d}(\Jb(R))$.
+
+\emph{$d\ge\delta-1$.} By Lemma~\ref{lem:window} and Lemma~\ref{lem:ring42}(d), $\dim H^{2d}(\Jb(R))\le3,1,0=\dim\M(R)_d$ for $d=\delta-1$, $\delta$, $>\delta$.
+
+\emph{$d\le\delta-2$ (the squeeze).} By Lemma~\ref{lem:degen} with $l=\delta$, $J\supset J(Z_\delta(R_\infty))$. By Lemma~\ref{lem:Phi2}(c) with $L=\delta$
+and Lemma~\ref{lem:ring42}(d),
+\[\operatorname{codim}J_d\le\operatorname{codim}J(Z_\delta(R_\infty))_d\le\dim H^{2d}(Z_\delta(R_\infty))\le\#\{(j,f):j+w_f=d\}=\dim\M(R)_d .\]
+So $J_d=I_d$ in every degree.\qed
+
+\begin{remark}[what the proof shows about the special fibre]\label{rem:squeezeLimit}The chain of inequalities is a chain of equalities: in degrees
+$d\le\delta-2$ the tautological classes on the module space of the cusp $R_\infty$ are independent exactly up to the relations of $\M(R)$, and
+$H^{2d}(Z_\delta(R_\infty))$ is spanned by them. In the notation of Section~\ref{sec:beyond} the four pairs $(w_f,c_f)$ are the bidegrees of the
+\emph{floor} of the tower $(4,2^K)$: the classes $1,p_2,p_3$ and one class of degree four, which are not multiples of $p_1$; the special fibre
+realises the floor as the cells of the space $\Phi$ of rank-two modules over the cusp, and the powers of $p_1$ as the affine spaces $\mathbb A^j$ of
+lattices. The top degrees $\delta-1,\delta$ are not seen by the special fibre: there the modules close to $R$ carry the classes.\end{remark}
+
+\begin{remark}[other towers]\label{rem:squeezeOther}The same argument applies to the two-strand cables of any branch $B$ in place of the cusp,
+with the space $\Phi$ of rank-two $B$-modules generating $\C[[s]]^2$. It needs three inputs: a paving of $\Phi$ whose cells are counted by the
+floor (for $B=\C[[s^2,s^5]],\C[[s^3,s^4]],\C[[s^3,s^5]]$ this holds in point counts over finite fields in our notes); the string form of
+$\M(R)$ below a window of top degrees whose length does not depend on the member of the tower (in our notes, from the stored rings); and a bound
+for the Betti numbers of the modules close to $R$ in that window. When $B$ itself has two Puiseux pairs the degeneration of
+Lemma~\ref{lem:degen} is no longer the right one (it degenerates $R$ to the four-strand ring $\C[[t^n,t^\beta]]$), and the two-strand special fibre is
+reached only for generic analytic types. For $B$ with semigroup $\langle4,6,17\rangle$, whose cables have Puiseux characteristics
+$(8;12,22,23+2j)$ and for which purity is open, our notes pave $\Phi$ by $961$ affine pieces through the hull of a module over the ring of the
+first Puiseux pair of $B$ and the Jordan type of one operator on it, using \cite[Theorem 5.10]{Ob} (read once by an automated referee); the
+window there is the top $20$ degrees and needs the modules $N\supset R$ with $\dim N/R\le41$; counted for $\dim N/R\le11$ only, they
+would close it from $(8;12,22,33)$ on, and they cannot close it for the first five members.\end{remark}
+\status{Remark~\ref{rem:squeezeOther} summarises unpublished computations and arguments; none of it is used elsewhere.}
+
+\begin{remark}[relation with the conjecture]\label{rem:squeezeTG}Given $T(R)\cong\M(R)$, Conjecture~\ref{conj:M} for $\Jb(R)$ says only that
+$H^*(\Jb(R))$ is spanned by tautological classes, and with the count identity this is equivalent to $H^{\rm odd}(\Jb(R))=0$ (Remark~\ref{rem:hyp}(2)).
+So Theorem~\ref{thm:squeeze} settles the tautological half of Conjecture~\ref{conj:M} for its family without purity, and it says nothing about
+classes that are not tautological.\end{remark}
+
 \section{What is open}\label{sec:open}
 \paragraph{Purity.} The first hypothesis of Theorem~\ref{thm:cond} is the conjecture that $\Jb(R)$ and $\Fl(R)$ have no odd cohomology. Outside the
 equivalued case \cite{GKM} we know of no argument that does not construct a paving for the particular curve. Three remarks on where the
@@ -1500,6 +1672,11 @@ $X_l(R)\setminus X_l(R')$. For multiplicity $2$ and $3$ the complement is an ite
 (3) From multiplicity $4$ on, the pieces of a level set by the Jordan type of $y$ on $M/xM$ do \emph{not} have even, pure cohomology in
 general: for $\C[[t^4,t^6+t^7]]$, level $3$, the piece of type $(2,2)$ has $q^5-q^4$ points. So the odd classes of the pieces cancel only in the
 whole level set, and Conjecture~\ref{conj:char} cannot be proved stratum by stratum.
+
+\paragraph{Relations from limits.} Theorem~\ref{thm:squeeze} is proved for one tower. For the two-strand cables of other branches $B$ the
+argument needs a paving of the space of rank-two $B$-modules counted by the floor, the string form of $\M(R)$, and the Betti numbers of the
+modules close to $R$ in a window of top degrees (Remark~\ref{rem:squeezeOther}); when $B$ has two Puiseux pairs it needs in addition a
+degeneration that reaches every analytic type. Towers that add points of multiplicity three or more have a window that grows along the tower.
 
 \paragraph{The count identity.} $\dim\M(R)=\chi(\Jb(R))$ asks for the dimension of the space spanned by the polynomials $g(E)\Delta$, where
 $\Delta$ is a product of $r$ Vandermonde determinants. For one block the answer is the Catalan number of \cite{Ha}. In a dual form (from our
@@ -1567,13 +1744,16 @@ proofs have not been checked by a mathematician are marked as such.
 \bibitem{GMV} E. Gorsky, M. Mazin, M. Vazirani, \emph{Affine permutations and rational slope parking functions}, Trans. Amer. Math. Soc. 368 (2016), 8403--8445; arXiv:1403.0303.
 \bibitem{Ha} M. Haiman, \emph{Vanishing theorems and character formulas for the Hilbert scheme of points in the plane}, Invent. Math. 149 (2002), no. 2, 371--407; arXiv:math/0201148.
 \bibitem{Hay} K. Hayden, \emph{Quasipositive links and Stein surfaces}, Geom. Topol. 25 (2021), 1441--1477; arXiv:1703.10150.
+\bibitem{GMO} E. Gorsky, M. Mazin, A. Oblomkov, \emph{Generic curves and non-coprime Catalans}, arXiv:2210.12569.
 \bibitem{Hi} T. Hikita, \emph{Affine Springer fibers of type $A$ and combinatorics of diagonal coinvariants}, Adv. Math. 263 (2014), 88--122; arXiv:1203.5878.
+\bibitem{Hu} C. Huneke, \emph{Hyman Bass and ubiquity: Gorenstein rings}, in: Algebra, $K$-theory, groups, and education, Contemp. Math. 243, Amer. Math. Soc., 1999, 55--78; arXiv:math/0209199.
 \bibitem{Ka} T. K\'alm\'an, \emph{Meridian twisting of closed braids and the Homfly polynomial}, Math. Proc. Cambridge Philos. Soc. 146 (2009), no. 3, 649--660; arXiv:0803.0103.
 \bibitem{Ki} O. Kivinen, \emph{Opposite filtrations on the parabolic compactified Jacobian}, arXiv:2611.26789.
 \bibitem{KO} N. G. Kruzhilin, S. Yu. Orevkov, \emph{Plane algebraic curves in fancy balls}, Izv. Math. 85 (2021), no. 3, 407--420; arXiv:2007.00098.
 \bibitem{Mac} I. G. Macdonald, \emph{Symmetric functions and Hall polynomials}, 2nd ed., Clarendon Press, Oxford University Press, 1995.
 \bibitem{Ob} A. Oblomkov, \emph{Motivic polynomiality and elliptic Hall operators for plane branches}, arXiv:2612.10126.
 \bibitem{OY} A. Oblomkov, Z. Yun, \emph{The cohomology ring of certain compactified Jacobians}, arXiv:1710.05391.
+\bibitem{Pi} J. Piontkowski, \emph{Topology of the compactified Jacobians of singular curves}, Math. Z. 255 (2007), 195--226.
 \bibitem{Yun} Z. Yun, \emph{Perverse filtration on the cohomology of affine Springer fibers}, arXiv:2606.01507.
 \bibitem{Zh} Y. Zhao, \emph{Stable maps, multiplicities, and compactified Jacobians}, arXiv:2604.05659.
 \end{thebibliography}
