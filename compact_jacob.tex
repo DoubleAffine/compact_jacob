@@ -38,11 +38,16 @@ For seventeen torus knots, where purity is known, we find that the cohomology ri
 is the grading by level; this suggests that our rings are models for the rational $q,t$-Catalan numbers and for rational parking
 functions. Finally we describe a symplectic form on the relative compactified Jacobian over a canonical slice and the Milnor
 algebra $Q_0$ of a Hamiltonian on it, and compare $Q_0$ with $\M(R)$: after passing to graded rings the two are isomorphic for the
-torus knots and the simplest cables that we computed, and not isomorphic for other cables. A last section collects observations on
+torus knots and the simplest cables that we computed, and not isomorphic for other cables. One section collects observations on
 knots which are not links of singularities: for two sequences that are not multiplicity sequences of branches the same rings give
 the polynomials attached by Cherednik to two hyperbolic pretzel knots, one of which we realise as the boundary of a piece of a curve
 with two singular points; and, at $a=-t^2$ and in the cases computed, changing either Puiseux pair of a cable is a Dehn twist of a
-handle on a surface of genus two.
+handle on a surface of genus two. The last section relates $F_R$ to the braid traced by the roots of the equation of $R$: for twenty-five
+knots the character at $t=q$ is the class function of the braid in the Hecke algebra, in every Schur component; for thirteen of them we
+check by direct enumeration that its coefficients in the basis of modified Hall--Littlewood functions are the numbers of chains of flags
+along the braid which are closed by a unipotent matrix of given Jordan type; and for fourteen torus knots the level of a class of $\M(R)$
+is half the excess of weight over degree on a variety of Galashin and Lam. We propose $\Mfl(R)$ as the weight-graded equivariant homology of the variety that Trinh
+attaches to the braid, a flag form of the local $P=W$ conjecture for plane curve singularities.
 \end{abstract}
 
 {\small\setcounter{tocdepth}{2}\tableofcontents}
@@ -99,14 +104,20 @@ known: for seventeen pairs $(n,m)$ the cohomology rings of $\Jb(R)$ and $\Fl(R)$
 compactified Jacobian over a canonical slice, which is symplectic (Theorems~\ref{thm:S}, \ref{thm:Q0}), and compares it with $\M(R)$; a
 flagged version $L(R)$ of $Q_0$ carries the blow-up exactly as $\Mfl(R)$ does (Corollary~\ref{cor:Lblowup}), and on the step to the blow-up
 the two sides differ only in a few constants (Section~\ref{sec:Lflag}).
+Section~\ref{sec:genus2} is of a different kind: it collects observations, found by computer, on knots obtained from a deformed branch by
+enclosing only some of its singular points in a sphere, on the rings of sequences which are not multiplicity sequences of branches, and
+on the genus-two algebra of Arthamonov and Shakirov \cite{AS1,AS2}, and it ends with a question: is the number of Puiseux pairs a genus?
 Section~\ref{sec:squeeze} proves the converse of Theorem~\ref{thm:L} on tautological classes, $T(R)\cong\M(R)$, for the branches with
 multiplicity sequence $(4,2^K)$ (Theorem~\ref{thm:squeeze}), with no paving of $\Jb(R)$ and no purity: the curve degenerates to the cusp
 $\C[[t^4,t^6]]$, whose module space has cells counted by a piece of $\M(R)$, and Theorem~\ref{thm:L} and these cells squeeze the
 relations from both sides; the two top degrees are controlled by punctual Hilbert schemes of at most three points. The statement was known
 from a paving; the point is the method, and Remark~\ref{rem:squeezeOther} says how far it goes in other towers.
-Section~\ref{sec:genus2} is of a different kind: it collects observations, found by computer, on knots obtained from a deformed branch by
-enclosing only some of its singular points in a sphere, on the rings of sequences which are not multiplicity sequences of branches, and
-on the genus-two algebra of Arthamonov and Shakirov \cite{AS1,AS2}, and it ends with a question: is the number of Puiseux pairs a genus?
+Section~\ref{sec:braid} turns from the knot of $R$ to its braid. At $t=q$ the character $F_R$ is the class function of the braid in the
+Hecke algebra (Proposition~\ref{prop:braid}), and its coefficients in the Jordan model basis are the numbers of chains of flags along
+the braid closed by a unipotent matrix of given Jordan type (Proposition~\ref{prop:chains}, by direct enumeration on thirteen knots); for torus knots
+the level is half the excess of weight over degree on the positroid varieties of Galashin and Lam \cite{GL}
+(Proposition~\ref{prop:GL}). Conjecture~\ref{conj:braid} proposes $\Mfl(R)$ as the weight-graded equivariant homology of the variety
+which Trinh \cite{Tr} attaches to the braid: a flag form, for every branch, of the local $P=W$ conjecture of \cite{STZ,GL,Tr}.
 
 \paragraph{Status of the statements.} This is a draft, and the proofs are at different stages. A statement followed by a proof is proved
 here, but not every proof has been read by someone else: the proof of Theorem~\ref{thm:L} is transcribed from notes which have been
@@ -131,6 +142,10 @@ parabolic compactified Jacobian (our $\Fl(R)$) is opposite to the perverse filtr
 by level, and our second grading is modelled on this. Yun \cite{Yun} constructed a perverse filtration on the pure part of the cohomology
 of affine Springer fibres and showed that the top cohomology contains, as a representation of the Weyl group, a large part of the cohomology
 of certain Springer fibres; by his Proposition 4.15 the top cohomology is generated by classes of degree two. The superpolynomials of algebraic links are treated in \cite{Ch}.
+That the perverse filtration of $\Jb(R)$ should be the weight filtration of a variety attached to the link of $R$ was proposed by Shende,
+Treumann and Zaslow \cite{STZ}; for torus knots Galashin and Lam \cite{GL} proved the numerical statement for positroid varieties, and
+Trinh \cite{Tr} expressed Khovanov--Rozansky homology through the weight-graded homology of varieties attached to a braid, with an
+action of the Weyl group. Section~\ref{sec:braid} compares $\Mfl(R)$ with these.
 
 \section{The rings $\M(R)$ and $\Mfl(R)$}\label{sec:rings}
 
@@ -1506,8 +1521,8 @@ on the special fibre from above, Theorem~\ref{thm:L} bounds it from below, and t
 two degrees are controlled by the modules close to $R$, which are points of punctual Hilbert schemes of at most three points.
 
 The family is that of the branches with multiplicity sequence $(4,2^K)$, $K\ge2$, that is with Puiseux characteristic $(4;6,2K+3)$, for
-example $\C[[t^4,t^6+t^{2K+3}]]$; $\delta=6+K$. In the language of Section~\ref{sec:beyond} they form a tower that adds one double point at
-each step, and the ring $R_\infty$ is the cusp $\C[[s^2,s^3]]$ in $s=t^2$, over which $\OO$ is free of rank two.
+example $\C[[t^4,t^6+t^{2K+3}]]$; $\delta=6+K$. They are the branches $R_k$ of Section~\ref{sec:trefoil}, with $K=k+2$: a tower that adds one
+double point at the end of the sequence at each step. The ring $R_\infty$ is the cusp $\C[[s^2,s^3]]$ in $s=t^2$, over which $\OO$ is free of rank two.
 \begin{theorem}\label{thm:squeeze}Let $R$ be a plane branch with multiplicity sequence $(4,2^K)$, $K\ge2$. Then the relations between the
 classes $p_k$ in $H^*(\Jb(R))$ are exactly $I(R)$; that is, $T(R)\cong\M(R)$ as graded rings.\end{theorem}
 \status{proof written for this draft from our notes; an earlier, longer form of the argument (through a member far up the tower and the
@@ -1635,7 +1650,7 @@ So $J_d=I_d$ in every degree.\qed
 
 \begin{remark}[what the proof shows about the special fibre]\label{rem:squeezeLimit}The chain of inequalities is a chain of equalities: in degrees
 $d\le\delta-2$ the tautological classes on the module space of the cusp $R_\infty$ are independent exactly up to the relations of $\M(R)$, and
-$H^{2d}(Z_\delta(R_\infty))$ is spanned by them. In the notation of Section~\ref{sec:beyond} the four pairs $(w_f,c_f)$ are the bidegrees of the
+$H^{2d}(Z_\delta(R_\infty))$ is spanned by them. The four pairs $(w_f,c_f)$ are the bidegrees of what we call the
 \emph{floor} of the tower $(4,2^K)$: the classes $1,p_2,p_3$ and one class of degree four, which are not multiples of $p_1$; the special fibre
 realises the floor as the cells of the space $\Phi$ of rank-two modules over the cusp, and the powers of $p_1$ as the affine spaces $\mathbb A^j$ of
 lattices. The top degrees $\delta-1,\delta$ are not seen by the special fibre: there the modules close to $R$ carry the classes.\end{remark}
@@ -1657,6 +1672,173 @@ would close it from $(8;12,22,33)$ on, and they cannot close it for the first fi
 $H^*(\Jb(R))$ is spanned by tautological classes, and with the count identity this is equivalent to $H^{\rm odd}(\Jb(R))=0$ (Remark~\ref{rem:hyp}(2)).
 So Theorem~\ref{thm:squeeze} settles the tautological half of Conjecture~\ref{conj:M} for its family without purity, and it says nothing about
 classes that are not tautological.\end{remark}
+
+\section{The braid of the branch}\label{sec:braid}
+% Record: report 48.251 Add. 42-47 (Jan 1, 2027); programs in braidvar/: hecke_vs_mfl.sage (Hecke characters), chains.py, chains_run.py,
+% chains_compare.sage (direct counts), gl_check.py (torus knots against [GL]), kr_vs_mfl.py (Schroeder polynomials), rule_checks.py.
+In plain words: over a small circle around $x=0$ the $n$ roots $y_i(x)$ of the equation of $R$ trace a braid, and the knot of $R$ is its
+closure. Up to here only the knot has been used, through its superpolynomial. The braid gives more. Following it through the complete
+flags of an $n$-dimensional space one obtains chains of flags, and such a chain can be closed up by a unipotent matrix. We find that the
+number of these chains, sorted by the Jordan type of the matrix, is the character $F_R$ at $t=q$ written in the Jordan model basis: on
+the side of the curve its coefficients count the modules by the Jordan type of $y$ (Conjecture~\ref{conj:char}), on the side of the
+braid they count the chains by the Jordan type of the matrix which closes them. That the two sides should be related is not our idea. It
+is the local form of the $P=W$ conjecture: the perverse filtration on the cohomology of the compactified Jacobian should be the weight
+filtration on the cohomology of a variety attached to the link. This was proposed for plane curve singularities by Shende, Treumann and
+Zaslow \cite{STZ}, and for torus knots, in precise forms, by Galashin and Lam \cite{GL} and by Trinh \cite{Tr}. What this section adds
+is the ring $\Mfl(R)$ as an explicit candidate for the whole $S_n$-module on the side of the braid, for every branch, with evidence
+outside the hooks and outside the torus knots, and a reading of the second grading of our rings: the level should be the defect of
+purity on the side of the braid. The varieties of the braid are not pure, so nothing here bears on the hypotheses of
+Theorem~\ref{thm:cond}.
+
+\subsection{Chains of flags}
+Let $R=\C[[x,y]]/(f)$ with $f$ of degree $n$ in $y$, in the coordinates of Section~\ref{sec:rings}. Over a small circle around $x=0$ the
+$n$ roots $y_i(x)$ stay distinct, and their motion is a braid $b_R\in B_n$, defined up to conjugation, which can be written as a positive
+word; its closure is the link of $R$, and its number of letters is $|b_R|=2\delta+n-1$. For the torus knot $T(n,m)$ one can take
+$b_R=(\sigma_1\cdots\sigma_{n-1})^m$, and for $\C[[t^4,t^{2p}+t^{2p+j}]]$ with $p,j$ odd (semigroup $\langle4,2p,4p+j\rangle$)
+$b_R=(\sigma_2\sigma_1\sigma_3\sigma_2)^p\,\sigma_1^{\,2p+j}$: the braid $\sigma_1^p$ of $T(2,p)$ with each strand doubled, and $2p+j$ further
+half twists of one pair.
+
+Let $\F$ be a field with $q$ elements and $b=\sigma_{i_1}\cdots\sigma_{i_l}$ a positive word in $B_n$. For $u\in SL_n(\F)$, a \emph{chain
+along $b$ closed by $u$} is a sequence of complete flags $F_0,\dots,F_l$ of $\F^n$ in which $F_{k-1}$ and $F_k$ have the same subspaces
+except in dimension $i_k$, where they differ, and $F_l=uF_0$. For a partition $\kappa$ of $n$ let $N_\kappa(b;q)$ be the number of pairs
+$(u;F_0,\dots,F_l)$ of a unipotent $u\in SL_n(\F)$ of Jordan type $\kappa$ and a chain along $b$ closed by $u$, divided by the order of the
+group, and put
+\[N_\kappa(b;q)=\frac{\#\{(u;F_0,\dots,F_l)\}}{|SL_n(\F)|},\qquad\Theta_b(z;q)=\sum_{\kappa\vdash n}N_\kappa(b;q)\,\Ht_\kappa(z;q).\]
+By the defining property of $\Ht_\kappa$ (Section~\ref{sec:super}), $\langle\Theta_b,h_\alpha\rangle$ is the number of triples of a unipotent
+$u$, a chain closed by $u$ and a partial flag of type $\alpha$ stable under $u$, divided by $|SL_n(\F)|$. The pairs ($u$, chain) are the points
+of the variety $\mathcal U(b)$ of \cite{Tr}, and the triples with a complete flag those of his variety $Z(b)$, which for the trivial braid is
+the Steinberg variety.
+
+\begin{proposition}[verified by direct count]\label{prop:chains}$F_R(z;q,q)=\Theta_{b_R}(z;q)$; that is, the coefficient of $\Ht_\kappa(z;q)$ in
+the character of $\Mfl(R)$ at $t=q$ is $N_\kappa(b_R;q)$ for every partition $\kappa$ of $n$, in the following $36$ cases: the sequences
+$(2)$, $(2,2)$, $(2,2,2)$ for $q=2,3,5,7$; $(3)$, $(3,2)$, $(3,3)$, $(3,3,3)$ for $q=2,3,5$; and $(4)$, $(4,3)$, $(4,2)$, $(4,2,2)$,
+$(4,2,2,2)$, $(4,4,2,2)$ for $q=2,3$.\end{proposition}
+\status{The chains were counted directly, by products of the adjacency matrices of the flags of $\F^n$, exactly. $F_R$ as in
+Proposition~\ref{prop:A}, expanded in the basis $\Ht_\kappa$ as in Table~\ref{tab:J}. Example: for $(4,2,2)$, the branch
+$\langle4,6,13\rangle$ with its $19$ crossings, and $q=2$ the numbers $N_\kappa$ for $\kappa=(1^4),(2,1,1),(2,2),(3,1),(4)$ are
+$21$, $2488$, $5312$, $31744$, $65536$, the values at $q=t=2$ of the five coefficients of Table~\ref{tab:J}. For the sequence $(4,2)$ the
+braid is that of the cable $\mathrm{Cab}(11,2)T(3,2)$.}
+
+So where Conjecture~\ref{conj:char} is verified, two enumerations of different objects agree: for $T(3,4)$, $T(3,5)$ at $q=3,5$ and for
+$T(4,5)$, $T(4,7)$, $\langle4,6,13\rangle$, $\langle4,6,15\rangle$ at $q=3$,
+\[\sum_{l}q^{\,l}\ \#\bigl\{M\in X_l(R)(\F):\ y\text{ has Jordan type }\kappa\text{ on }M/xM\bigr\}=N_\kappa(b_R;q)\qquad\text{for every }\kappa\vdash n .\]
+On the left are modules over the ring of the curve, counted with $q^{\mathrm{level}}$; on the right chains of flags along the braid, counted
+per element of the group. The Jordan type of $y$ on $M/xM$ corresponds to the Jordan type of the matrix which closes the chain.
+
+\subsection{The character of the braid}
+The numbers $N_\kappa$ are values of polynomials in $q$ given by the Hecke algebra. Let $H_n(q)$ be the Iwahori--Hecke algebra of $S_n$ with
+generators $T_1,\dots,T_{n-1}$, $(T_i-q)(T_i+1)=0$, let $\chi^\lambda_q$, $\lambda\vdash n$, be its irreducible characters and $T_b$ the image of
+a braid $b$. Let $\varepsilon$ be the sign character, $V$ the reflection representation of $S_n$, and $[\mathrm{Sym}\,V]_q=\sum_iq^i\,\mathrm{Sym}^iV$. Put
+\[\langle b\rangle^0_q=(-1)^{|b|}\sum_{\lambda\vdash n}\chi^\lambda_q(T_b)\ \varepsilon\,\chi^\lambda\,[\mathrm{Sym}\,V]_q,\qquad
+\mathrm{Frob}\,\langle b\rangle^0_q=(-1)^{|b|}(1-q)\ \omega\sum_{\lambda\vdash n}\chi^\lambda_q(T_b)\,s_\lambda\Bigl[\frac X{1-q}\Bigr],\]
+a class function of $b$ with values in the representations of $S_n$ with coefficients in $\Z[[q]]$; the bracket on the right is the
+plethystic substitution and $\omega$ the involution of Proposition~\ref{prop:tower}. This is the function $\langle\beta\rangle^0_q$ of
+\cite[Section 7.4]{Tr} for the symmetric group (there the generators are $q^{-1/2}T_i$, and the pairing $\{\ ,\ \}$ of his Definition 7.1.1
+is the identity matrix in type $A$).
+\begin{proposition}[verified by computer]\label{prop:braid}For the twenty-five sequences consisting of the nineteen of Table~\ref{tab:A} and of
+$(2,2,2)$, $(3,2)$, $(3,3,3)$, $(4,4,3)$, $(5)$, $(5,4)$ (the torus knots $T(2,7)$, $T(3,5)$, $T(3,10)$, $T(4,11)$, $T(5,6)$, $T(5,9)$),
+\[F_R(z;q,q)=\mathrm{Frob}\,\langle b_R\rangle^0_q\]
+as symmetric functions with coefficients in $\Z[q]$, that is, in every Schur component.\end{proposition}
+\status{$F_R$ as in Proposition~\ref{prop:A}. Hecke characters: traces of products of seminormal matrices, with the quadratic and braid
+relations asserted, exact over $\Q(q)$. The components outside the hooks are $(2,2)$ for $n=4$ and $(3,2)$, $(2,2,1)$ for $n=5$. For the
+two sequences that are not multiplicity sequences the braid is that of the cable.}
+
+\begin{remark}[what is known about $\langle b\rangle^0_q$]\label{rem:trinh}Three results of \cite{Tr} put the two propositions in
+context; they hold for every positive braid $b$, in large characteristic. (1) \cite[Theorem 7]{Tr}: $\mathrm{Frob}\,\langle b\rangle^0_q=\pm\Theta_b(z;q)$ at $q=|\F|$,
+with the sign $(-1)^{n-1-|b|}$, which is $+1$ for a knot. So Proposition~\ref{prop:chains} is a consequence of
+Proposition~\ref{prop:braid} and of this theorem; we verified it independently, and the direct counts also cover $q=2,3$.
+(2) \cite[Corollary 7.4.6]{Tr}: the pairings of $\langle b\rangle^0_q$ with the exterior powers $\Lambda^iV$ are the coefficients of the HOMFLY-PT
+polynomial $[\hat b]_{a,q}$ of the closure, normalised to be $1$ on the unknot:
+$\sum_i(-a^2)^i(\Lambda^iV,\langle b\rangle^0_q)=(q^{1/2}/a)^{|b|-n+1}[\hat b]_{a,q}$. With Proposition~\ref{prop:braid} this reads
+$P_R(q,q,-a^2)=(q/a^2)^\delta\,[\hat b_R]_{a,q}$: at $t=q$ the hook polynomial is the HOMFLY-PT polynomial of the link. The other Schur
+components of Proposition~\ref{prop:braid} are further identities.
+(3) \cite[Theorems 2 and 5]{Tr}: $\langle b\rangle^0_q$ is, up to the factor $(-q^{1/2})^{|b|}$ and the twist by $\varepsilon$, the graded
+character of the dual of a bigraded module $AH(b)$ over $\overline{\Q}_\ell[S_n]\ltimes\mathrm{Sym}(V)$, the weight-graded equivariant
+Borel--Moore homology of $Z(b)$:
+\[AH^{i,j}(b)=\mathrm{gr}^w_{j+2r}\,H^{!,SL_n}_{-(i+2r)}(Z(b)),\quad r=n-1,\qquad
+(-q^{1/2})^{|b|}\,\varepsilon\sum_{i,j}(-1)^{i-j}q^{j/2}\,\bigl[AH^{i,j}(b)^\vee\bigr]=\langle b\rangle^0_q .\]
+The character only sees the weight index $j$. The elements of $V$ act on $AH(b)$ with bidegree $(2,2)$.\end{remark}
+\status{We read the statements quoted from \cite{Tr} in the introduction and in Sections 3 and 7 of the arXiv version, not the proofs.
+That the sign and the normalisation in (1) are as stated, with $\Ht_\kappa$ normalised as in Section~\ref{sec:super}, was checked by hand on
+the cusp and is confirmed by the $36$ direct counts. In \cite{Tr} the character in (3) is written $[AH^\vee]_q=\langle\beta\rangle_q\,[\mathrm{Sym}\,V]_q$.
+Compare also \cite[Theorem 1.13]{STZ}, where the lowest coefficient in $a$ of the HOMFLY-PT polynomial of the closure of a positive
+braid is the number of points of a moduli space of sheaves attached to the link.}
+
+\subsection{Torus knots: the level is the excess of weight}
+For torus knots the second grading on the side of the braid is known, by a theorem of Galashin and Lam. Let $n<m$ be coprime and
+$X^\circ_{n,n+m}$ the quotient of the open positroid variety $\Pi^\circ_{n,n+m}\subset\mathrm{Gr}(n,n+m)$ by its torus, of dimension
+$2\delta$. Its cohomology is of Hodge--Tate type; write $H^{k,(p,p)}$ for the part of $H^k$ of Hodge type $(p,p)$, that is of weight $2p$. By
+\cite[Theorem 1.1, (1.11) and Definition 4.10]{GL},
+\[\sum_{k,p}q^{\,p-k/2}\,t^{\,\delta-k/2}\,\dim H^{k,(p,p)}(X^\circ_{n,n+m})=C_{n,m}(q,t),\]
+the rational $q,t$-Catalan number in the form $\sum q^{\mathrm{area}}t^{\mathrm{dinv}}$ over the lattice paths above the diagonal of the
+$n\times m$ rectangle \cite[(1.1)]{GL}.
+\begin{proposition}\label{prop:GL}Let $R=\C[[t^n,t^m]]$ with $(n,m)$ one of the fourteen pairs $(2,3)$, $(2,5)$, $(2,7)$, $(3,4)$, $(3,5)$,
+$(3,7)$, $(3,10)$, $(3,13)$, $(4,5)$, $(4,7)$, $(4,9)$, $(4,11)$, $(5,6)$, $(5,9)$. Then $X^\circ_{n,n+m}$ has no odd cohomology and
+\[\dim\M(R)_{d,s}=\dim H^{2d,(d+s,d+s)}(X^\circ_{n,n+m})\qquad\text{for all }d,s .\]
+So a class of $\M(R)$ of degree $d$ and level $s$ corresponds to a class of cohomological degree $2d$ and weight $2(d+s)$: the level is
+half the excess of the weight over the degree.\end{proposition}
+\begin{proof}The Hilbert series of $\M(R)$ is $q^\delta C_{n,m}(q^{-1},t)$ (verified for these pairs with the definition of $C_{n,m}$ in
+\cite{GL}; compare Proposition~\ref{prop:torusnum}(c)), so $\dim\M(R)_{d,s}$ is the coefficient of $q^{\delta-d}t^s$ in $C_{n,m}$, which by the
+symmetry $C_{n,m}(q,t)=C_{n,m}(t,q)$ is the coefficient of $q^st^{\delta-d}$. By the displayed formula this is $\dim H^{k,(p,p)}$ with
+$p-k/2=s$ and $\delta-k/2=\delta-d$. Since $C_{n,m}$ has no half-integral exponents, $H^k=0$ for odd $k$.\end{proof}
+\status{Computer-assisted: the identity between the Hilbert series of $\M(R)$ and $C_{n,m}$, with the two statistics computed from the
+definition in \cite{GL}, on the fourteen pairs for which the character was stored. The statements of \cite{GL} were read in the arXiv
+version (Theorem 1.1, Corollary 1.8, Definition 4.10, Example 1.9, Section 1.12.2); for $T(3,5)$ the result is their Table 1. By
+Theorem~\ref{thm:torus}, $\M(R)=H^*(\Jb(R))$ for these knots, with $s$ the level. So this is the numerical form of their
+Conjecture 1.21, which asks for a deformation retraction of $X^\circ_{n,n+m}$ onto $\Jb(R)$ carrying the weight filtration to the perverse
+filtration; in terms of our rings the perverse filtration would then be the filtration by $d+s$ (compare \cite{Ki}).}
+
+\subsection{Khovanov--Rozansky homology}
+By \cite[Theorem 3]{Tr} the triply graded Khovanov--Rozansky homology of the closure of $b$ consists of the $\Lambda^iV$-isotypic parts of
+$AH(b)$, with $i$ the Hochschild degree, the grading which gives the powers of $a$. This is the formula of Corollary~\ref{cor:CP} on the
+other side: there, under the hypotheses of Theorem~\ref{thm:cond}(d), $P_R$ is the Poincar\'e series of
+$\operatorname{Hom}_{S_n}\bigl(\Lambda^kV,H_c^{2d}(\Fl_l(R))\bigr)$. For some cables the Khovanov--Rozansky homology is known. For coprime
+$m,n$ and $\ell<mn$ let $S_{m,n,\ell}(q,t,a)$ be the triangular Schr\"oder polynomial of Caprau, Gonz\'alez, Hogancamp and Mazin
+\cite[(4.4)]{CGHM}; it depends only on the partition $\tau_{m,n,\ell}$ formed by the boxes under the line $nx+my=\ell$
+\cite[Corollary 1.1]{CGHM}, and by \cite[Theorem C]{CGHM} it is, up to normalisation, the Poincar\'e series of the Khovanov--Rozansky
+homology of a knot $K_\tau$, the Coxeter knot of $\tau=\tau_{m,n,\ell}$.
+\begin{proposition}[verified by computer]\label{prop:KR}For the following six sequences $s$, with $\delta=\sum_i\binom{n_i}2$,
+\[(1+a)\,P_s(q,t,a)=q^{\delta}\,S_{m,n,\ell}(q^{-1},t,a)\]
+in every power of $a$: $(4,2,2)$ and $(4,4,2,2)$, the branches $\langle4,6,13\rangle$ and $\langle4,10,21\rangle$, with $(m,n,\ell)=(6,5,27)$ and
+$(11,4,42)$, $\tau=(4,3,1)$ and $(7,5,2)$; $(4,2)$ and $(4,4,2)$, with $(6,5,26)$ and $(11,4,41)$, $\tau=(4,2,1)$ and $(7,4,2)$; and the
+sequences $(3,2,2)$ and $(3,2,2,2)$ of Proposition~\ref{prop:pretzel}, with $(8,5,26)$ and $(10,3,25)$, $\tau=(3,2)$ and $(5,1)$.\end{proposition}
+\status{$S_{m,n,\ell}$ by our implementation of \cite[(4.4)]{CGHM}, which reproduces the polynomial $S_{8,5,26}$ printed in their Example 4.27
+in every power of $a$. For $\tau=(4,3,1)$ and $(7,5,2)$ the knot $K_\tau$ is the cable $\mathrm{Cab}(13,2)T(3,2)$, respectively
+$\mathrm{Cab}(21,2)T(5,2)$, the link of the branch \cite[Example 5.14]{CGHM}; so for these two branches the hook polynomial of $\Mfl(R)$ is the
+Poincar\'e series of the Khovanov--Rozansky homology of the link, in the three gradings. For the other four sequences we have not
+proved that $K_\tau$ is the knot named in Propositions~\ref{prop:A} and~\ref{prop:pretzel}; the two have the same HOMFLY-PT polynomial
+(computed from the Coxeter braid of \cite[Section 1.2]{CGHM} and from the braid of the cable, respectively from
+$(\sigma_1\sigma_2)^4\sigma_1^4$ and $(\sigma_1\sigma_2)^4\sigma_1^6$, at $q=2,3,5$ and in every power of $a$), and the partitions $(3,2)$ and $(5,1)$ are
+the diagrams of \cite{ChI} used there. For torus knots the corresponding statement is recalled after Proposition~\ref{prop:gapflag}. We found no
+triangular partition for $\langle4,6,15\rangle$, $\langle4,6,17\rangle$ or $\langle4,10,23\rangle$ (among the lines with $m,n<12$, $mn\le60$). The statements of
+\cite{CGHM} were read in the arXiv version (introduction, Example 4.27, Example 5.14), not the proofs.}
+
+\subsection{The conjecture}
+\begin{conjecture}[the flag form of local $P=W$]\label{conj:braid}Let $R$ be a plane branch of multiplicity $n$ and $b=b_R$. There is an
+isomorphism of $S_n$-modules
+\[\Mfl(R)\ \cong\ \varepsilon\otimes AH(b)^\vee\]
+under which $\Mfl(R)_{d,s}$ lies in the weight index $j=2(d+s)-|b|$ of $AH^{i,j}(b)$ and the level $s$ is, up to a sign and an additive
+constant, half the difference $i-j$ of the two indices. In words: $\Mfl(R)$ is the weight-graded equivariant Borel--Moore homology of
+$Z(b_R)$, the grading by $d+s$ is the grading by weight, and the level is the defect of purity.\end{conjecture}
+\status{What is forced. If an isomorphism respecting the weights exists, then by Proposition~\ref{prop:braid} and Remark~\ref{rem:trinh}(3)
+the twist by $\varepsilon$, the dual and the formula for $j$ are as stated, and $i-j\equiv|b|$ modulo $2$.
+\emph{Evidence.} In the single grading $d+s$, all Schur components: Proposition~\ref{prop:braid} ($25$ knots), and
+Proposition~\ref{prop:chains} as counts of points. In both gradings: the invariant part for fourteen torus knots, in the form of
+Proposition~\ref{prop:GL}; the hook components for the links of $\langle4,6,13\rangle$ and $\langle4,10,21\rangle$, through
+Proposition~\ref{prop:KR} and \cite[Theorem 3]{Tr}, up to the normalisations of the gradings of Khovanov--Rozansky homology, which we
+did not match. For the role of the level: the $\xi_a$ act on $\Mfl(R)$ with bidegree $(1,0)$ and the elements of $V$ on $AH(b)$ with bidegree
+$(2,2)$ (Remark~\ref{rem:trinh}(3)); so along the action of $\mathrm{Sym}(V)$ the level is constant on one side and $i-j$ on the other.
+\emph{Consistency.} On the thirty characters we computed ($133$ Schur components) every term $q^dt^s$ of $F_R$ has $0\le s\le d$, the
+condition that a class of degree $2d$ of a smooth variety has weight between $2d$ and $4d$; and the terms are symmetric under
+$(d,s)\mapsto(\delta-s,\delta-d)$ (the symmetry of Remark~\ref{rem:obs}, checked here in every Schur component), which on the side of the braid is the curious Poincar\'e
+duality expected for $Z(b)$ \cite[Conjecture 16]{Tr}. Because of this symmetry the dimensions alone do not distinguish the statement from
+its composition with the duality.
+\emph{What is known, and what is not.} For torus knots the comparison is proposed in \cite[Section 0.3.4]{Tr}: a retraction of $[Z(b)/G]$ onto
+the affine Springer fibre of Iwahori type, our $\Fl(R)$, carrying the doubled weight filtration to the perverse filtration; and in
+\cite[Conjecture 1.21]{GL} for $\Jb(R)$. For the compactified Jacobian of an arbitrary plane curve singularity a candidate is described
+in \cite{STZ}. We have not found the statement for $\Fl(R)$ with all its isotypic components when $R$ is not a torus knot, but our search
+of the literature was not exhaustive. The weights of a component outside the hooks have not been computed in any case, and we did not
+match the index conventions of \cite{Tr} beyond what is stated. The conjecture says nothing about the ring structure of $\Mfl(R)$.}
 
 \section{What is open}\label{sec:open}
 \paragraph{Purity.} The first hypothesis of Theorem~\ref{thm:cond} is the conjecture that $\Jb(R)$ and $\Fl(R)$ have no odd cohomology. Outside the
@@ -1709,6 +1891,14 @@ $\M(R)$ is obtained by grading the separate points before colliding them (Remark
 which this order of operations happens. The notes behind
 Theorems~\ref{thm:S} and~\ref{thm:Q0} need a reader.
 
+\paragraph{The braid.} Conjecture~\ref{conj:braid} is tested in both gradings only on hooks and on the invariant part of torus knots. We
+do not know the weights of a single class outside the hooks on the side of the braid, and we have not matched the conventions of
+\cite{Tr} for the second grading. We have no interpretation of the level in terms of the braid word, and none of the ring structure of
+$\Mfl(R)$ on that side. The equality of point counts after Proposition~\ref{prop:chains}, between modules sorted by the Jordan type of $y$
+and chains of flags sorted by the Jordan type of the matrix which closes them, asks for a direct explanation; the level, which on the side
+of the modules is the codimension, appears there only through $q^{\mathrm{level}}$. For the cables $\langle4,6,15\rangle$,
+$\langle4,6,17\rangle$ we know of no computation of the Khovanov--Rozansky homology to compare with.
+
 \paragraph{Other knots and genus two.} Everything in Section~\ref{sec:genus2} is an observation. We do not know which positions of points
 with a given sequence give the knot whose polynomial is the hook polynomial of the ring of the sequence (Remark~\ref{rem:position}), what the
 sets $\Jb_k(R)$ of Proposition~\ref{prop:gapflag} are as spaces, or why the identity \eqref{eq:threeterm} holds. The curves on the genus-two surface
@@ -1739,12 +1929,13 @@ proofs have not been checked by a mathematician are marked as such.
 \bibitem{ChI} I. Cherednik, \emph{Instanton slices and their superpolynomials}, arXiv:2607.25666.
 \bibitem{FGvS} B. Fantechi, L. G\"ottsche, D. van Straten, \emph{Euler number of the compactified Jacobian and multiplicity of rational curves}, J. Algebraic Geom. 8 (1999), no. 1, 115--133; arXiv:alg-geom/9708012.
 \bibitem{GKM} M. Goresky, R. Kottwitz, R. MacPherson, \emph{Purity of equivalued affine Springer fibers}, Represent. Theory 10 (2006), 130--146; arXiv:math/0305141.
+\bibitem{GL} P. Galashin, T. Lam, \emph{Positroids, knots, and $q,t$-Catalan numbers}, arXiv:2012.09745.
 \bibitem{Go} E. Gorsky, \emph{Arc spaces and DAHA representations}, Selecta Math. (N.S.) 19 (2013), no. 1, 125--140; arXiv:1110.1674.
 \bibitem{GM} E. Gorsky, M. Mazin, \emph{Compactified Jacobians and $q,t$-Catalan numbers, I}, J. Combin. Theory Ser. A 120 (2013), 49--63; arXiv:1105.1151.
 \bibitem{GMV} E. Gorsky, M. Mazin, M. Vazirani, \emph{Affine permutations and rational slope parking functions}, Trans. Amer. Math. Soc. 368 (2016), 8403--8445; arXiv:1403.0303.
+\bibitem{GMO} E. Gorsky, M. Mazin, A. Oblomkov, \emph{Generic curves and non-coprime Catalans}, arXiv:2210.12569.
 \bibitem{Ha} M. Haiman, \emph{Vanishing theorems and character formulas for the Hilbert scheme of points in the plane}, Invent. Math. 149 (2002), no. 2, 371--407; arXiv:math/0201148.
 \bibitem{Hay} K. Hayden, \emph{Quasipositive links and Stein surfaces}, Geom. Topol. 25 (2021), 1441--1477; arXiv:1703.10150.
-\bibitem{GMO} E. Gorsky, M. Mazin, A. Oblomkov, \emph{Generic curves and non-coprime Catalans}, arXiv:2210.12569.
 \bibitem{Hi} T. Hikita, \emph{Affine Springer fibers of type $A$ and combinatorics of diagonal coinvariants}, Adv. Math. 263 (2014), 88--122; arXiv:1203.5878.
 \bibitem{Hu} C. Huneke, \emph{Hyman Bass and ubiquity: Gorenstein rings}, in: Algebra, $K$-theory, groups, and education, Contemp. Math. 243, Amer. Math. Soc., 1999, 55--78; arXiv:math/0209199.
 \bibitem{Ka} T. K\'alm\'an, \emph{Meridian twisting of closed braids and the Homfly polynomial}, Math. Proc. Cambridge Philos. Soc. 146 (2009), no. 3, 649--660; arXiv:0803.0103.
@@ -1754,6 +1945,8 @@ proofs have not been checked by a mathematician are marked as such.
 \bibitem{Ob} A. Oblomkov, \emph{Motivic polynomiality and elliptic Hall operators for plane branches}, arXiv:2612.10126.
 \bibitem{OY} A. Oblomkov, Z. Yun, \emph{The cohomology ring of certain compactified Jacobians}, arXiv:1710.05391.
 \bibitem{Pi} J. Piontkowski, \emph{Topology of the compactified Jacobians of singular curves}, Math. Z. 255 (2007), 195--226.
+\bibitem{STZ} V. Shende, D. Treumann, E. Zaslow, \emph{Legendrian knots and constructible sheaves}, arXiv:1402.0490.
+\bibitem{Tr} M.-T. Q. Trinh, \emph{From the Hecke category to the unipotent locus}, arXiv:2106.07444.
 \bibitem{Yun} Z. Yun, \emph{Perverse filtration on the cohomology of affine Springer fibers}, arXiv:2606.01507.
 \bibitem{Zh} Y. Zhao, \emph{Stable maps, multiplicities, and compactified Jacobians}, arXiv:2604.05659.
 \end{thebibliography}
