@@ -51,9 +51,9 @@ that formula, which is a product of
 operators of the elliptic Hall algebra, one for each Puiseux pair, each operator becomes at $t=q$ the satellite operation of the
 HOMFLY-PT skein of the solid torus, so that the count of flagged modules at $t=q$ is the class function of the braid in the Hecke
 algebra, in every Schur component, and its hook part is the HOMFLY-PT polynomial of the link. With the two gradings separate, the hook
-part of the count is the Poincar\'e series of the Khovanov--Rozansky homology of the link for the cables of torus knots with two and
-three strands (announced); by a recent claim of Su this cannot hold for every branch, and the point $t=q$, where one grading is given
-up, is where the difference would sit. The proofs of the results of this paragraph were written
+part of the count is, up to a monomial, the Poincar\'e series of the reduced Khovanov--Rozansky homology of the link for the branches
+whose links are cables of torus knots with two or three strands (announced); if a recent claim of Su is correct this cannot hold for
+every branch, and the point $t=q$, where one grading is given up, is where the difference would sit. The proofs of the results of this paragraph were written
 and checked by an AI system and have not yet been read by a mathematician.
 \end{abstract}
 
@@ -128,8 +128,9 @@ type of $y$, are as many as the chains of flags along the braid sorted by the Jo
 and a product of operators, which we verify on twenty-six curves (Proposition~\ref{prop:FOb}). The mechanism of
 Theorem~\ref{thm:block} is due to Morton and Samuelson \cite{MS}, and the reading of the iterated operators as an invariant of the braid
 to Kivinen and Tsai \cite{KT}; Section~\ref{sec:CLlit} says what is added. The section is a statement about counts: it proves nothing
-about cohomology. Section~\ref{sec:CLtwo} reports what is known when the two gradings are kept apart: for the cables of torus knots with
-two and three strands the hook part of the count is the Poincar\'e series of Khovanov--Rozansky homology (announced, from notes), and
+about cohomology. Section~\ref{sec:CLtwo} reports what is known when the two gradings are kept apart: for the branches whose links are cables of torus
+knots with two or three strands the hook part of the count is, up to a monomial, the Poincar\'e series of reduced Khovanov--Rozansky
+homology (announced, from notes), and
 T.~Su \cite{Su} claims that for a branch with characteristic $(32;56,115)$ that homology has classes of odd degree, which the count
 cannot see.
 
@@ -2347,7 +2348,8 @@ Theorem~\ref{thm:CL} is at $t=q$. With the two variables separate, the hook part
 \eqref{eq:CLhooks}, and the braid has its triply graded Khovanov--Rozansky homology. To compare them we use the conventions of Hogancamp
 and Mellit \cite{HM}: for a positive braid $\beta$ let $H(\beta)$ be the Hochschild cohomology of its Rouquier complex, with an internal
 degree $i$, a Hochschild degree $j$ and a homological degree $h$, recorded there as $Q^iA^jT^h$ with $Q^2$, $AQ^{-2}$, $T^2Q^{-2}$ as
-variables. We put their first variable equal to our $t$ and their third equal to $q^{-1}$; so a class of degrees $(i,j,h)$ is recorded as
+variables; the internal degree is always even. We put their first variable equal to our $t$ and their third equal to $q^{-1}$; so a
+class of degrees $(i,j,h)$ is recorded as
 \[q^{-h/2}\,t^{(i+2j+h)/2}\,a^j ,\]
 and we write $KR(\beta)(q,t,a)$ for the series of $H(\beta)$ in these letters, divided by the series of the unknot. If $H(\beta)$ is
 \emph{even}, that is concentrated in even homological degrees, $KR(\beta)$ has integral exponents and non-negative coefficients. In
@@ -2363,40 +2365,52 @@ not reproduced here; they should be regarded as announced. Let $2\le m<n$ be cop
 $(3m;3n,3n+j)$, $3\nmid j$, with link $T(m,n)(3,3mn+j)$. Then $H(\beta_R)$ is even, and the series $KR$ satisfy a recursion along the
 tower: for two strands
 \[KR(K_{p+2})=qt\,KR(K_p)+(1+aq)\,\widetilde S_{m,n},\qquad K_p=T(m,n)(2,p),\quad p\ge2mn-2,\]
-where $\widetilde S_{m,n}$ is, up to a monomial, the reduced series of the homology of $T(m,n)$ coloured by the second symmetric power
-\cite[Theorem 1.8]{HM}; for three strands there is a recursion along $p\mapsto p+3$ with the companion coloured by the third symmetric
-power. The first knot which is not covered by \cite{HM} or \cite{CGHM} is the link of $\langle4,6,15\rangle$, the cable
+where $\widetilde S_{m,n}$ is given by a polynomial of \cite{HM}; by \cite[Theorem 1.8]{HM} it is, up to a monomial, the reduced series of
+the homology of $T(m,n)$ coloured by the second symmetric power (this reading is not used); for three strands there is a recursion along $p\mapsto p+3$ with the companion coloured by the third symmetric
+power. As far as we have checked, the first knot of this class which is not covered by \cite{HM} or \cite{CGHM} is the link of
+$\langle4,6,15\rangle$, the cable
 $T(2,3)(2,15)$.
 \item[(b)] For these branches $G_R(q,t,a)=KR(\beta_R)(q,t,a)$, in every power of $a$ and in both gradings: the count of flagged modules,
-which is the motivic superpolynomial of \cite{CP1,CP2}, is the Poincar\'e series of the Khovanov--Rozansky homology of the link. In
-particular the two sides have the same recursion, the step $qt$ of the tower and a constant term (compare the floor of
-Section~\ref{sec:squeeze}).
+which is the motivic superpolynomial of \cite{CP1,CP2}, is the Poincar\'e series of the reduced Khovanov--Rozansky homology of the
+link, up to a monomial (the normalisation of \cite{HM}, which can shift the homological degree by an odd number). In
+particular the two sides satisfy the same recursion along the tower: for two strands the step $qt$ and a constant term (compare the
+floor of Section~\ref{sec:squeeze}); for three strands the step $(qt)^3$ along $p\mapsto p+3$, with a second geometric term of ratio
+$q^2t$.
 \item[(c)] For the branches with three Puiseux pairs and characteristic $(4m;4n,4n+2,4n+2+j)$, $j\ge1$ odd, whose links are two-strand
 cables of the cables $T(m,n)(2,2mn+1)$, for example $\langle8,12,26,53\rangle$: $H(\beta_R)$ is even, with a recursion of the same
-kind. Here the equality with $G_R$ is verified on five curves and not proved.
+kind (for a braid which is conjugate to $\beta_R$ by Remark~\ref{rem:CLlink}). Here the equality with $G_R$ is verified on five
+curves, at random values of the variables, and not proved.
 \end{itemize}
 \status{The notes were written by the AI system and each was read as a whole by an independent instance of it; no mathematician has
-read them. (a) and (c) use published statements of \cite{HM}, of Hogancamp, and of \cite{CGHM}; (b) uses in addition the formula
-\eqref{eq:CLOb} and (a). The method does not reach the cables with four strands, where the colours are no longer symmetric powers: an
+read them. (a) and (c) use statements of the preprints \cite{HM} and \cite{CGHM} and of Hogancamp; (b) uses in addition the formula
+\eqref{eq:CLOb} (with \cite[Proposition 2.1]{KiO}), results of \cite{BHMPS}, and (a), and of \cite[Corollary 6.12]{CGHM} it uses only
+the cases of lines for which the notes check the proof. The method does not reach the cables with four strands, where the colours are no longer symmetric powers: an
 attempt with two coloured strands produced a term which is not even.}
 
 \paragraph{A claimed counterexample.} T.~Su \cite{Su} claims that for the branch $x=u^{32}$, $y=u^{56}+u^{115}$, with characteristic
-$(32;56,115)$ and $\delta=1059$, the Khovanov--Rozansky homology of the link in Hochschild degree zero has at least $29070$ classes of
+$(32;56,115)$ and $\delta=1059$, the reduced Khovanov--Rozansky homology of the link in Hochschild degree zero has at least $29070$ classes of
 odd homological degree, so that the coefficients predicted by the conjecture of Oblomkov, Rasmussen and Shende \cite{ORS} are exceeded
-by at least $58140$ when the homological grading is forgotten (his $t=1$), while they are correct with signs (his $t=-1$), as they
-must be by \cite{Mau}. In the letters above both of his specialisations are $t=q$, with the two signs of $(t/q)^{1/2}$: the claim is
+by at least $58140$, for every colength $r\ge2118$, when the homological grading is forgotten (his $t=1$), while they are correct with
+signs (his $t=-1$), as they must be by \cite{Mau}. His $t$ is the homological variable, our $(t/q)^{1/2}$; so in the letters above both of
+his specialisations are $t=q$, with the two signs of $(t/q)^{1/2}$: the claim is
 about the point where one grading is given up. If it is correct, then for this branch the statement (b) cannot hold in the form
-above: the count $G_R$ is a polynomial with non-negative coefficients, it is the signed sum at $t=q$ by Theorem~\ref{thm:CL} and
-Corollary~\ref{cor:CLhooks}, and it would not be the Poincar\'e series of the homology. The conjecture of \cite{CP1,CP2} discussed in
+above: $G_R$ is a polynomial in $q,t,a$ with integral exponents, while in the letters above every class of odd homological degree
+contributes to $KR(\beta_R)$ a monomial with half-integral exponents and a positive coefficient. At $t=q$, $G_R$ is the signed sum
+(Theorem~\ref{thm:CL}, Corollary~\ref{cor:CLhooks}), and the odd classes are exactly what separates it from the total dimension. The conjecture of \cite{CP1,CP2} discussed in
 Section~\ref{sec:super}, which compares the count with the DAHA superpolynomial, is not touched by the claim; what the claim contradicts
-is the expectation that either of them is the Poincar\'e series of Khovanov--Rozansky homology for every algebraic knot.
+is the expectation that either of them is the Poincar\'e series of Khovanov--Rozansky homology for every algebraic knot, which is
+stated in \cite[(1.21)]{CP1}, \cite[(1.13)]{CP2} and, for pseudo-algebraic knots, in \cite[Conjecture 2.4]{ChD}.
 \status{We have not verified the claim of \cite{Su}; an automated referee read the preprint and did not find an error, with about twenty
-pages unchecked, and one finite step of it, the rank of a Jacobian matrix in his Appendix A, was recomputed. In \cite{Su} the odd
+pages of new theory (his Sections 4--8, Appendices C, D) and several computations by hand (Appendices D, E) unchecked, and one finite
+step of it, the rank of a Jacobian matrix in his Appendix A, was recomputed. In \cite{Su} the odd
 classes come from a component of excess dimension; from the bounds given there we computed (not refereed) that such a component
-cannot occur for cables with at most five strands over the torus knots $T(e,d)$ with $e\le4$, a range which contains the branches of
-(a)--(c). Theorem~\ref{thm:CL} can
-be evaluated on this branch, although the Hecke algebra of $S_{32}$ is out of reach of matrices: by Theorem~\ref{thm:block}, in the
-form of \cite[Theorem 13]{MM}, the $8349$ characters of $\beta_R$ are given by two plethysms, and the polynomial of
+cannot occur for cables with at most five strands over the torus knots $T(e,d)$ with $e\le4$. This covers the branches of (a), (b)
+with $m\le4$; the branches of (c), with three Puiseux pairs, are outside the framework of \cite{Su}, in which the braid is cut once.
+Since that framework is established in \cite{Su} only for the companions $T(4,d)$ with $d\equiv3$ modulo $4$, this is what his method
+predicts, not a consequence of his theorems. Theorem~\ref{thm:CL} can
+be evaluated on this branch, although the Hecke algebra of $S_{32}$ is out of reach of matrices: by the satellite formula of Rosso and
+Jones in the form of \cite[Theorem 13]{MM}, which computes the right side of Theorem~\ref{thm:block} as a plethysm, the $8349$
+characters of $\beta_R$ are given by two plethysms, and the polynomial of
 Corollary~\ref{cor:CLa0} is found to have degree $2118=2\delta$, non-negative coefficients, and the value
 $145\,529\,056\,517\,566\,209\,121\,513$ at $q=1$, the Euler characteristic of $\Jb(R)$. (One computation, by a program which reproduces
 the characters of $18$ smaller branches computed from matrices and the rational Catalan number for $T(32,33)$; not repeated
@@ -2508,7 +2522,8 @@ $\langle4,6,17\rangle$ the Khovanov--Rozansky homology is computed only in the n
 theorem is at $t=q$: we know no operation on braids, or on
 a homology theory of braids, which corresponds to the operators $\sT_{e,d,N}$ at $t\ne q$ in every Schur component. For the hooks and
 Khovanov--Rozansky homology the two gradings agree for cables with two and three strands (Section~\ref{sec:CLtwo}); the first open
-case is the cables with four strands, and the claim of \cite{Su} says that the agreement cannot hold for every branch. Where exactly it
+cases are the cables of torus knots with four strands and the equality for the class (c) there, and if the claim of \cite{Su} is
+correct the agreement cannot hold for every branch. Where exactly it
 stops, and what replaces it there, is the question. Theorem~\ref{thm:CL} rests on the formula \eqref{eq:CLOb}; a proof of $C_R(z;q,q)=\HH_{\beta_R}$ which does not use it, for
 instance through a recursion on the side of the modules at $t=q$, would be of interest. We have no proof with a reference that
 $\beta_R$ is conjugate to the braid of the roots of $f$ (Remark~\ref{rem:CLlink}). By \eqref{eq:CLOb}, Conjecture~\ref{conj:char} is
