@@ -34,7 +34,7 @@ variables, which we compare with the superpolynomials of Cherednik and the autho
 through counts of flagged modules. For nineteen knots (eight torus knots and eleven cables of torus knots) we verify by computer that it is the
 DAHA superpolynomial, in every power of the third variable. We show that the flags counted in \cite{CP1,CP2} are the hook part of the count of
 modules by Jordan type, so that the conjecture of \cite{CP1,CP2} becomes the hook part of one identity between $F_R$ and that count; we verify
-this identity in all its components on seven curves, and we prove it, and with it the conjecture of \cite{CP1,CP2} for $R$, assuming purity
+this identity in all its components on seven curves by enumeration and, given Oblomkov's formula for the count, on twenty-six, and we prove it, and with it the conjecture of \cite{CP1,CP2} for $R$, assuming purity
 by level, a compatibility of the Springer action with tautological classes, and two explicit identities between polynomials.
 For the branches with multiplicity sequence $(4,2,\dots,2)$ we prove, without a paving, that the tautological ring is $\M(R)$, by degenerating
 the curve to the cusp in the square of the plane and comparing the cells of the special fibre with the lower bound.
@@ -46,7 +46,8 @@ check by direct enumeration that its coefficients in the basis of modified Hall-
 along the braid which are closed by a unipotent matrix of given Jordan type; and for fourteen torus knots the level of a class of $\M(R)$
 is half the excess of weight over degree on a variety of Galashin and Lam. We propose $\Mfl(R)$ as the weight-graded equivariant homology of the variety that Trinh
 attaches to the braid, a flag form of the local $P=W$ conjecture for plane curve singularities. For the count of modules in the place
-of $F_R$ the statement at $t=q$ is a theorem for every plane branch: in Oblomkov's formula for the count, which is a product of
+of $F_R$ the statement at $t=q$ is, given Oblomkov's formula for the count (a recent preprint), a theorem for every plane branch: in
+that formula, which is a product of
 operators of the elliptic Hall algebra, one for each Puiseux pair, each operator becomes at $t=q$ the satellite operation of the
 HOMFLY-PT skein of the solid torus, so that the count of flagged modules at $t=q$ is the class function of the braid in the Hecke
 algebra, in every Schur component, and its hook part is the HOMFLY-PT polynomial of the link. With the two gradings separate, the hook
@@ -115,11 +116,12 @@ the braid closed by a unipotent matrix of given Jordan type (Proposition~\ref{pr
 the level is half the excess of weight over degree on the positroid varieties of Galashin and Lam \cite{GL}
 (Proposition~\ref{prop:GL}). Conjecture~\ref{conj:braid} proposes $\Mfl(R)$ as the weight-graded equivariant homology of the variety
 which Trinh \cite{Tr} attaches to the braid: a flag form, for every branch, of the local $P=W$ conjecture of \cite{STZ,GL,Tr}.
-Section~\ref{sec:CL} proves the statement at $t=q$ for the count of modules, for every plane branch. Oblomkov's formula
+Section~\ref{sec:CL} proves the statement at $t=q$ for the count of modules, for every plane branch, given Oblomkov's formula for the
+count. This formula
 \cite[Theorem 10.5]{Ob} writes the count of flagged modules as a product of operators of the elliptic Hall algebra, one for each
 Puiseux pair; Theorem~\ref{thm:block} shows that at $t=q$ each operator is the satellite operation of the HOMFLY-PT skein of the solid
-torus, in the exact normalisation, and Theorem~\ref{thm:CL} concludes that the count at $t=q$ is the class function of the braid of
-$R$ in the Hecke algebra, in every Schur component. So the modules of $R$, counted with $q^{\mathrm{level}}$ and sorted by the Jordan
+torus, in the exact normalisation, and Theorem~\ref{thm:CL} concludes that the count at $t=q$ is the class function in the Hecke algebra
+of the braid $\beta_R$ built from the Puiseux pairs of $R$ by iterated cabling, in every Schur component. So the modules of $R$, counted with $q^{\mathrm{level}}$ and sorted by the Jordan
 type of $y$, are as many as the chains of flags along the braid sorted by the Jordan type of the matrix which closes them
 (Corollary~\ref{cor:CLchains}), and the motivic superpolynomial of \cite{CP1,CP2} at $t=q$ is the HOMFLY-PT polynomial of the link
 (Corollary~\ref{cor:CLhooks}). With the same formula, Conjecture~\ref{conj:char} becomes an identity between the character of $\Mfl(R)$
@@ -149,8 +151,8 @@ $H^*(\Jb(R))\cong\M(R)$ for a torus knot is equivalent to the equality of $\dim\
 Section~\ref{sec:torus} treats seventeen pairs again, with flags and levels. We have not compared our rings with the presentation of \cite{OY}.
 Oblomkov \cite{Ob} proved that the classes of the level sets of $\Jb(R)$, of the spaces of chains and of the flagged spaces of \cite{CP1,CP2} in
 the Grothendieck ring of varieties are polynomials in the class of the line depending only on the multiplicity sequence, and computed them
-by operators of the elliptic Hall algebra; his variables $(Q,T,a)$ are our $(q,t,a)$. We use his theorem in
-Sections~\ref{sec:cond} and~\ref{sec:super}. Kivinen \cite{Ki} proved, for the singularities $x^p=y^q$, that the Hikita filtration on the cohomology of the
+by operators of the elliptic Hall algebra; his variables $(Q,T,a)$ are our $(q,t,a)$. We use his theorems in
+Sections~\ref{sec:cond}, \ref{sec:super} and~\ref{sec:CL}. Kivinen \cite{Ki} proved, for the singularities $x^p=y^q$, that the Hikita filtration on the cohomology of the
 parabolic compactified Jacobian (our $\Fl(R)$) is opposite to the perverse filtration; in our reading the Hikita filtration is the filtration
 by level, and our second grading is modelled on this. Yun \cite{Yun} constructed a perverse filtration on the pure part of the cohomology
 of affine Springer fibres and showed that the top cohomology contains, as a representation of the Weyl group, a large part of the cohomology
@@ -621,7 +623,9 @@ $M$; in particular $\langle C_R,h_1^n\rangle=\sum_lt^l\,|\Fl_l(R)(\F)|$ and $\la
 finitely many characteristics, $F_R(z;q,t)=C_R(z;q,t)$ at $q=|\F|$.\end{conjecture}
 \status{Verified in every Schur component and at every level on seven curves: $T(3,4)$, $T(3,5)$ at $q=3,5$; $T(4,5)$, $T(4,7)$,
 $\langle4,6,13\rangle$, $\langle4,6,15\rangle$ at $q=3,5,7$; $T(4,9)$ at $q=3$; in all $659$ entries (level, Schur function, field), no mismatch. The
-count side is a direct enumeration of the modules of each level and Jordan type. This is a comparison of point counts. By Theorem~\ref{thm:CP} the conjecture follows from the statements (P), (N), (S) for a complex branch
+count side is a direct enumeration of the modules of each level and Jordan type. This is a comparison of point counts. Given the
+formula of \cite[Theorem 10.5]{Ob} for the count, the conjecture is verified as an identity of polynomials for twenty-six multiplicity
+sequences (Proposition~\ref{prop:FOb}). By Theorem~\ref{thm:CP} the conjecture follows from the statements (P), (N), (S) for a complex branch
 with the same multiplicity sequence.}
 % record: genus2_dec26/iw28/wave7/HOOKTG section 5 (pred.py); earlier LXIII (five curves, classes of pieces).
 
@@ -711,7 +715,8 @@ $\Mfl(R)$ with a DAHA superpolynomial. Besides these the proof uses Theorem~\ref
 Jacobian factors themselves, is not addressed here.
 \status{(D) holds for the nineteen knots of Table~\ref{tab:A}, by Proposition~\ref{prop:A} and the identity of Remark~\ref{rem:letters}; no general
 statement of super-duality is used. (N) holds on nine curves, $T(3,4)$, $T(3,5)$, $T(3,7)$,
-$T(4,5)$, $T(4,7)$, $T(4,9)$, $\langle4,6,13\rangle$, $\langle4,6,15\rangle$, $\langle4,10,21\rangle$, by comparison with exact counts of the flag level sets.
+$T(4,5)$, $T(4,7)$, $T(4,9)$, $\langle4,6,13\rangle$, $\langle4,6,15\rangle$, $\langle4,10,21\rangle$, by comparison with exact counts of the flag level sets; given the formula of
+\cite[Theorem 10.5]{Ob}, Proposition~\ref{prop:FOb} gives it for twenty-six multiplicity sequences.
 Theorem~\ref{thm:CP} was written for this draft and has not been refereed.}\end{remark}
 
 \subsection{Beyond hooks}\label{sec:beyond}
@@ -773,8 +778,9 @@ paper compute.
 of the trefoil with two and three strands, the symmetric function obtained by applying the word of the knot to $1$ (the word is formed from
 the multiplication by $e_1$ and an operator diagonal in the Macdonald basis, by the substitutions which represent the two generators of the
 modular group) has, in the basis $\Ht_\kappa$, the counts of modules by Jordan type as coefficients. That computation used other
-normalisations (all modules, not only those containing a unit) and was not repeated for this draft. We have not compared $F_R$ with the
-symmetric function to which the evaluation is applied in \cite[Theorem 1.3]{Ob}, nor with the elements of the polynomial representation in
+normalisations (all modules, not only those containing a unit) and was not repeated for this draft. The symmetric function to which the evaluation of \cite[Theorem 1.3]{Ob} is applied is, up to $\omega$ and a power of $q$, the count
+$C_R$ of Section~\ref{sec:CLcount}; Proposition~\ref{prop:FOb} compares it with $F_R$ on twenty-six sequences. We have not compared
+$F_R$ with the elements of the polynomial representation in
 \cite{CP1}, beyond the equality of the evaluated polynomials.}\end{remark}
 
 % ===== COMMENTED OUT on Jan 2, 2027 (focus of the paper: Theorem L, Conjecture M, the count and the braid): section "Jordan models, one blow-up step, and three bases".
@@ -1704,8 +1710,7 @@ lattices. The top degrees $\delta-1,\delta$ are not seen by the special fibre: t
 
 \begin{remark}[other towers]\label{rem:squeezeOther}The same argument applies to the two-strand cables of any branch $B$ in place of the cusp,
 with the space $\Phi$ of rank-two $B$-modules generating $\C[[s]]^2$. It needs three inputs: a paving of $\Phi$ whose cells are counted by the
-floor (for $B=\C[[s^2,s^5]],\C[[s^3,s^4]],\C[[s^3,s^5]]$ this holds in point counts over finite fields in our notes); the string form of
-$\M(R)$ below a window of top degrees whose length does not depend on the member of the tower (in our notes, from the stored rings); and a bound
+floor (for $B=\C[[s^2,s^5]],\C[[s^3,s^4]],\C[[s^3,s^5]]$ this holds in point counts over finite fields in our notes); a description of $\M(R)$ as a module over $\Q[p_1]$ below a window of top degrees (in our notes) below a window of top degrees whose length does not depend on the member of the tower (in our notes, from the stored rings); and a bound
 for the Betti numbers of the modules close to $R$ in that window. When $B$ itself has two Puiseux pairs the degeneration of
 Lemma~\ref{lem:degen} is no longer the right one (it degenerates $R$ to the four-strand ring $\C[[t^n,t^\beta]]$), and the two-strand special fibre is
 reached only for generic analytic types. For $B$ with semigroup $\langle4,6,17\rangle$, whose cables have Puiseux characteristics
@@ -1735,13 +1740,15 @@ Zaslow \cite{STZ}, and for torus knots, in precise forms, by Galashin and Lam \c
 is the ring $\Mfl(R)$ as an explicit candidate for the whole $S_n$-module on the side of the braid, for every branch, with evidence
 outside the hooks and outside the torus knots, and a reading of the second grading of our rings: the level should be the defect of
 purity on the side of the braid. The varieties of the braid are not pure, so nothing here bears on the hypotheses of
-Theorem~\ref{thm:cond}. For the count of modules in the place of the character $F_R$, the statement at $t=q$ is proved for every branch in
-Section~\ref{sec:CL}.
+Theorem~\ref{thm:cond}. For the count of modules in the place of the character $F_R$, the statement at $t=q$ is proved for every branch,
+given \cite[Theorem 10.5]{Ob}, in Section~\ref{sec:CL}.
 
 \subsection{Chains of flags}
 Let $R=\C[[x,y]]/(f)$ with $f$ of degree $n$ in $y$, in the coordinates of Section~\ref{sec:rings}. Over a small circle around $x=0$ the
 $n$ roots $y_i(x)$ stay distinct, and their motion is a braid $b_R\in B_n$, defined up to conjugation, which can be written as a positive
-word; its closure is the link of $R$, and its number of letters is $|b_R|=2\delta+n-1$. For the torus knot $T(n,m)$ one can take
+word; its closure is the link of $R$, and its number of letters is $|b_R|=2\delta+n-1$. In this paper we work with explicit words, those
+of the description of the link by iterated cabling (Definition~\ref{def:betaR}; Remark~\ref{rem:CLlink} says what we checked about
+their relation with the roots). For the torus knot $T(n,m)$ we take
 $b_R=(\sigma_1\cdots\sigma_{n-1})^m$, and for $\C[[t^4,t^{2p}+t^{2p+j}]]$ with $p,j$ odd (semigroup $\langle4,2p,4p+j\rangle$)
 $b_R=(\sigma_2\sigma_1\sigma_3\sigma_2)^p\,\sigma_1^{\,2p+j}$: the braid $\sigma_1^p$ of $T(2,p)$ with each strand doubled, and $2p+j$ further
 half twists of one pair.
@@ -1889,7 +1896,8 @@ between the weight and the homological degree. In words: $\Mfl(R)$ is the weight
 $Z(b_R)$, the grading by $d+s$ is the grading by weight, and the level is the defect of purity.\end{conjecture}
 \status{What is forced. If an isomorphism respecting the weights exists, then by Proposition~\ref{prop:braid} and the numbers of points of
 Remark~\ref{rem:trinh}(1), (3) the labelling of the representations is as stated, with no twist by $\varepsilon$, and a class of
-$\Mfl(R)_{d,s}$ contributes $q^{d+s}$ to the number of points of $Z(b)$ divided by $|SL_n(\F)|$.
+$\Mfl(R)_{d,s}$ contributes $q^{d+s}$ or $q^{2\delta-(d+s)}$ to the number of points of $Z(b)$ divided by $|SL_n(\F)|$; the numbers of
+points do not distinguish the two, because of the symmetry mentioned below.
 \emph{Evidence.} In the single grading $d+s$, all Schur components: Proposition~\ref{prop:braid} ($25$ knots), and
 Proposition~\ref{prop:chains} as counts of points. In both gradings: the invariant part for fourteen torus knots, in the form of
 Proposition~\ref{prop:GL}; the hook components for the links of $\langle4,6,13\rangle$ and $\langle4,10,21\rangle$, through
@@ -1897,11 +1905,13 @@ Proposition~\ref{prop:KR} and the relation of \cite{Tr} between Khovanov--Rozans
 indices we did not match. On the side of the braid itself, the degrees and the weights of $Z(b)$ are computed (in our notes, by hand;
 read by an automated referee only) in one case, the cusp: the compactly supported cohomology of the quotient of $\mathcal U(\sigma_1^3)$
 by $SL_2$ has one class of degree $2$ and weight $0$ and one class of degree $4$ and weight $4$, in agreement with the two classes $1$
-and $qt$ of $\M(2)$ and with the number $1+q^2$ of its points; so the second grading is tested on the side of the braid for the cusp
-only. For the role of the level: the $\xi_a$ act on $\Mfl(R)$ with bidegree $(1,0)$ and the elements of $V$ on $AH(b)$ with bidegree
+and $qt$ of $\M(2)$ and with the number $1+q^2$ of its points (in our notes the class $1$ is matched with the class of weight $4$ and
+$qt$ with the class of weight $0$, which is not pure; the numbers allow the other assignment as well); so the second grading is tested
+on the side of the braid for the cusp only. For the role of the level: the $\xi_a$ act on $\Mfl(R)$ with bidegree $(1,0)$ and the elements of $V$ on $AH(b)$ with bidegree
 $(2,2)$ (Remark~\ref{rem:trinh}(3)); so along the action of $\mathrm{Sym}(V)$ the level is constant on one side and $i-j$ on the other.
 \emph{Consistency.} On the thirty characters we computed ($133$ Schur components) every term $q^dt^s$ of $F_R$ has $0\le s\le d$, the
-condition that a class of degree $2d$ of a smooth variety has weight between $2d$ and $4d$; and the terms are symmetric under
+condition which a class of degree $2d$ of a smooth variety satisfies, weight between $2d$ and $4d$ ($\mathcal U(b)$ is smooth, $Z(b)$ in
+general is not); and the terms are symmetric under
 $(d,s)\mapsto(\delta-s,\delta-d)$ (the symmetry of Remark~\ref{rem:obs}, checked here in every Schur component), which on the side of the braid is the curious Poincar\'e
 duality expected for $Z(b)$ \cite[Conjecture 16]{Tr}. Because of this symmetry the dimensions alone do not distinguish the statement from
 its composition with the duality.
@@ -1913,8 +1923,8 @@ of the literature was not exhaustive. The weights of a component outside the hoo
 match the index conventions of \cite{Tr} beyond what is stated. The conjecture says nothing about the ring structure of $\Mfl(R)$.
 \emph{A claim which bears on it.} T.~Su \cite{Su} claims that the Khovanov--Rozansky homology of the link of the branch with
 characteristic $(32;56,115)$ has classes of odd degree in its lowest power of $a$. We have not verified this claim. If it is correct,
-the conjecture above cannot hold for that branch in the hook components as long as these are related to Khovanov--Rozansky homology as
-in \cite{Tr}, since $\Mfl(R)$ has no classes of odd degree; the statements at $t=q$ are not affected. See Section~\ref{sec:CLtwo}, also
+the conjecture above cannot hold for that branch, already in the invariant part, as long as the hook components are related to
+Khovanov--Rozansky homology as in \cite{Tr}, since $\Mfl(R)$ has no classes of odd degree; the statements at $t=q$ are not affected. See Section~\ref{sec:CLtwo}, also
 for the cables where the two gradings are known to agree.}
 
 \section{The count at $t=q$ and the Hecke algebra of the braid}\label{sec:CL}
@@ -1931,7 +1941,8 @@ sends the class function of a braid $\beta$ to the class function of the satelli
 Puiseux pair at a time, and the count at $t=q$ is the class function of that braid in every Schur component (Theorem~\ref{thm:CL}).
 With a theorem of Trinh this says: over a finite field, the modules of $R$ counted with $q^{\mathrm{level}}$ and sorted by the Jordan
 type of $y$ are as many as the chains of flags along the braid sorted by the Jordan type of the matrix which closes them
-(Corollary~\ref{cor:CLchains}); so the equality of counts observed after Proposition~\ref{prop:chains} holds for every branch.
+(Corollary~\ref{cor:CLchains}); so the equality of counts observed after Proposition~\ref{prop:chains} holds for every branch and
+every finite field of large characteristic. All this is given Oblomkov's formula.
 
 Three things should be said at once. First, most of the mechanism is known: the skein algebra of the torus is the elliptic Hall
 algebra at equal parameters, and its action computes cables, by Morton and Samuelson \cite{MS}; and the operators of the Newton pairs,
@@ -1956,7 +1967,7 @@ flag $M=F_0\supset F_1\supset\dots\supset xM$ of $R$-modules with steps $\alpha$
 \cite[Section 2.6]{Ob} for the frame $(x,y)$ with $\operatorname{ord}_tx=n$; compare Remark~\ref{rem:hyp}). So there is a symmetric
 function of degree $n$ with coefficients in $\Z[q,t]$, the counting characteristic $F_{\mu,1,n}$ of \cite[(9.1)]{Ob}, whose value at
 $q=|\F|$ is $C_R(z;q,t)$ for every plane branch $R$ with multiplicity sequence $\mu$ over $\F$. \emph{In this section $C_R(z;q,t)$
-denotes this symmetric function, with $q$ and $t$ variables.} Its hook part is the polynomial $P_{\mu,1}$ of Section~\ref{sec:CP}:
+denotes this symmetric function, with $q$ and $t$ variables.} Its hook part is the polynomial $P_{\mu,1}$ of Section~\ref{sec:CP}, whose value at $q=|\F|$ is the count $G_R$ of standard flags:
 by \cite[Proposition 9.1]{Ob}, with the plethystic substitution $p_j[1-u]=1-u^j$,
 \begin{equation}\label{eq:CLhooks}G_R(q,t,a)=P_{\mu,1}(q,t,a)=\sum_{k=0}^{n-1}a^k\bigl\langle C_R,s_{(n-k,1^k)}\bigr\rangle=\frac{C_R[1-u]}{1-u}\Big|_{u=-a}.\end{equation}
 
@@ -1989,8 +2000,9 @@ $\sT_{1,d,N}=q^{d\binom N2}\,\omega\,\nabla^d\,\omega$ \cite[end of Section 10.7
 (there the two parameters are exchanged, which does not change $\nabla$). The formula \eqref{eq:CLOb} holds for other words of blocks
 as well \cite[Theorem 10.5, Corollary 10.6]{Ob}, and with a first block $(1,j)$ it becomes the rule of Proposition~\ref{prop:tower} for
 the count: if $R$ has the multiplicity sequence $(n^j,\mathrm{tail})$ then $C_R=q^{j\binom n2}\omega\nabla^jG$, where $\omega G$ is the
-counting characteristic of the ring of the tail with respect to a parameter of order $n$. So for the count the rule is a theorem of
-\cite{Ob}; in terms of lattices it is also \cite[Corollary 1.6]{CO2}.
+counting characteristic of the ring of the tail with respect to a parameter of order $n$. So for the count the rule follows from the theorem of
+\cite{Ob}, applied to a word which is not the word of the Puiseux characteristic; a form of it for counts of lattices is
+\cite[Corollary 1.6]{CO2}.
 \status{The reduction of the rule of Proposition~\ref{prop:tower} to these statements is from our notes (a derivation from the
 statements read, checked by hand on the cusp), not refereed. We have not compared the seeds of Table~\ref{tab:G} with it term by term.}\end{remark}
 
@@ -2061,7 +2073,8 @@ along $t=q$, and at $t=q$, for every braid $\beta\in B_N$,
 Theorem~\ref{thm:block} is about the definition \eqref{eq:CLE}; it uses no theorem of \cite{Ob}. It is proved in
 Sections~\ref{sec:CLskein}--\ref{sec:CLproof}.
 
-\begin{theorem}[the count at $t=q$]\label{thm:CL}For every plane branch $R$ of multiplicity $n$, with any number of Puiseux pairs,
+\begin{theorem}[the count at $t=q$]\label{thm:CL}Given Oblomkov's formula \eqref{eq:CLOb}: for every plane branch $R$ of multiplicity
+$n$, with any number of Puiseux pairs,
 \[C_R(z;q,q)=\HH_{\beta_R}(z;q)=(-1)^n(q-1)\ \omega\sum_{\lambda\vdash n}\chi^\lambda_q\bigl(T_{\beta_R}\bigr)\,s_\lambda\Bigl[\frac z{1-q}\Bigr]\]
 in $\Lambda_n\otimes\Z[q]$; that is, the coefficients of every Schur function on the two sides are equal.\end{theorem}
 \begin{proof}By \eqref{eq:CLOb}, $C_R=\sT_{e_1,d_1,g_1}\circ\dots\circ\sT_{e_h,d_h,g_h}(p_1)$, and $p_1=\HH_1$. $C_R$ has coefficients in
@@ -2072,8 +2085,8 @@ Theorem~\ref{thm:block}. Without \eqref{eq:CLOb} one has Theorem~\ref{thm:block}
 Theorem~\ref{thm:CL} was also compared directly, our implementation of the right side of \eqref{eq:CLOb} against the characters of the
 Hecke algebra, on the branches listed in Section~\ref{sec:CLnum}.}
 
-\begin{corollary}[modules and chains]\label{cor:CLchains}Let $R$ be a plane branch of multiplicity $n$ defined over $\Z$, and $\F$ a
-finite field with $q$ elements, of large characteristic. Then $C_R(z;q,q)=\Theta_{\beta_R}(z;q)$; that is, for every partition $\kappa$
+\begin{corollary}[modules and chains]\label{cor:CLchains}Given \eqref{eq:CLOb}: let $R$ be a plane branch of multiplicity $n$ defined
+over $\Z$, and $\F$ a finite field with $q$ elements, of large characteristic. Then $C_R(z;q,q)=\Theta_{\beta_R}(z;q)$; that is, for every partition $\kappa$
 of $n$
 \[\sum_{l}q^{\,l}\ \#\bigl\{M\in X_l(R)(\F):\ y\text{ has Jordan type }\kappa\text{ on }M/xM\bigr\}=N_\kappa(\beta_R;q),\]
 the number of chains of flags along $\beta_R$ closed by a unipotent matrix of Jordan type $\kappa$, divided by $|SL_n(\F)|$
@@ -2084,20 +2097,20 @@ $\sum_lq^{\,l}\,|\Fl_l(R)(\F)|=|Z(\beta_R)(\F)|/|SL_n(\F)|$.\end{corollary}
 The functions $\Ht_\kappa(z;q)$ are linearly independent, so the
 equality of Theorem~\ref{thm:CL} is the equality of the coefficients. The last two equalities are the pairings with $h_n$ and
 $h_1^n$.\end{proof}
-\status{``Large characteristic'' is the hypothesis of \cite{Tr} (his Sections 0.2, 1.1, 8.1; no bound is given there); on the side of
-the curve the characteristic must not divide $n$. The formula $\HH_b=\Theta_b$ was in addition verified by direct counts of chains,
+\status{``Large characteristic'' is the hypothesis of \cite{Tr} (his Sections 0.2, 1.1, 8.1; no bound is given there). The formula $\HH_b=\Theta_b$ was in addition verified by direct counts of chains,
 without any result of \cite{Tr}: for $n=2$ and $b=\sigma_1^k$, every $k$ and $q$, by hand; for $n=3$ over the fields with $2$ and $3$
 elements and eight positive braids, in every Schur component; and it is what the $36$ counts of Proposition~\ref{prop:chains} confirm
-for $n\le4$. On the seven curves for which Conjecture~\ref{conj:char} was verified by enumeration of modules, both sides of the
-corollary have been counted directly (Section~\ref{sec:braid}).}
+for $n\le4$. On six of the seven curves for which Conjecture~\ref{conj:char} was verified by enumeration of modules (all but
+$T(4,9)$), both sides of the corollary have been counted directly, at $q=3$ and for $T(3,4)$, $T(3,5)$ also at $q=5$
+(Section~\ref{sec:braid}).}
 
-\begin{corollary}[no flags]\label{cor:CLa0}For every plane branch $R$ and every finite field $\F$ with $q$ elements whose
-characteristic does not divide $n$,
+\begin{corollary}[no flags]\label{cor:CLa0}Given \eqref{eq:CLOb}: for every plane branch $R$ and every finite field $\F$ with $q$
+elements as in Section~\ref{sec:CP},
 \[\sum_lq^{\,l}\,|X_l(R)(\F)|=\bigl\langle\HH_{\beta_R},h_n\bigr\rangle=(-1)^n(q-1)\sum_{\lambda\vdash n}\chi^\lambda_q\bigl(T_{\beta_R}\bigr)\,s_{\lambda'}(1,q,q^2,\dots).\]\end{corollary}
 
 \begin{corollary}[hooks: the count of flagged modules at $t=q$ is the HOMFLY-PT polynomial]\label{cor:CLhooks}Let $P(L;v,s)$ be the
 HOMFLY-PT polynomial, normalised by $v^{-1}P(L_+)-vP(L_-)=(s-s^{-1})P(L_0)$ and $P(\mathrm{unknot})=1$, and let $L_R$ be the closure of
-$\beta_R$ in the sphere, the link of $R$ (Remark~\ref{rem:CLlink}). Then, with $s^2=q$ and $v^2=-a$,
+$\beta_R$ in the sphere, the link of $R$ (Remark~\ref{rem:CLlink}). Then, given \eqref{eq:CLOb}, with $s^2=q$ and $v^2=-a$,
 \[G_R(q,q,a)=\sum_{k=0}^{n-1}a^k\bigl\langle C_R(z;q,q),s_{(n-k,1^k)}\bigr\rangle=\Bigl(\frac sv\Bigr)^{2\delta}P(L_R;v,s),\]
 where $G_R$ is the count of standard flags of \eqref{eq:G}, that is, the motivic superpolynomial of \cite{CP1,CP2} in the letters of
 Section~\ref{sec:CP}.\end{corollary}
@@ -2106,8 +2119,8 @@ Remark~\ref{rem:trinh}(2), $P(L;v,s)=[L]_{a,q}$ with $a=v$; so Corollary~\ref{co
 $P_R(q,q,-a^2)=(q/a^2)^\delta[\hat b_R]_{a,q}$ of that remark with the count $G_R$ in the place of the hook polynomial $P_R$ of $\Mfl(R)$,
 for every branch.
 
-\begin{corollary}[the conjecture at $t=q$]\label{cor:CLconj}Let $R$ be a plane branch. At $t=q$, Conjecture~\ref{conj:char} for all
-branches with the multiplicity sequence of $R$ is the identity $F_R(z;q,q)=\HH_{\beta_R}(z;q)$ of Proposition~\ref{prop:braid}. So, given
+\begin{corollary}[the conjecture at $t=q$]\label{cor:CLconj}Let $R$ be a plane branch. Given \eqref{eq:CLOb}, at $t=q$
+Conjecture~\ref{conj:char} for all branches with the multiplicity sequence of $R$ is the identity $F_R(z;q,q)=\HH_{\beta_R}(z;q)$ of Proposition~\ref{prop:braid}. So, given
 \eqref{eq:CLOb}, Proposition~\ref{prop:braid} is the case $t=q$ of Conjecture~\ref{conj:char} for the twenty-three multiplicity
 sequences of branches in its list, and for these it is also a consequence of Proposition~\ref{prop:FOb} and
 Theorem~\ref{thm:CL}.\end{corollary}
@@ -2158,8 +2171,9 @@ the polynomial $f$ in the power sums with $p_k$ replaced by the operator $P_{km,
 
 \begin{proposition}[satellites in the skein]\label{prop:CLsat}For coprime $e,d\ge1$ and every $\gamma\in B_N$,
 \[\Gamma_{e,d}\bigl(\cl(\gamma)\bigr)=v^{dN}\,\cl\bigl(\Sat^-_{e,d}(\gamma)\bigr),\qquad
-\Sat^-_{e,d}(\gamma)=\Cab_N\bigl(c_e^{-d}\bigr)\,\iota_1\bigl(\Delta_N^{-2d}\gamma\bigr),\]
-the construction \eqref{eq:CLsat} with the companion and the twists mirrored.\end{proposition}
+\Sat^-_{e,d}(\gamma)=\Cab_N\bigl(\overline{c_e^{\,d}}\bigr)\,\iota_1\bigl(\Delta_N^{-2d}\gamma\bigr),\]
+where $\overline{c_e^{\,d}}$ is the word $c_e^{\,d}$ with all crossings switched: the construction \eqref{eq:CLsat} with the companion and
+the twists mirrored.\end{proposition}
 \begin{proof}By \cite[Lemma 7.11]{MS}, $\Gamma_{m,n}$ is the map $\mathcal C\to\mathcal C$ induced by inserting the solid torus along
 the $(m,n)$ cable of the core, framed by the torus on which the cable lies \cite[Definition 7.1]{MS}: a pattern $Y\in\mathcal C$ goes to
 the satellite of the curve of slope $(m,n)$ pushed into the solid torus, with the pattern $Y$ in the framing of that torus. We use
@@ -2183,7 +2197,8 @@ $s^{2c(\lambda)}$ (the product of the eigenvalues of the Jucys--Murphy elements)
 in these coordinates the direction $(1,1)$ is the \emph{negative} full twist.
 
 \emph{All $(e,d)$.} By the first step the same reflection applies to every direction. So the curve of slope $(e,d)$ pushed into the
-solid torus is the closure of $c_e^{-d}$, with the framing $-ed$ of the torus against the framing $-d(e-1)$ of the diagram; the pattern
+solid torus is the closure of $\overline{c_e^{\,d}}$, the mirror image of the closure of $c_e^{\,d}$, with the framing $-ed$ of the torus
+against the framing $-d(e-1)$ of the diagram; the pattern
 is inserted with $\Delta_N^{-2d}$, and each of its $N$ strands acquires $d$ negative curls, which give the factor $v^{dN}$.\end{proof}
 
 \subsection{The Fock module at $\mathsf q\mathsf t=1$}\label{sec:CLfock}
@@ -2264,7 +2279,7 @@ By \eqref{eq:CLCV},
 Since $\qn k/(1-q^k)=-s^{-k}$, the substitution $p_k\mapsto p_k/(1-q^k)$ followed by $\sharp$ is the substitution
 $p_k\mapsto(-1)^{k+1}c_0^{\,k}\,p_k$ with $c_0=s^{e-1}v^{-d}$, which on $\Lambda_N$ is $c_0^N\omega$. So, by Lemma~\ref{lem:CLmirror},
 \[f^\sharp=c\ \omega\,\cl(\beta)=(-1)^{|\beta|}\,c\ \cl(\bar\beta),\qquad c=(-1)^N(q-1)\,s^{|\beta|}\,c_0^N .\]
-By Proposition~\ref{prop:CLsat}, $\Gamma_{e,d}(\cl(\bar\beta))=v^{dN}\cl(\Sat^-_{e,d}(\bar\beta))$, and $\Sat^-_{e,d}(\bar\beta)$ is the braid
+By Proposition~\ref{prop:CLsat}, $\Gamma_{e,d}(\cl(\bar\beta))=v^{dN}\cl(\Sat^-_{e,d}(\bar\beta))$, and $\Sat^-_{e,d}(\bar\beta)$ is, letter by letter, the braid
 $S=\Sat_{e,d}(\beta)$ with all crossings switched; its class is $(-1)^{|S|}\,\omega\,\cl(S)$, by Lemma~\ref{lem:CLmirror} again. The powers
 of $v$ cancel, and
 \[\sT_{e,d,N}\,\HH_\beta=q^{\Delta_{e,d}(N)}\,(-1)^{N+|\beta|+|S|}\,(q-1)\,s^{|\beta|+(e-1)N}\ \omega\bigl(\cl(S)[z/(1-q)]\bigr).\]
@@ -2292,8 +2307,8 @@ of $s_\lambda\in\mathcal C^+$ on the unknot is
 \[\mathrm{ev}(s_\lambda)=\prod_{\square\in\lambda}\frac{v^{-1}s^{c(\square)}-v\,s^{-c(\square)}}{s^{h(\square)}-s^{-h(\square)}}
 =\Bigl(-\frac sv\Bigr)^{|\lambda|}q^{n(\lambda')}\prod_{\square\in\lambda}\frac{1-v^2q^{-c(\square)}}{1-q^{h(\square)}} .\]
 Comparing, $s_{\lambda'}[(1-u)/(1-q)]=(-v/s)^n\,\mathrm{ev}(s_\lambda)$, and so
-$G_R(q,q,a)=\HH_b[1-u]/(1-u)=(q-1)\,s^{|b|-n}v^n\,\mathrm{ev}(\cl(b))/(1-v^2)$. By \cite[Proposition 7.12]{MS} (for the unknot as companion,
-with framing $0$), $\mathrm{ev}(\cl(b))$ is the framed HOMFLY-PT polynomial of the closure of $b$ with the framing of the diagram, which
+$G_R(q,q,a)=\HH_b[1-u]/(1-u)=(q-1)\,s^{|b|-n}v^n\,\mathrm{ev}(\cl(b))/(1-v^2)$. By the definition of $\mathrm{ev}$ (the solid torus placed as a neighbourhood of the unknot with framing $0$; compare
+\cite[Lemma 7.9, Proposition 7.12]{MS}), $\mathrm{ev}(\cl(b))$ is the framed HOMFLY-PT polynomial of the closure of $b$ with the framing of the diagram, which
 is $v^{-|b|}\frac{v^{-1}-v}{s-s^{-1}}P(L_R;v,s)$. Hence $G_R(q,q,a)=(s/v)^{|b|-n+1}P(L_R;v,s)$, and $|b|-n+1=2\delta$ by \eqref{eq:CLwrithe}. \qed
 \status{For the principal specialisation we did not locate the formula in this form in a source which we could consult; it was verified
 symbolically for $|\mu|\le6$. The corollary was checked end to end against an independent computation of the HOMFLY-PT polynomial on
@@ -2392,12 +2407,13 @@ $t=q$ with signs.}
 \paragraph{Earlier work.} The operators of the Newton pairs applied one after the other to the vacuum are an invariant of the closure
 of the braid in the solid torus already in the literature. Kivinen and Tsai \cite{KT} define a symmetric function in this way
 \cite[Definition 4.17]{KT}, say that it is ``only an invariant of the underlying annular link'' and ``essentially the same as''
-\cite[Definition 7.15]{MS} \cite[Section 4.3]{KT}, prove that $\nabla$ replaces the last Newton pair $(p,q)$ by $(p,q+p)$
+\cite[Definition 7.15]{MS} \cite[Section 4.3]{KT}, prove that $\nabla$ replaces the outermost Newton pair $(p,q)$, the last in their numbering and our $(e_1,d_1)$, by $(p,q+p)$
 \cite[Proposition 4.20]{KT}, and express through the shadows at $t=1$ of these operators the orbital integrals, that is, the counts
-with flags at $t=1$, in every Schur component \cite[Theorem 1.8]{KT}; \cite[Section 1.6]{Ob} describes their formulas as the
+with flags at $t=1$, in every Schur component \cite[Theorems 1.8, 1.10]{KT}; \cite[Section 1.6]{Ob} describes their formulas as the
 antecedent of \eqref{eq:CLOb} without the variable $t$. Morton and Samuelson \cite{MS} identify the skein algebra of the torus with
 the elliptic Hall algebra at equal parameters \cite[Theorem 5.6]{MS}, show that its action on $\mathcal C^+=\Lambda$ computes the cables
-with the framing of the torus \cite[Proposition 7.16, (7.11)]{MS}, ``up to powers'' of $v$ and $s$, and deduce that their invariant
+with the framing of the torus \cite[Proposition 7.16, (7.11)]{MS}, up to a monomial in $v$ and $s$ whose exponents are not made
+explicit there, and deduce that their invariant
 specialises to the coloured HOMFLY-PT polynomial of the iterated cable up to a monomial \cite[Theorem 7.4]{MS}; given \eqref{eq:CLOb},
 Corollary~\ref{cor:CLhooks} is this specialisation for the trivial colour with the monomial determined. Kivinen and Trinh
 \cite[Remark 1.1]{KTr} (numbering of the third arXiv version) expect that a symmetric function defined by Quot schemes of the curve
@@ -2452,7 +2468,7 @@ general: for $\C[[t^4,t^6+t^7]]$, level $3$, the piece of type $(2,2)$ has $q^5-
 whole level set, and Conjecture~\ref{conj:char} cannot be proved stratum by stratum.
 
 \paragraph{Relations from limits.} Theorem~\ref{thm:squeeze} is proved for one tower. For the two-strand cables of other branches $B$ the
-argument needs a paving of the space of rank-two $B$-modules counted by the floor, the string form of $\M(R)$, and the Betti numbers of the
+argument needs a paving of the space of rank-two $B$-modules counted by the floor, a description of $\M(R)$ as a module over $\Q[p_1]$ below a window of top degrees (in our notes), and the Betti numbers of the
 modules close to $R$ in a window of top degrees (Remark~\ref{rem:squeezeOther}); when $B$ has two Puiseux pairs it needs in addition a
 degeneration that reaches every analytic type. Towers that add points of multiplicity three or more have a window that grows along the tower.
 
@@ -2481,7 +2497,8 @@ Proposition~\ref{prop:torusnum}; for each pair it is a finite computation, and i
 do not know the weights of a single class outside the hooks on the side of the braid, and we have not matched the conventions of
 \cite{Tr} for the second grading. We have no interpretation of the level in terms of the braid word, and none of the ring structure of
 $\Mfl(R)$ on that side. The equality of point counts between modules sorted by the Jordan type of $y$
-and chains of flags sorted by the Jordan type of the matrix which closes them holds for every branch by Corollary~\ref{cor:CLchains},
+and chains of flags sorted by the Jordan type of the matrix which closes them holds for every branch by Corollary~\ref{cor:CLchains}
+(given \cite[Theorem 10.5]{Ob}, in large characteristic),
 but the proof passes through operators on symmetric functions and gives no map and no correspondence between the two sets: a direct
 explanation is missing. The level, which on the side
 of the modules is the codimension, appears there only through $q^{\mathrm{level}}$. For the cables $\langle4,6,15\rangle$,
@@ -2495,8 +2512,9 @@ case is the cables with four strands, and the claim of \cite{Su} says that the a
 stops, and what replaces it there, is the question. Theorem~\ref{thm:CL} rests on the formula \eqref{eq:CLOb}; a proof of $C_R(z;q,q)=\HH_{\beta_R}$ which does not use it, for
 instance through a recursion on the side of the modules at $t=q$, would be of interest. We have no proof with a reference that
 $\beta_R$ is conjugate to the braid of the roots of $f$ (Remark~\ref{rem:CLlink}). By \eqref{eq:CLOb}, Conjecture~\ref{conj:char} is
-the statement that the character $F_R$ of $\Mfl(R)$ satisfies the recursion $F_R=\sT_{e_1,d_1,g_1}(F')$, with $F'$ the corresponding
-function of the branch with the remaining Newton pairs and a parameter of order $g_1$: a problem about spaces of polynomials and
+the statement that the character $F_R$ of $\Mfl(R)$ is $\sT_{e_1,d_1,g_1}(F')$, with
+$F'=\sT_{e_2,d_2,g_2}\circ\dots\circ\sT_{e_h,d_h,g_h}(p_1)$ the count of the branch with the remaining Newton pairs for a parameter of order
+$g_1$ (which is not the character of the ring of that branch, since the multiplicity of that branch is in general smaller than $g_1$): a problem about spaces of polynomials and
 operators on symmetric functions, open already for the blocks with $e=1$ and a non-empty tail (Proposition~\ref{prop:tower}).
 
 \section*{Acknowledgements}
